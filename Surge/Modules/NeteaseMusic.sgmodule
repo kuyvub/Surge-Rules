@@ -1,0 +1,44 @@
+#!name=网易云音乐净化
+#!desc=去除开屏/信息流广告、首页多余推荐模块、会员开通与升级提醒，底部 Tab 仅保留「首页」和「我的」
+#!system=ios
+#!category=去广告
+
+[Rule]
+# 广告素材
+DOMAIN,iadmusicmat.music.126.net,REJECT-NO-DROP
+DOMAIN,iadmat.nosdn.127.net,REJECT-NO-DROP
+DOMAIN,iadmatapk.nosdn.127.net,REJECT-NO-DROP
+# HTTPDNS：拦截后 App 回退到系统 DNS，下面的重写和脚本才能命中
+DOMAIN,httpdns.n.netease.com,REJECT-NO-DROP
+DOMAIN,httpdns.music.163.com,REJECT-NO-DROP
+
+[Map Local]
+# 开屏广告及各类广告接口
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/ad data-type=text data="{}"
+# 侧边栏小程序、活动投放、商城、云贝入口
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=text data="{}"
+# 播放页：乐迷团、关注引导、分享文案、应用红点、播放提示
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) data-type=text data="{}"
+# 搜索页：默认搜索词、热搜榜卡片、猜你喜欢
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/search\/(default|chart|rcmd\/keyword|specialkeyword) data-type=text data="{}"
+# 资源曝光、播放页红包活动
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}"
+# 播放页直播入口、各类弹窗投放、版本升级提醒、评论区横幅
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}"
+# 会员开通/续费弹窗
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(vip\/cashier\/tspopup\/get|vipcenter\/tspopup\/get) data-type=text data="{}"
+
+[Script]
+# 聚合接口：评论区插入广告、动态广告、话题推荐等
+网易云净化.batch = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/batch,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic.js
+# 底部 Tab：仅保留首页、我的
+网易云净化.tab = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic.js
+# 首页模块
+网易云净化.home = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)),requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic.js
+# 发现页横幅
+网易云净化.discovery = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic.js
+# 「我的」页横幅广告、会员卡片升级引导
+网易云净化.mine = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(link\/position\/show\/resource|vipnewcenter\/app\/resource\/newaccountpage),requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic.js
+
+[MITM]
+hostname = %APPEND% interface*.music.163.com, ipv4.music.163.com
