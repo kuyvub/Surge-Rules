@@ -1,7 +1,7 @@
 #!name=网易云音乐净化
 #!desc=去除开屏/信息流广告、首页多余推荐模块、会员开通与升级提醒，底部 Tab 仅保留「首页」和「我的」
 #!system=ios
-#!category=去广告
+#!category=KUYVUB
 
 [Rule]
 # 广告素材
