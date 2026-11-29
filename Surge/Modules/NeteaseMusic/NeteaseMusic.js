@@ -373,6 +373,20 @@ const HANDLERS = {
     return true;
   },
 
+  // 「我的」页中部标签（音乐/播客/笔记）：去掉 DROP_SUB_TABS.我的 里列出的项
+  "/mine/page/tab/nums/count": (o) => {
+    if (!o.data || typeof o.data !== "object") return false;
+    let changed = false;
+    for (const key of Object.keys(o.data)) {
+      const tab = o.data[key];
+      if (tab && typeof tab === "object" && DROP_SUB_TABS["我的"].includes(tab.name)) {
+        delete o.data[key];
+        changed = true;
+      }
+    }
+    return changed;
+  },
+
   // 「我的」页会员卡片上的开通/升级引导
   "/vipnewcenter/app/resource/newaccountpage": (o) => {
     if (!o.data) return false;
