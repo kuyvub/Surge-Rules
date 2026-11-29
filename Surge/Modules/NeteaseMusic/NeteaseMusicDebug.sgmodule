@@ -1,0 +1,12 @@
+#!name=网易云音乐净化（调试）
+#!desc=临时使用：查找 App 里某个文字来自哪个接口，结果以通知和脚本日志给出。不修改任何内容，用完请关闭
+#!system=ios
+#!category=KUYVUB
+#!arguments=keyword:笔记
+#!arguments-desc=keyword：要查找的界面文字，需与界面上显示的完全一致
+
+[Script]
+网易云调试.find = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js,argument=find={{{keyword}}}
+
+[MITM]
+hostname = %APPEND% interface*.music.163.com, ipv4.music.163.com

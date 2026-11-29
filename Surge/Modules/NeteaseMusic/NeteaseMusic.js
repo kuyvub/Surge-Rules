@@ -13,8 +13,12 @@ const KEEP_TABS = ["首页", "推荐", "我的"];
 // 白名单匹配不到两个 Tab 时（标题改名了），退回按黑名单删除，避免底栏被清空
 const DROP_TABS = ["发现", "漫游", "笔记", "动态", "播客", "关注", "云村", "社区", "直播", "会员", "商城", "听书", "视频"];
 
-// 首页顶部的子标签（心动/推荐/音乐/播客/听书/福利…）中要移除的
-const DROP_SUB_TABS = ["播客", "听书", "福利", "直播"];
+// 各个底部 Tab 页面内部要移除的子标签，按底部 Tab 的标题分别配置
+const DROP_SUB_TABS = {
+  首页: ["播客", "听书", "福利", "直播"], // 顶部：心动/推荐/音乐/播客/听书/福利
+  推荐: ["播客", "听书", "福利", "直播"],
+  我的: ["笔记"], // 中部：音乐/播客/笔记
+};
 
 // 首页（推荐页）保留的模块，其余全部移除
 const KEEP_HOME_BLOCKS = [
@@ -274,6 +278,29 @@ function filterTabs(list) {
   return kept.length >= 2 ? kept : list.filter((i) => !DROP_TABS.includes(i.title));
 }
 
+// 递归遍历 node，把对象数组里 title 命中 drop 的元素删掉（不会把数组删空）
+function pruneByTitle(node, drop) {
+  let changed = false;
+  if (Array.isArray(node)) {
+    node.forEach((child) => {
+      if (pruneByTitle(child, drop)) changed = true;
+    });
+  } else if (node && typeof node === "object") {
+    for (const key of Object.keys(node)) {
+      const value = node[key];
+      if (Array.isArray(value)) {
+        const kept = value.filter((i) => !(i && typeof i === "object" && drop.includes(i.title)));
+        if (kept.length > 0 && kept.length !== value.length) {
+          node[key] = kept;
+          changed = true;
+        }
+      }
+      if (pruneByTitle(node[key], drop)) changed = true;
+    }
+  }
+  return changed;
+}
+
 function filterCodeOrder(json, keep) {
   try {
     return JSON.stringify(JSON.parse(json).filter(keep));
@@ -290,14 +317,8 @@ const HANDLERS = {
     const tabs = filterTabs(list);
     let changed = tabs.length !== list.length;
     for (const tab of tabs) {
-      const subs = tab.subCommonResourceList;
-      if (!Array.isArray(subs)) continue;
-      const kept = subs.filter((i) => !DROP_SUB_TABS.includes(i.title));
-      // 不把子标签删空
-      if (kept.length > 0 && kept.length !== subs.length) {
-        tab.subCommonResourceList = kept;
-        changed = true;
-      }
+      const drop = DROP_SUB_TABS[tab.title];
+      if (drop && pruneByTitle(tab, drop)) changed = true;
     }
     o.data.commonResourceList = tabs;
     return changed;
@@ -415,15 +436,48 @@ function process(url, obj) {
   return changed;
 }
 
+// ---------------- 调试：查找某个文字来自哪个接口 ----------------
+// 由 NeteaseMusicDebug.sgmodule 以 argument=find=关键字 调用，只读不改
+
+function findPaths(node, keyword, path, out) {
+  if (out.length >= 6) return;
+  if (typeof node === "string") {
+    if (node === keyword) {
+      out.push(path);
+    } else if ((node[0] === "{" || node[0] === "[") && node.includes(keyword)) {
+      // 字段里嵌了一层 JSON 字符串
+      try {
+        findPaths(JSON.parse(node), keyword, `${path}<json>`, out);
+      } catch (e) {}
+    }
+  } else if (Array.isArray(node)) {
+    node.forEach((child, i) => findPaths(child, keyword, `${path}[${i}]`, out));
+  } else if (node && typeof node === "object") {
+    for (const key of Object.keys(node)) findPaths(node[key], keyword, path ? `${path}.${key}` : key, out);
+  }
+}
+
+function debugFind(keyword, url, obj) {
+  const out = [];
+  findPaths(obj, keyword, "", out);
+  if (out.length === 0) return;
+  const api = url.replace(/^https?:\/\/[^/]+/, "").replace(/\?.*$/, "");
+  const text = out.join("\n");
+  console.log(`[网易云调试] 「${keyword}」出现在 ${api}\n${text}`);
+  $notification.post("网易云调试", api, text);
+}
+
 // ---------------- 入口 ----------------
 
 (() => {
   let result = {};
   try {
     const body = $response.body;
+    const find = typeof $argument === "string" && $argument.match(/find=([^&]+)/);
     if (body && body.length > 0) {
       const { obj, encrypted } = decodeBody(body);
-      if (process($request.url, obj)) result = { body: encodeBody(obj, encrypted) };
+      if (find) debugFind(find[1].trim(), $request.url, obj);
+      else if (process($request.url, obj)) result = { body: encodeBody(obj, encrypted) };
     }
   } catch (e) {
     // 任何失败都原样放行，不影响 App 正常使用
