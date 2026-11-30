@@ -324,6 +324,17 @@ const HANDLERS = {
     return changed;
   },
 
+  // 首页顶部标签（心动/推荐/音乐/播客/听书/福利），新版从底部 Tab 接口里拆出来了
+  "/link/home/framework/top/tab": (o) => {
+    const list = o.data && o.data.commonResourceList;
+    if (!Array.isArray(list)) return false;
+    const kept = list.filter((i) => !DROP_SUB_TABS["首页"].includes(i.title));
+    // 不把顶部标签删空
+    if (kept.length === 0 || kept.length === list.length) return false;
+    o.data.commonResourceList = kept;
+    return true;
+  },
+
   // 首页（推荐页）
   "/link/page/rcmd/resource/show": (o) => {
     const blocks = o.data && o.data.blocks;
@@ -402,6 +413,7 @@ const HANDLERS = {
   // 以下几个通常出现在 /batch 聚合响应里
   "/ad/get": (o) => setData(o, { code: 200, ads: {} }),
   "/social/event/bff/ad/resources": (o) => setData(o, {}),
+  "/vipmall/couponcfg/get": (o) => setData(o, {}), // 优惠券入口
   "/comment/tips/v2/get": (o) => setData(o, { count: 0, offset: 0, records: [] }),
   "/comment/feed/inserted/resources": (o) => {
     if (o.trp && o.trp.rules) o.trp.rules = [];
@@ -438,7 +450,8 @@ function apply(path, o) {
 }
 
 function process(url, obj) {
-  const m = url.match(/^https?:\/\/[^/]+\/w?e?api(\/[^?]+)/);
+  // 新版 App 的大部分接口走 /xeapi/，旧的 /eapi/、/weapi/、/api/ 仍在用
+  const m = url.match(/^https?:\/\/[^/]+\/[wx]?e?api(\/[^?]+)/);
   if (!m) return false;
   const path = m[1].replace(/\/$/, "");
   if (path !== "/batch") return apply(path, obj);
