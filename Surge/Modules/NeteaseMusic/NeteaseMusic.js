@@ -425,10 +425,12 @@ const HANDLERS = {
     for (const key of Object.keys(o.data)) {
       const tab = o.data[key];
       if (tab && typeof tab === "object" && DROP_SUB_TABS["我的"].includes(tab.name)) {
-        delete o.data[key];
+        o.data[key] = null;
         changed = true;
       }
     }
+    // 临时诊断：给「播客」加个标记，用来确认 App 是否采用了修改后的响应
+    if (o.data.djTab && o.data.djTab.name) o.data.djTab.name += "·";
     return changed;
   },
 
