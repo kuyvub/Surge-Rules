@@ -30,15 +30,15 @@ DOMAIN,httpdns.music.163.com,REJECT-NO-DROP
 
 [Script]
 # 聚合接口：评论区插入广告、动态广告、话题推荐等
-网易云净化.batch = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/batch,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
+网易云净化.batch = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/batch,requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
 # 底部 Tab：仅保留首页、我的
-网易云净化.tab = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
+网易云净化.tab = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab,requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
 # 首页模块
-网易云净化.home = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)),requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
+网易云净化.home = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)),requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
 # 发现页横幅
-网易云净化.discovery = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show,requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
+网易云净化.discovery = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show,requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
 # 「我的」页横幅广告、会员卡片升级引导、中部标签（去掉笔记）
-网易云净化.mine = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(link\/position\/show\/resource|vipnewcenter\/app\/resource\/newaccountpage|mine\/page\/tab\/nums\/count),requires-body=1,binary-body-mode=1,max-size=0,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
+网易云净化.mine = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(link\/position\/show\/resource|vipnewcenter\/app\/resource\/newaccountpage|mine\/page\/tab\/nums\/count),requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/NeteaseMusic/NeteaseMusic.js
 
 [MITM]
 hostname = %APPEND% interface*.music.163.com, ipv4.music.163.com
