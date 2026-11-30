@@ -251,23 +251,57 @@ function utf8Encode(str) {
 
 const KEY = utf8Encode("e82ckenh8dichen8");
 
-// 返回 { obj, encrypted }；encrypted 表示回写时需要重新加密
+// 返回 { obj, encrypted, gzipped }；回写时按原样重新 gzip、加密，保持和服务器返回的格式一致
 function decodeBody(body) {
   let bytes = typeof body === "string" ? utf8Encode(body) : new Uint8Array(body);
   let encrypted = false;
+  let gzipped = false;
   // 明文 JSON 以 { 开头，否则按密文处理
   if (bytes[0] !== 0x7b) {
     bytes = AES.decrypt(KEY, bytes);
     encrypted = true;
     // 带 x-aeapi 的请求，解密后是 gzip
-    if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = new Uint8Array($utils.ungzip(bytes));
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      bytes = new Uint8Array($utils.ungzip(bytes));
+      gzipped = true;
+    }
   }
-  return { obj: JSON.parse(utf8Decode(bytes)), encrypted };
+  return { obj: JSON.parse(utf8Decode(bytes)), encrypted, gzipped };
 }
 
-function encodeBody(obj, encrypted) {
-  const bytes = utf8Encode(JSON.stringify(obj));
-  return encrypted ? AES.encrypt(KEY, bytes) : bytes;
+function encodeBody(obj, encrypted, gzipped) {
+  let bytes = utf8Encode(JSON.stringify(obj));
+  if (!encrypted) return bytes;
+  if (gzipped) bytes = gzipStore(bytes);
+  return AES.encrypt(KEY, bytes);
+}
+
+// Surge 只提供 $utils.ungzip，这里用「不压缩」的 deflate 块自己封一层合法的 gzip
+function gzipStore(data) {
+  const blocks = Math.max(1, Math.ceil(data.length / 65535));
+  const out = new Uint8Array(10 + data.length + blocks * 5 + 8);
+  out.set([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3]);
+  let n = 10;
+  for (let i = 0; i < blocks; i++) {
+    const start = i * 65535;
+    const len = Math.min(65535, data.length - start);
+    out[n++] = i === blocks - 1 ? 1 : 0;
+    out[n++] = len & 0xff;
+    out[n++] = len >> 8;
+    out[n++] = ~len & 0xff;
+    out[n++] = (~len >> 8) & 0xff;
+    out.set(data.subarray(start, start + len), n);
+    n += len;
+  }
+  let crc = 0xffffffff;
+  for (let i = 0; i < data.length; i++) {
+    crc ^= data[i];
+    for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  crc = ~crc >>> 0;
+  for (let k = 0; k < 4; k++) out[n++] = (crc >>> (8 * k)) & 0xff;
+  for (let k = 0; k < 4; k++) out[n++] = (data.length >>> (8 * k)) & 0xff;
+  return out;
 }
 
 // ---------------- 各接口的处理 ----------------
@@ -502,9 +536,9 @@ function debugFind(keyword, url, obj) {
     const body = $response.body;
     const find = typeof $argument === "string" && $argument.match(/find=([^&]+)/);
     if (body && body.length > 0) {
-      const { obj, encrypted } = decodeBody(body);
+      const { obj, encrypted, gzipped } = decodeBody(body);
       if (find) debugFind(find[1].trim(), $request.url, obj);
-      else if (process($request.url, obj)) result = { body: encodeBody(obj, encrypted) };
+      else if (process($request.url, obj)) result = { body: encodeBody(obj, encrypted, gzipped) };
     }
   } catch (e) {
     // 任何失败都原样放行，不影响 App 正常使用
