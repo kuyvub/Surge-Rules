@@ -1,0 +1,42 @@
+#!name=YouTube 净化
+#!desc=去除手机端 YouTube 官方 App 与浏览器网页版 (m.youtube.com) 首页、搜索、播放页下方的「赞助商广告」卡片、广告面板、Shorts 推广及视频贴片广告
+#!category=KUYVUB
+
+[Rule]
+# 阻断 YouTube 与 GoogleVideo 的 QUIC (UDP 443)，强制回退 TCP HTTPS 以确保 MitM 解密与脚本生效
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,youtube.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,youtubei.googleapis.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,ytimg.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,ggpht.com)),REJECT-NO-DROP
+# 拦截 YouTube 关联广告分发与曝光追踪域名
+DOMAIN-SUFFIX,doubleclick.net,REJECT-TINYGIF
+DOMAIN,pagead2.googlesyndication.com,REJECT-TINYGIF
+DOMAIN,tpc.googlesyndication.com,REJECT-TINYGIF
+DOMAIN,www.googleadservices.com,REJECT-TINYGIF
+
+[URL Rewrite]
+# 拦截视频流贴片广告请求（保留 ctier=L 正常直播流）
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+&(oad|ctier)(?!.*&ctier=L).* - reject
+
+[Map Local]
+# 拦截 Onesie 预打包加密流，促使 App 回退标准 v1/get_watch 与 v1/player 接口以便剥离广告
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* data-type=text data=""
+# 拦截新版 v20+ 独立中插广告接口 (player/ad_break)
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break data-type=text data="" header="Content-Type: application/x-protobuf"
+^https?:\/\/(m|www)\.youtube\.com\/youtubei\/v1\/player\/ad_break data-type=text data="{}" header="Content-Type: application/json"
+# 广告曝光、统计及旧版中插拉取接口返回空 JSON，避免客户端重试
+^https?:\/\/(www|m|s)\.youtube\.com\/(pagead|ptracking)\/ data-type=text data="{}"
+^https?:\/\/(www|m|s)\.youtube\.com\/api\/stats\/ads data-type=text data="{}"
+^https?:\/\/(www|m)\.youtube\.com\/get_midroll_info data-type=text data="{}"
+
+[Script]
+# iOS YouTube 官方 App：二进制 Protobuf 剥离信息流/搜索/播放页下方赞助商广告卡片、抽屉面板与贴片广告
+YouTube净化.app = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|get_watch)(\?.*)?$,requires-body=1,binary-body-mode=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/YouTube/YouTube.js
+# 手机/桌面浏览器网页版：JSON 接口递归剥离赞助商卡片与贴片字段
+YouTube净化.web.api = type=http-response,pattern=^https?:\/\/(m|www)\.youtube\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|get_watch)(\?.*)?$,requires-body=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/YouTube/YouTube.js
+# 手机/桌面浏览器网页版：首屏 HTML 内联 ytInitialData 净化 + 提取 CSP nonce 注入防漏样式与跳过守卫
+YouTube净化.web.html = type=http-response,pattern=^https?:\/\/(m|www)\.youtube\.com\/($|\?|watch|results|shorts|feed|channel|c\/|@),requires-body=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/YouTube/YouTube.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, m.youtube.com, s.youtube.com
