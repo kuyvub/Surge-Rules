@@ -1,6 +1,8 @@
-#!name=YouTube 净化（信息流）
-#!desc=过滤 YouTube 官方 App 和网页首页、搜索及推荐中的赞助商广告卡片
+#!name=YouTube 净化（信息流 + 播放增强）
+#!desc=过滤首页、搜索及推荐中的赞助商广告卡片，播放增强由 Maasea 脚本处理
 #!category=KUYVUB
+#!arguments=屏蔽上传按钮:true,屏蔽选段按钮:true,屏蔽Shorts按钮:false,字幕翻译语言:off,启用调试模式:false
+#!arguments-desc=- 屏蔽参数：[true, false] \n- 翻译参数：[语言代码, off] \n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译\n2. 开启调试模式用于输出更多日志
 
 [Rule]
 # 仅让需要处理的 YouTube API 和网页通过可解密的 HTTPS 连接
@@ -15,5 +17,11 @@ YouTube净化.web.api = type=http-response,pattern=^https?:\/\/(m|www)\.youtube\
 # 手机/桌面浏览器网页版：过滤首页、搜索及频道的 HTML 首屏广告卡片
 YouTube净化.web.html = type=http-response,pattern=^https?:\/\/(m|www)\.youtube\.com\/($|\?|results|feed|channel|c\/|@),requires-body=1,max-size=-1,timeout=20,script-path=https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Surge/Modules/YouTube/YouTube.js
 
+# Maasea 播放增强：https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule
+# browse、next、search 由信息流脚本处理，其余接口沿用上游响应逻辑。
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(player|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"{{{字幕翻译语言}}}","blockUpload":{{{屏蔽上传按钮}}},"blockImmersive":{{{屏蔽选段按钮}}},"blockShorts":{{{屏蔽Shorts按钮}}},"debug":{{{启用调试模式}}}}"
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js,argument="{"captionLang":"{{{字幕翻译语言}}}"}"
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+
 [MITM]
-hostname = %APPEND% youtubei.googleapis.com, www.youtube.com, m.youtube.com
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, m.youtube.com
