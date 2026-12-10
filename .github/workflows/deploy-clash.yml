@@ -1,0 +1,72 @@
+name: Deploy KUYVUB Clash config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Clash/Config/Profiles4KUYVUB.yaml
+      - .github/workflows/deploy-clash.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-kuyvub-clash
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: clash-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate template and prepare KV record
+        run: |
+          ruby -ryaml -rjson <<'RUBY' > "$RUNNER_TEMP/kuyvub-kv.json"
+          template = File.read("Clash/Config/Profiles4KUYVUB.yaml")
+          profile = YAML.safe_load(template, aliases: false)
+          providers = profile.fetch("proxy-providers")
+          residential = providers.fetch("住宅落地节点").fetch("payload").fetch(0)
+          placeholders = {
+            "MAIN_SUBSCRIPTION_URL" => providers.fetch("主力机场").fetch("url"),
+            "BACKUP_SUBSCRIPTION_URL" => providers.fetch("备用机场").fetch("url"),
+            "RESIDENTIAL_IP" => residential.fetch("server"),
+            "RESIDENTIAL_PORT" => residential.fetch("port"),
+            "RESIDENTIAL_USERNAME" => residential.fetch("username"),
+            "RESIDENTIAL_PASSWORD" => residential.fetch("password")
+          }
+          placeholders.each do |name, value|
+            marker = "@@KUYVUB_#{name}@@"
+            abort "Missing or duplicate placeholder for #{name}" unless value == marker && template.scan(marker).length == 1
+          end
+          abort "Unexpected proxy entries" unless Array(profile["proxies"]).empty? && providers.keys.sort == %w[主力机场 备用机场 住宅落地节点].sort && providers.fetch("住宅落地节点").fetch("payload").size == 1
+          abort "Unexpected credential field" if profile.key?("secret") || profile.key?("authentication")
+          puts JSON.generate({managedProfile: "kuyvub-v1", baseYaml: template})
+          RUBY
+      - name: Publish sanitized YAML to Cloudflare KV
+        env:
+          CLOUDFLARE_KV_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN }}
+          KUYVUB_SUBSCRIPTION_ID: ${{ secrets.KUYVUB_SUBSCRIPTION_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_KV_NAMESPACE_ID: ${{ vars.CLOUDFLARE_KV_NAMESPACE_ID }}
+        run: |
+          for id_name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_KV_NAMESPACE_ID KUYVUB_SUBSCRIPTION_ID; do
+            if [[ ! ${!id_name} =~ ^[[:xdigit:]]{32}$ ]]; then
+              printf 'Missing or invalid %s\n' "$id_name" >&2
+              exit 1
+            fi
+          done
+          : "${CLOUDFLARE_KV_TOKEN:?Set the Cloudflare Workers KV Storage Write token}"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces/$CLOUDFLARE_KV_NAMESPACE_ID/values/$KUYVUB_SUBSCRIPTION_ID"
+          curl --fail --silent --show-error --max-time 30 --retry 3 \
+            --request PUT \
+            --header "Authorization: Bearer $CLOUDFLARE_KV_TOKEN" \
+            --header 'Content-Type: application/octet-stream' \
+            --data-binary "@$RUNNER_TEMP/kuyvub-kv.json" \
+            --output "$RUNNER_TEMP/kuyvub-kv-response.json" \
+            "$endpoint"
+          jq -e '.success == true' "$RUNNER_TEMP/kuyvub-kv-response.json" > /dev/null
