@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - Surge/Configs/Surge-Family_Remote.conf
+      - Surge/Configs/Surge-Family.conf
       - Surge/Worker/**
       - .github/workflows/deploy-surge.yml
   workflow_dispatch:

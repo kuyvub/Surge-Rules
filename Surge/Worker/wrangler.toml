@@ -9,4 +9,4 @@ command = "node scripts/build.mjs"
 [vars]
 MANAGED_INTERVAL = "86400"
 MANAGED_STRICT = "false"
-PROFILE_FILENAME = "Surge-Family_Remote.conf"
+PROFILE_FILENAME = "Surge-Family.conf"

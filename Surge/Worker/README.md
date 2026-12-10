@@ -1,6 +1,6 @@
 # Surge Family Config Cloudflare Worker
 
-将公开仓库中的脱敏模板 [Surge-Family_Remote.conf](../Configs/Surge-Family_Remote.conf) 打包进 Cloudflare Worker，运行时注入 Cloudflare Secrets 并自动拼接 `#!MANAGED-CONFIG` 头部，供 Surge Mac / iOS 家庭设备作为托管配置自动同步。
+将公开仓库中的脱敏模板 [Surge-Family.conf](../Configs/Surge-Family.conf) 打包进 Cloudflare Worker，运行时注入 Cloudflare Secrets 并自动拼接 `#!MANAGED-CONFIG` 头部，供 Surge Mac / iOS 家庭设备作为托管配置自动同步。
 
 ## 一、GitHub Actions 自动 CI/CD 配置
 
@@ -11,7 +11,7 @@
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token（模板选择 **Edit Cloudflare Workers**） |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 控制台右侧的 Account ID |
 
-之后每次推送 `Surge/Configs/Surge-Family_Remote.conf` 或 `Surge/Worker/**` 到 `main` 分支，GitHub Actions 会自动：
+之后每次推送 `Surge/Configs/Surge-Family.conf` 或 `Surge/Worker/**` 到 `main` 分支，GitHub Actions 会自动：
 1. 运行 `node Surge/Worker/scripts/build.mjs` 校验模板完整性与防泄密检查；
 2. 通过 `wrangler deploy --keep-vars` 自动部署最新 Worker（保留 Cloudflare 控制台里已配置的 Secrets 和自定义变量）。
 
@@ -39,7 +39,7 @@
 部署并配置完 Secrets 后，在 Surge Mac / iOS 中选择「从 URL 下载配置」：
 
 ```text
-https://<你的Worker域名>/surge.conf?token=<ACCESS_TOKEN>
+https://<你的Worker域名>/Surge-Family.conf?token=<ACCESS_TOKEN>
 ```
 
 Worker 会自动在首行注入官方 `#!MANAGED-CONFIG` 声明（默认 `interval=86400 strict=false`），并附带 `Cache-Control: no-store, private` 防止中间缓存。

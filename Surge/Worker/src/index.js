@@ -20,6 +20,7 @@ const TEMPLATE_KEYS = REQUIRED_SECRETS.filter((key) => key !== "ACCESS_TOKEN");
 const ALLOWED_PATHS = new Set([
   "/",
   "/surge.conf",
+  "/Surge-Family.conf",
   "/Surge-Family_Remote.conf",
 ]);
 
@@ -129,7 +130,7 @@ export default {
       });
     }
 
-    const filename = String(env.PROFILE_FILENAME || "Surge-Family_Remote.conf").replace(/["\r\n]/g, "");
+    const filename = String(env.PROFILE_FILENAME || "Surge-Family.conf").replace(/["\r\n]/g, "");
     const headers = {
       ...NO_STORE_HEADERS,
       "Content-Type": "text/plain; charset=utf-8",
