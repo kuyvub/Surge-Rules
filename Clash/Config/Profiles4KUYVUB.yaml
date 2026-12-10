@@ -356,8 +356,8 @@ rule-providers:
 
 # --- 策略组定义 ---
 proxy-groups:
-  # 1. 全球加速、未知流量兜底与故障切换
-  - name: 全球加速
+  # 1. Proxy、未知流量兜底与故障切换
+  - name: Proxy
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEiUlEQVRIDb1VW4hVVRj+1r6cS412oObSDNIok2kjRQ9BRA8GZTd9EQppanqZkKZOJUlhBFlKDxXOMJIhlWUl1eCDEr0UYQRFScioY5OamCLNFDNNjue697r0rb3PPmfKGXuqBWuvvf//X//33zfwHy/xr/oPmCaEuBEKKyB0KzRvOGYcWh+F8o9gjShdSsf8APsLrfCyj/HygzDmWqRdwEqb2g4V35yfYNSHCMo7sXbh1FxAcwPsraxByhuE7y6JLLZSQQhoUyaIw690pMz1AZ/MQB6HUnmszXzxT5CLAT4pPwrPewOuvU22CkdhxMcw8mue4ySthp8eQFBp6PJTBNcVhNU+rGva02DETje+9xTvhefvg3B8ul4l4yWI89vxQEuhLvRR6VZ46W+gJcG5k+V61CbKCNV96MkeSMgND3ZdaIbnHISf6oSmch324uEFw4lg/dxsPHQVn4Bwn2VurqblNRZT4jNyYXACrrwFPblpy7DxjJfR/XAznZAUrFa2zKncSm4WEg81DaIaDAvB0EgCRJv3ygybm12KitNX01oDGGYpStMrQkWh8hjC0kAiMO8ZmmZoF8Iq5zVo2hryvcLIKvMI3j2dsXdjDyanbxJaLIksUfodrG+/ZG3HoGLIFAsjcC6zVXSe+biLircLAglplqGUW2blmBkuySZK0V3rosbvGJjOIS0EpLqZCd/I7KUhg6ewoWUkkreP9Vd8j9cmbjML3HvofQGP5z7H0KSGDvJwUy5kpZtSIzUAuivonq11gbdYjpOsB8GqaGfJkuawv9Rn2Db1AoLgIC5fOA3z6xSebCtSyV6LFy0pf2PiFdIeAUyLpcUhCiWtZZK4RUjbteiApnJpc8JolQp0G+3CeLuEcA6JcumYCK76Aa9OrI41154BLbENbnMRar4kAAoTrN9aNfC0nthtBWvA0XelbBOaIi0HJVaI0PkAr5xbWgfRZhE0rQ/YH1JNWHocokBycFUMRwH7IgKu35nzRXAuaRqSyeVQmLqDMiciudCsBMOPaknS5WOWFgMU3MPIhqfg+F1Rh0bSFsji1c6EZieIklOcqKNC/jFiEO6LWJvGm1k96yAIHKqj8GaOW3oM8Hpb0Ww6t1v4/hZ2YiQfPxJvaqdDcSXPGje8Gy93jCVcK+tAvmiQ7UBoOLbE29jaHSlqdDLwJsqFU+AkaHSnzUGyqY4JNKF6Dls7x2ZZAWfjmaeNcvujPJaLhzHz5/sJvzGLLOWZM3cK437KuKTjUFm2tZOntV7LUTN4zQ38jo3vP93mZJznDZw8ZxNF1QUDuQrbFn9n1dn1dwAS3PzPvVqkd5KVYdNEQtHD5SDT1S+NMRtYwp2Oi5XGuPfDSy2KjNByhr3Si6HF+xuX5gCImP0nVwn4Q3BS13GqWsuTO5oOGbgsRZvsqADI0uEhWp7Hjq5vE8HkvMiDhIHesSudbKbPaNNDDcsJ5tmOjmxis0IFARznCGP1Hrzybuzobvwz6krm82CWAPIn0yjheleZ5UaYVi0c4/LPpoz4Eb+cHcNXt9fdm33tf3v/C+LmCvv9LIzTAAAAAElFTkSuQmCC"
     type: select
     default-selected: 美国节点
@@ -379,7 +379,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -410,7 +410,7 @@ proxy-groups:
     type: select
     default-selected: 住宅落地
     proxies:
-      - 全球加速
+      - Proxy
       - 住宅落地
       - 美国节点
       - 台湾节点
@@ -430,7 +430,7 @@ proxy-groups:
     type: select
     default-selected: 住宅落地
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - AI
       - 美国节点
@@ -452,7 +452,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - AI
       - 美国节点
@@ -474,7 +474,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - AI
       - 美国节点
@@ -496,7 +496,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - AI
       - 美国节点
@@ -518,7 +518,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - AI
       - 美国节点
@@ -541,7 +541,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -563,7 +563,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 国外媒体
       - 美国节点
@@ -586,7 +586,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 国外媒体
       - 美国节点
@@ -609,7 +609,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 国外媒体
       - 美国节点
@@ -632,7 +632,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 国外媒体
       - 美国节点
@@ -655,7 +655,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -674,7 +674,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -694,7 +694,7 @@ proxy-groups:
     type: select
     default-selected: DIRECT
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -712,7 +712,7 @@ proxy-groups:
     type: select
     default-selected: DIRECT
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -730,7 +730,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -750,7 +750,7 @@ proxy-groups:
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHJaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yNDwvZXhpZjpQaXhlbFhEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWURpbWVuc2lvbj4xMTwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgqqFuwWAAACgklEQVRIDe1TzUtUURT/nXvvm/ErUqnQMJ1NES5C0lpYRBJ9CBEtTBBatGvdwmX1CGrTH9LCVZAQBCEtKoSCXLSQECeF1MiPad4047x7bufONCMzWElt58B959yP8zvn/M55QEMaDPwvA7RXAHenp7nQyb3MQb8C5Zxy8002vUQh4j9h7CnARpgaaNMYJeVOWEf94pQDYR7sZiNL0x3h4uLvgvw1QBT2ndQad4loxAH7nXy8kygoworsn+asetQZLnzeLYipP3Qh1HYidYxYtXEcrxdBk4Zw3Qois4fdEVLUpRVuJbm4Jqf3dm52rJoKJBvKPUhdSwaYgHNteUvfyLkxIrTUYVcRAk2ImZaDoas3bPxhtSmvvtL4TLbyoDZAmGqPyL1IaBryuRZ92hU+Kh71mi1oXxeah0ef08rLVVaJNFueMfbQKxqfslWKood93dtMZyTzwaKk63zKjuvgaimSt6UEzPHLcIqvsBVCSUUUmPMF+vJYnJ+VAmTC3rOBUxNEPACGsCJcmSSopV0AlCxfhte/bK99aToB1dUPc+omsPEOLrMojbKtZDfOaWuT0ZOL700UHjks43CfwSME0uX5kK82oNaDguvB5Fj55QOUtUyVJHAAwfBtUEcP3PePoOZuuDgr9ha0UqeDRPGSkUkYMxoXikKlz7wkPmNbgNtalq3Yfu9XqSFl7fyRSUMV1oHlOSA9LU3LgNjTKlQlFKk4HjSW6ag0Ne/59K5VsVZ+p03Z1vFeeSCPXSxjsDb3hnJvf1D2kzAYlG99pfLzCNuz0gOeItJLjnYBKkWsCVuB9x0B6yTbzOprt7mQL9EokGVhBFJilNlaqDo0jAYD/8zAT2J/+ZdCgtpaAAAAAElFTkSuQmCC"
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -769,7 +769,7 @@ proxy-groups:
     type: select
     default-selected: REJECT
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -789,7 +789,7 @@ proxy-groups:
     type: select
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 故障切换
       - 美国节点
       - 住宅落地
@@ -857,7 +857,7 @@ proxy-groups:
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE6klEQVRIDY1WW2xUVRRd59zHPNqZYSpthRYYSiVqtZKUIvCjfPDRqNGEgBoS0JhoQhCjRCN/82HiC0NEIvKlifoBhA9MgPhl4gfIKxFIbLRVW3nIACmktJ32vo5r3+n0YS31JDP33nPPWevstfbZ5yrcoxV/MLab9Dss29oAo7dqjQYoIAxx01L4yg/8I96oc764TgWzwXD4zFYsQg88vHtzc8vObSbCassBbt/4EXdv/wQn0YhkahFqcm2wnMYIUXAmjILPvceT3xaViv6NNoPgpT1PFgLL2+e4macWFLZjrHwDQ3fOYXjwAqJoDCCjttJYuPRNZOZ1IJUpsE+iCo5FQbB915pU31SSaQQbP2pbkUxlD1u20xp4AYwJ+QuoigWlbc4zsOwcCg/tRrr2QfRceBn1C19E3f1d7CeJH/WaKNz4zir35yqJrt68sGd1IZdfcSSZbm71x3x2KyhlQ+skwakRnw1XqpQFb/QqBkpHeb2Cv/v38/573ofQtm41MEfeP2UKVdw4ggPnjFMqXz2aTGe6Bm9dwp/dbxNogrs6dvxKCEYm0cgCJELLzmLxA0Vk8mvokYZX9k7kbffZ11YqP0YZ8Ec3pWubupTJUudRTp7h1RSSSmSAph0+x3toWvoWvWiLiT1GbyecLsGUSXbxkHGV8nbIg0gQRWVOpO4i6izNGB+pmuWYv2AjgmAQNdnHYDMKiUYMr8irdxD7sJ1a4rdT5I7Ap+58matbx+w4jsE7J2HpNMdOlUrkidjlYkHhdWTzq2K8iAuKwccXJFhK6w7B1kaZ5y3HtuLlc7i2UmhathN1DU8zz7MkrcpFzXWC75N89wwX0cnU9BDxNzlmnIFSCKZgqw9Oe9eVQqMRfcabZIrSFgYHTqGveye5Q9hOHdPzYwTerTiCTH4tcQk+S1MEJWRJK62mgct4AYxCP15l4+JXmS1uLFUitYSZshbpzKMVn5Sk71QJJ9lkwYKtPjzrU9aqDJMDKneK+8DB3Ttncf2vA+wyqM11onHxK7Es5eHfkEgugu3OI2HEhU0vSfQBtolMieHMiKJCYOI0rM2txLJH2nHr2kGEzJryUDeu93/B8nERKe7oGkaUb+hCMt06QRJLRGwNZb62HAl19iZpKVI0NG9hketAf/e7rE9n2WcwcvcSSle+xOWe92JPVCwbaDIxia2VUQdDPwgp9OwM8ZtKEkh58P2BOKMq+e7AsmpRHu7Btb59LI59hLJYl4JQsHW537lI/c7bc0RRZR8Z+oWysar+R7t98zhGR3rpCbOemIKti5uUR5f3SrhzRSHZVb9wc1xJK/WoyhIxjXNoafsM8+avpw/xhtwr2HGO1TnJQ8GYf8JNzOVFSCNbaPj+uDxUvGF5CUdRm+2g2W1cPSBYgin0MYFUPWPcbf6Y94eT4Ih7NElFSUuXJ5uUDSmOCZLWN2+FxamCIViCKTATu2TXGtXHOrkhCqJeNykks5mumKojNPX3eC9k656gNJ8iN385Ih44giFYAi5tgkAe5CQKfG+97wXHxHTbdWnLdCLZeAOl70jwK4/NN9Da/gk9aeKBExyTuVNPM8GcPlt62IrGaPe0v9nSahsfO6VwhayQ1Xp1uaeI7H2rkK9/jhqFZ4LI//+Hfsww/jf52ULpIrNFc8dLtgXhSMm2ct+EoX94rs+WfwD3OETRTEn4mQAAAABJRU5ErkJggg=="
     default-selected: 美国节点
     proxies:
-      - 全球加速
+      - Proxy
       - 美国节点
       - 台湾节点
       - 新加坡节点
@@ -1204,8 +1204,8 @@ rules:
   - GEOSITE,cn,国内网站
   - GEOIP,CN,国内网站,no-resolve
 
-  # 已知非中国大陆网站走全球加速
-  - GEOSITE,geolocation-!cn,全球加速
+  # 已知非中国大陆网站走Proxy
+  - GEOSITE,geolocation-!cn,Proxy
 
   # 其余未知流量走 Final 兜底
   - MATCH,Final
