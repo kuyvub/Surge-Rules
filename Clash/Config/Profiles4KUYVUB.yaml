@@ -7,7 +7,7 @@
 
 # --- 节点订阅（请替换为你的主力/备用机场订阅链接） ---
 proxy-providers:
-  主力机场:
+  主力订阅:
     type: http
     proxy: DIRECT
     url: "@@KUYVUB_MAIN_SUBSCRIPTION_URL@@"
@@ -19,7 +19,7 @@ proxy-providers:
       interval: 60
       timeout: 5000
       expected-status: 204
-  备用机场:
+  备用订阅:
     type: http
     proxy: DIRECT
     url: "@@KUYVUB_BACKUP_SUBSCRIPTION_URL@@"
@@ -384,13 +384,13 @@ rule-providers:
 
 # --- 策略组定义 ---
 proxy-groups:
-  # 1. Proxy、未知流量兜底与故障切换
+  # 1. Proxy、未知流量兜底与 Fallback
   - name: Proxy
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEiUlEQVRIDb1VW4hVVRj+1r6cS412oObSDNIok2kjRQ9BRA8GZTd9EQppanqZkKZOJUlhBFlKDxXOMJIhlWUl1eCDEr0UYQRFScioY5OamCLNFDNNjue697r0rb3PPmfKGXuqBWuvvf//X//33zfwHy/xr/oPmCaEuBEKKyB0KzRvOGYcWh+F8o9gjShdSsf8APsLrfCyj/HygzDmWqRdwEqb2g4V35yfYNSHCMo7sXbh1FxAcwPsraxByhuE7y6JLLZSQQhoUyaIw690pMz1AZ/MQB6HUnmszXzxT5CLAT4pPwrPewOuvU22CkdhxMcw8mue4ySthp8eQFBp6PJTBNcVhNU+rGva02DETje+9xTvhefvg3B8ul4l4yWI89vxQEuhLvRR6VZ46W+gJcG5k+V61CbKCNV96MkeSMgND3ZdaIbnHISf6oSmch324uEFw4lg/dxsPHQVn4Bwn2VurqblNRZT4jNyYXACrrwFPblpy7DxjJfR/XAznZAUrFa2zKncSm4WEg81DaIaDAvB0EgCRJv3ygybm12KitNX01oDGGYpStMrQkWh8hjC0kAiMO8ZmmZoF8Iq5zVo2hryvcLIKvMI3j2dsXdjDyanbxJaLIksUfodrG+/ZG3HoGLIFAsjcC6zVXSe+biLircLAglplqGUW2blmBkuySZK0V3rosbvGJjOIS0EpLqZCd/I7KUhg6ewoWUkkreP9Vd8j9cmbjML3HvofQGP5z7H0KSGDvJwUy5kpZtSIzUAuivonq11gbdYjpOsB8GqaGfJkuawv9Rn2Db1AoLgIC5fOA3z6xSebCtSyV6LFy0pf2PiFdIeAUyLpcUhCiWtZZK4RUjbteiApnJpc8JolQp0G+3CeLuEcA6JcumYCK76Aa9OrI41154BLbENbnMRar4kAAoTrN9aNfC0nthtBWvA0XelbBOaIi0HJVaI0PkAr5xbWgfRZhE0rQ/YH1JNWHocokBycFUMRwH7IgKu35nzRXAuaRqSyeVQmLqDMiciudCsBMOPaknS5WOWFgMU3MPIhqfg+F1Rh0bSFsji1c6EZieIklOcqKNC/jFiEO6LWJvGm1k96yAIHKqj8GaOW3oM8Hpb0Ww6t1v4/hZ2YiQfPxJvaqdDcSXPGje8Gy93jCVcK+tAvmiQ7UBoOLbE29jaHSlqdDLwJsqFU+AkaHSnzUGyqY4JNKF6Dls7x2ZZAWfjmaeNcvujPJaLhzHz5/sJvzGLLOWZM3cK437KuKTjUFm2tZOntV7LUTN4zQ38jo3vP93mZJznDZw8ZxNF1QUDuQrbFn9n1dn1dwAS3PzPvVqkd5KVYdNEQtHD5SDT1S+NMRtYwp2Oi5XGuPfDSy2KjNByhr3Si6HF+xuX5gCImP0nVwn4Q3BS13GqWsuTO5oOGbgsRZvsqADI0uEhWp7Hjq5vE8HkvMiDhIHesSudbKbPaNNDDcsJ5tmOjmxis0IFARznCGP1Hrzybuzobvwz6krm82CWAPIn0yjheleZ5UaYVi0c4/LPpoz4Eb+cHcNXt9fdm33tf3v/C+LmCvv9LIzTAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Global.png
     type: select
     default-selected: 美国节点
     proxies:
-      - 故障切换
+      - Fallback
       - 美国节点
       - 台湾节点
       - 新加坡节点
@@ -399,16 +399,16 @@ proxy-groups:
       - 香港节点
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Final
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFQElEQVRIDZVVa4hVVRRea++zzz3zcMBHTr7QKRsyKRNfiQaaYFD9kxIi6eUjgkLqV39qjH4UBJYVSGNpURCK9BKloqSXoGlTkBKMmo9pnJlSmZk7956zz957tda517Is0n1Z9+y9z17f+tZrH4QrHOWP22dpxLm5C+GfqgrQK626Gw79vB87oHiP/zz0f+vBD9rfa2nRK132d3wBIhbriHjyCeZhTeOKoz1XZKB79/RSq1VdJsIZuRO4SwcyYnODgqFK+HwgDndGlx75753WXE8DpDbv6+AXaF+kQoRQHgEoKbNswggt/tPA5H2VSSrDVTTiZtFQZqBsAao5mKqDJPd4enDcM6P0zPZctSSp/Tf2CBgUx4mtssQqAg/UVhho+64yP4DeHiieCtUMUDOliFMWadCxA5UNQvn30U9aim/R6iLaYof4XB0U2EAxlydGoHKGaf2RmshnncTgVB5m1g4gFckBM5acmBn9tGQa9DiKFxKHJ2bjEQfb5gjeIyRMRPEvYzXyDC6eoAFgXZVE6QLQ5iaqVAACU5L4ypOFgUFUXVAH947B0d6rG4AB8kztraS4NeR6QFNENsWdWUW9CzbKtDeAjsEdB8eztiJ9DWi2KMAXwD2XIFcbsiiWqm/4GsY2zzCox6gQgfYRjVpx5OEo6AcNxgHyuL/x3u/vw9xsKGHMxDjG7IVmUZwJXohrdQOFEdkjji4ftGk4U52wHxpb5yXstk0VNGhzW+WdOa8mK3/Y7Yb1c4kuPWq3LV6bnLr9hSyDnUZJslnEf+lHEiP1DWCbqNhNouPKZTuRwlnbFZ/MsubFwdbdzw0ob+bS9rt1yPQBIRI8zMeOjoABu4R3UU0MK7XECWHxfhByNwTOIzlCDOF0KcvXBsC7ulffoYKLbw5Og+EcOIf9aHFVJe0bb0p6c55SV2mUfyzfsnQRk3/KSfUYBuWzbIAtJJwUwJc4mhtdFCsJWWTL4XDHzEF+8fbEtxbO1mQmBy7HiBGsp118foLW8LJWeorL/GvZeXMrx/UVjVFTkBxKXpk9Tt1fXU1Q6gwDQ8dh2PZDmc1Kg3HNJZnVxypt92fXLpgHpZZtmZV4ckMRp1GhQi5VuTJkJ+IlIxZ85YyJNVcbrYmA3eGiZkUa5v9OCkHxbcVqZLmC0A7Gp3JsXG8kR4zPYKyAShwvjBU7iEK6FnfBknmtgpTnLFPOkSYzg2Gn9Dwy6Q30+becxhI4PENHMKVg5kkh/NWxAlKToqkCz6W5ChKyL2SKNfezDC5Nym2MqrRh0ubeEA1nuWka93xe7u2EJQ3HGGy65y6tVZo8izCJZjEXv4R14Z2wr6+9w+FaFUnnOvbE8tXg/LN8+iiVz8GQTz6D0dNuNFo3O4l1wVoAeMi8DlQYLDZrhiLOvrc0EKv4q6j47lxoLgkkR0uhvg6yiu2rXH8IkrHrMDZgSBIsKDWQ2vOiubwSo6g4g2GEr/THo/Uf9UaYMapEqgBnlrKs3UMnoAd6QntcVVW/hz2QNAoIB5eBZIjnMjjm9R1EFU56i2+WnthzQF5FRPYwZHyScSUXcv9onnIznIAdaPUO6Pjlga1Jsxowez/tc/f0bKyK4uUOnHOQTP/Rs7uQGpbTufOguQe4g6HBurQxrW5WVH36G9pyde/wmBf7eiuz03JYuuiL149drgF1aC5/nq1aQ9WRL1HFoEwCWpe4Y01SSlrWNzm9b3n1ofG/pnqdz2kTZW7gcsHlXD10ANM3dZdSSpaZ3E9MKhk0pik02go2eTQNefrb+/1XfQg7ZvJ39MrGHyRlw+INXc2zAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Final.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -421,8 +421,8 @@ proxy-groups:
       - DIRECT
       - REJECT
 
-  - name: 故障切换
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADWklEQVR42s2VS2icZRiFn/f7/8l0Yida1NKL0SqFLBRc2IrES9KVoGigOJGSjdBl3SgILoSk4kYoSMBNQaFarDiThZfgFZvEQkDoSihKQQTFCJN4ycwkc/n/7zsuZnKZNgZs8fLu/gvfe855v/cc+K9KwiSM/3vZVsgB+PrhAwQescELb0mYGZIKEbPl7VkNz3kztI0shQhA84Of6sLguwAqtt9dS8VdTxNDkZ0spZo7/Aw3R4+y0JgEoFCSLt6XoRGPkfrbkUuwTeyFQDGxlcntPmuHplfXWMeb0DuzuVQzh+7B6TVqLeG9AzAj6DzPcoubZMWD0xXqCjzQ52BxoR94CQoOSj5e130CNP9AjmbjTcRNNAMobEKZ1FgVJKFz9hUNAlD3IFUAKHVJVHB2suT1YPUVdsb3U0mb9MVZvHeaGYqp/xzx1TdneOjuMub2YNYilcPJYTJkAotJwxK/ptOaGYqhjITFKhKZlbw+G3iCjJ6n0vAEHAEIvm5H5lIgbQO5NH1N11SfD+xD4SLYHpIgEOyIHI1wHsc7oJjEPBnyKHxJb/+35GvGUvUoQQcx30K49rDNIzl6XJWGm2o3+OjO9+l1I1R9ijMHOAAyBj0GArIGNV8hcNge/+GyPrnrGL3uHIm6N0ps/F9Jv4j1Yf8pbtQIKwnkOjNptEnQQDQJODwJRounbOSnywAkzRbNGPwWDQCcgbRq+uC2Y7gggjMUBJYnhFM468MjkCcfxdTCq3Z04UV9TJYcnlkC9+57DMcdmCWEtRYhxXBkoxrN+vTVVjF5MMv+5R+JbDcJKb0W09I8afmIjdL625usIhGXMIaBRQTLu5A3UgOHo8UfBI7bKC0Vdz1NsL1EIUEYuKgjjgiKydgimewU+V/aQIbxsY3iATTRMbRi3ZNGYIgd5ljRCza2/J3e6ztBntepdxbNAIUN/T1wA/D7ygF7kpfb13+TVXRVSFP6zKjqjI2tvKFxHD540tA+yNG9xQDB2t9Ct5Ne3WDZeXLNnVTte5qN5zqmFaTaac7lFhH7MTYPFRwiuJhESww0ptrmQNgyB3SavXo7/k1no+E1E7yewFlnsB4SPYgkPWHHmdU4zmwDiYpE3LpNjC4iRgnGXwTOlsn2jwT++PXJ8q/Wn4jnqHZyezUfAAAAAElFTkSuQmCC" # https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+  - name: Fallback
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Auto.png
     type: fallback
     url: http://www.gstatic.com/generate_204
     interval: 60
@@ -434,7 +434,7 @@ proxy-groups:
 
   # 2. AI 总分组与独立平台
   - name: AI
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB+klEQVRIDe2UvU+TYRTFedNKiUZigjAQoElBRzbjB462gf4ZDCSsCnHzD2BAjYvpJiDp4uZEsCEMwoYaZkLAGHHwIyYkxNL6u2+f2xwxL6UTCzc5vefec+990ufj7ei4sBY7ECXp9Xr9MlpO9C9RFH23GO0KbhjULMZ20A4b9Iy/DJkFfwQL3kquD3wWbda1M3kaM2AbqP0iGPIB8JciWm3GtZae4oI0K53xZpK3QVXEgmstPU1laVT6kaDTBuBT4L2I5ZaDQ2OWJtsOt3nI7xDU8A98EHwq5M1ZT9a1RE+RHa7bPuQaeOcJ/GtvhveCA9FOP2wK7XA/ScNzG0Y8Kbmf8EFZRA/bepMPGzEPbBvM7IreCgtch3+1ZLBHssBdcn7Y1pt37T+PuBwGmKtoAfEz0T7A9bA3RFvWvrQHFNgdL3qMv0ruhcQjwkfh90GFF3xM3Sv4naAXbRb5vRA3HMkZ0I4t+gCa7GV/k+bme4lrEDqB3fF27AfFA7JISZqb7yX+2CHY3V4BFtfBE7ALTpp95OZAdxAeshVPjTPjHm4dpCwEBbRVfCwu6epxMuGHOn3lW8SXwow0fFPmLMUjSOTAkQiPE2Z7/YTUGh33evi0aDYzZ7foJngL7G9VwT/XjPikrZEogZ4g9Adv7g0YA13AtvsGuLBz3oG/wAvnY3SBzMMAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Anthropic.png
     type: select
     default-selected: 住宅落地
     proxies:
@@ -450,16 +450,15 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Claude
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEiElEQVRIDd1VfWxTVRS/H++99nXdSrcRxWwYJrJuzTYVIuiiMdFI/Jo6soIaiIAmIpI43YcYQhYlaOuMMS7BTI3+gbqtQYkYJobodIYMwx/MZh8gDDBz6mAurGvXvnc/PBfzlo5a/9ebtufec8/5/e6593dShP7rA+cqYGDHfQVFeb4OJsWl2JhsDkWjXMW2tbWRhuRQPUN8oCby2XiufMdPnMnV1uvOr/Lo2kZT0xpXLEW3Ofv18aGbC92uqCa1TY7v36yWa3M2FY8ZxDeU79aDpsa3Q9wPKlYjaDkhGHEhLji5oy+FthCEl8z86Yus6uy0Hb+yWRX8+MLDpT0NDXTNO70ztuQvpxmXGsV1secfrVAJAuHiNBMww6NqDeDPmFT7gBKyR/NeXKZ8mWMBwWDTutWL3XkjK5fTg4Mt9SXBSPSLFONfFrgMj+7Sm1QiRuK6OcZmZ38ZHx5pDa01CH1bg4qEkL16gXY+E/zv+AzPzy1PlCAqjvhNo/Jyyjpr2WxrImWPF+WbgxKqTdiiyiBoN0IyEBf4cb9O+g1Cllicn5vl1p3/9OhZKjr14mPFxEARU6ObbS7sNGNNEuEbCz3Gc9NJ632JZCmSKEkIKfDo9G5biJTF+P2BSM+3GWedn2YRODunWtdv0CmJgJJKoZqTcJdVXKLLUElcp2ixlBjwCZpjorki3NWu8hrg7XZdz4p+R4nE2vavE8qXk0Bt/rTtAb/H543AaZ9iAqBhqASoAlFMlJLOJi3+rGGQmyjCqzHGlW6NLk1a7KNApFspD83LdLQ1tMug9FaLiUsANQ0gk0iKqbQQh6hENjzk0/CQmtKPGtCAimyZ160dAW6QprwA7lias/cszg5fCYKfeQIi5XEk5TXg8xEslwFJEGGiw5mZOjCAL6gWw0pKNAqSPWwzdiyN5VjaTk3sjs1N9/X1MYdgQZLjzLQnG9cFvW59L0b4Xi6FG8jUBxGCGOfyKFyfD0ACULEfSWzrGp4C0lcC4e59Cme+gkxQNR/YUV9S7DWaNUK2wf2fgG8/wWSNQMKkBGtAqBEq/X/E7ScLPQQ4ye0IyzvA1sDC5+BlVaC6uKYMb3Fp2msQlA+dvBOaedKt03fTnHcQjOshSYAtA3saKnAlGK+rinSPOKCZdkEnq42aMvJWcZ7ZKYSIzSTtVSkuPs9z0X1MiIgtxTCATjGGGoFQt4SMgZK+ytPp96PNodpMYGeeRQAv983FxNzGE2f4PX6EzhS4tENcyMFPzYo9Bqa18ACJ4JvdvQmbfbzIrW+wmDwK5K8aOj1weuf6Bx1gx2YRlEd6DgbCPfuHg0GZctEPCSLXJqS9Cf4HBMV4pcT4N5WcFLgFJD1hGrTDTvH90PWbpcDVDrBjswicjdDcSAg69aEUsx6pfv3A2LGtDYWglBVwdRMq5pZI10SSse3QziUglbrycHdvebhrr5Pv2JwEhIvjCcuuLQ9Hr/wPmIv4DX7TlQ/d8KuTXAnVTiZTdwkr3ev4rrY5ZRpoj57LDJYWPR9PW5/YjPdn+qvfiH6Xuf7/zf8CST7+rz4zF/MAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Claude.png
     type: select
     default-selected: 住宅落地
     proxies:
       - Proxy
-      - 故障切换
       - AI
       - 美国节点
       - 住宅落地
@@ -472,16 +471,15 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: ChatGPT
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD90lEQVRIDcWWbUjUWRTGHWcam0lxbAsykjYk7HWjgs3CSKIgCmK3oqCI9lPZlw2K6kPsZm2vRFTQ14QQioyalnYLrBS0JskppM2USmx1Gs0ZGR1nHF/Gpt8z478yhUKCLty59z7nnOe83HP/TFLS9x4lJSXWQCAwv6enZ2VXV9ecwsLC5G8WE4Qb+vv7n0Wj0U6mj9nFuaqjo2O51+u1d3d3T8G5Y1QOibhgYGAg1Nvb+4fP58tpbGx0aOV86x0DZ/8jDzDf4vRmZ2fnoq92RITZipYINxpG9fX1aZAfAPcySyORyGZIc9FZLwdgbD/qG3bDVmpuJvozGFVKWF5ebhEZBA3MV6FQaMswIwCcHyKxkIIbSR7HiOhniB+hGMPgqEDI/4Q4xHqwtrY2VVgwGJyB3rW+vr5K9kuFaYDVEdyJxCnx+6EjwuHwwtTU1NJYLPYS0ePk5IQoJSVlLucbNpvtUGZmphnHhXa7vQJsgslk8rMvBStqa2ubxH38bTablySoP/mF1IL3KuZ1wZxvY3RSe4wukUEx9d3E+hqZsruen59vkZySrcTOjcxLRm5mqfAhQ32OQqS9vX22BHDcMRyAF1GyHtY2ynQAR/vYeyC9S3kWS19vgwrsJJhW8Gq1sPAPA7J1MnK5XDaBOLgLFr8DjIqRPeLyphkG2oNVIYuid4HApkimCwZrAjtl6MYLjdcwgC0rK8twwBUk/0QHjQWPMf9zOByNhtHgvobMatDLSU9Pr1angTdAvod72MGbyZR+3AHp1bC3ZGRkrBLI+TyG8/Ly8h5CMg+oX/hnYww6z51O5zIyroS0QHKyucc5mpaWJruPgwj+Ir03KMwS2tLSMpELO4eDCPgTv98/09DmEzITrIYyFQuTLbpl2rvdbju4HuMvOid6kY3H4zkCWRNp3uci99IdQavVuou3sRhlD3gZ6R9Wn9OyD2jR6ZgZmcU7SoTZ2dnCM9Br0HnIUGcwXRC+Zq2lVPEo6BILBk5Sj4HX4XQNEV8ki0siIIPjRnti+y/7Cn0RhpDrgHGllJubm8ejdBblMOsd8Gr2b3Cye/DikzhfZl6V3WCJnqLnxKlfn3XhwwYlOIZSnSEgg/mc/8FJEXeTJZxS/qA2lHPW/cJYVd536JbzpoZerhSMgfBHIghiEH8DBj64mshgO8TNED3D+VoqZpKMs0uZf6Y/8pHX+StOQhjd46J/Y66AuEAkkDfRAL/z0bMa1hBvA+/g9U41sC+uvMgFlOUKhvok+JgvqECv7gPZQh7RZJUPx6fR0Zd26xdJR1JobW0dR8eMp7fHsObiqEwlZAYgDuLwCfjqkWxHjel7Q5lyKWXON/0DMNqI3gPbqoXTPFdW6wAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ChatGPT.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
       - AI
       - 美国节点
       - 住宅落地
@@ -494,16 +492,15 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Gemini
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADNUlEQVRIDc1UTUgUYRh+vvnXUXcldW0t1xIqi05i2A8EQkSHFAIPnQrz0MFTRGEUdEisg5f11MEob9ZBOoRGIAjRxUCoQxGmq2bp6v65M+vM7vz0zbJr7mrsSh2cmY/ve+f9ed73fd4ZYC9d8QsXzjtrNzlxuzHmYfdm7CeL9WOKNUy0tdWBMK0KV976tb3LW6xf0QCqWNGlllS7QuUHXSul1V3FApBiDGev3PClLPIxJriqwkIlwoJ7NUyklp6h7vlC/gUrsDs72RBb5l+T66oWpFo4a0X2VS+V+fwvqe6fAT64vX0x2dP+XajBUokXPyUv5vh9WC4/3D58fPBRIYC/tsjJzndU7lMSdXfnlAasclWICG5EeLfTInquBOUFSZv0T+u4j4fE2glsR4DPT5sbLX3fQHzjQMds9AgCieMIsh4a1EWDVyLKV0BjJYB6M3TQbROjKVu//blXms0HyQEIv/PWm6pwfT1R0RPTaqtnYvXp4LPqKSwTXxpA4WSYhHFib14MD1gmVgjBoAG8+HSX/Mgq03bxt562Esm8ZRn22ZRZ6l6IuTCf8CCgH8KMdgJftDMIpk7CICVZv207xQShlFsGInR/bxsYmL5HJrd9yRZrQRNNKLTuMEfTEkys8jqUDQWiLoDYBQcn3bpsBmmA8osrE/TFhNMi3eSu6bzdk5SMmmhCg5pUYNprMMwgWIsBl6qkILnTnWlREBb8NKfhqV6ymAXY2srsO4yONjculwkDC0xNx7d4AwJqE0KJYxA0D1214FMuaktd6fOHZFCSyTaSd6x3ZORXpPTy6Vcyr4sqz54LmRLiFp0asDQmvS0BjC2me0476YzpzeADEt7McMthxwq26NH+5uqTX6z3zmK0Eay2n/LgVOGBaPnAbLCPKZHZP+xWt83zNpI3NZmDqBr3dDnWZFeELqdsjmbO0LbIIMri6y/TU/fz7fPlghU4Dg1j1xvWbdeUnaytEh0ONM8qp7ha5nrOzucHzJdzxyFfm5EDl54HNEb1G2VhpOQokuJPfzHBHfeiANI4jDVkmJFYkizFTISeZbD/7yaNd41L491ju4lakOScYAzbnyPvBeE3zvQ2bGDFMa8AAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Gemini.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
       - AI
       - 美国节点
       - 住宅落地
@@ -516,16 +513,15 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Grok
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACMUlEQVRIDbWUzUtVQRiHr1qmFKESJLlqYRlFKSFUYFhQtG4X7apNUBguatGuli36CxSKFi7duM2N0KYoMkgqkJTICu0Dok/L5/HOuRznnnNuhPcHz70z7/zOO2dm3jOlUn3V0FTH/F3kbmys0wQHyNsHXzb84wQd4YFu/lthEZ7BNPyCtHrpXIRh+JMeyGp3ErwF8/A3Ypn+Y7gETqr2wisYsFNLRzFoThL/pj0HM7AQ4q7kNmyGHpiFKaipwzg+gsm/gkkOwlbYBNvAF/Ag1S54CfqvQ6HaGH0Omt+AiYq0m8EXoF/OQ6GuMqrxGxwrdJbffDb4kwk8k1w1M2JlaB7JdZUH3JbXYDUNwXvwObczV3sY+QmWV9HWJAd6D58lrEbBCSbt5OkkA5qWYHuOaR/xRxBvxWViPutht8Cq4g/NLVI/Aqud1M9+2tfA5A9ScZvfQ9+clSsonuBDMFlJluKn0PfPahmEK5D4aFa0M7Qs72SyymDScD/fgkv1c09k/Xu35N1dvvFD8LlaxVG6G4x+xTtAVZZc7lb9niFiYTjBqarRKHAuGDXfjMayuv0E34H+SdgIhUqqYQxXe3C6gngV3j8XwPMwuf9W2Bo1rOmVk0wRewpWyhY4DSayICzPz+Atewj82NQCnIX7dopk0hspwxHaM+AbZuGVPQ49kKn0Ck7g8FDvRE63wjGxVL37LcUnMAHx90CoWr2EjleH1yfSRpru9UmVnSWujmzXf0ZXAMpoel4qe31rAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Grok.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
       - AI
       - 美国节点
       - 住宅落地
@@ -538,16 +534,15 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Muse
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADoklEQVRIDe1US4scVRg9371V1V09D6PxMUOc4BgTHSMhi/wAVy4EyRgxggtNdnEMjvggIlHGvJygQcTgQkMQXcgwGCSgC8GdmsSABhUUTeyMhMa0UTLJTHd1dde9nnu7raEICq50kQvddet+j/N953y3gKvrv2ZArihgvHoLRO2BkuuA9iQ+WPXTFT7/4iAo+G48PQLIxwjiMQQhkP3xLe07vM+DViOu7kBYHkPW2ot3Rn8oxP7NyxLAfbUKpPUuAiYwi3SPiaWiPC4+ux2lwb0IS0DaXuD5Y7ntHzYqt+lkGmHlbthGBwpNaJqUrXn7I2dWQuudMAlgmg64L49zm4lz6zFRv61w1nvpAtx/ZhN0uB0qAzRm+KszOffqZ++n1fOI4ushhqCUTeFSnmxb7QkEfV9C2+OY/O32/DwHGK8ug1KvIgwFtvU9tLxNgGHYxCLQP2Lr3J0Ef5TVszO5DKVd6O8+fqK+nnHTFCtEGC8n8Jpe3vyhENoXSM0o0GHr9kkE0oeoEkGZeZiFGp8votRfJjfHGFWFcrKp8z6DMvuhI4rFziy7t+LEKyzFquZZdYPKHcTMrZ/Qa4OfICVnEfetZfWbkDUtfQ6z00GfTKkqHq/fC126B7ZNPMcnQQRO/MJSmBndhSBZhztGJ71Fy1hXYJmDEU7OQMgkX0D0MXY4zBElmDXUaI8vBOY445pM7ijodvDMxc3YmZ7AsxcfKF60qSmFX7acIGUbkCXfUIvVvBMxTLqRHdQg4UlScQkiR8j5FphWnRP1HHU5xA44edkaSH8A6ZxC3H8tGpdnl8bUlX9+6zWs5GbY1E3LOuhyzIq/xoXPP+LBKvLNIqVCSh721Yu8Rt7rnDBSrdiFXmTsNCImT5MWi9pVBEg4PUqWE8QBOG7d8xXMbqaCMtJ9p8pBFKHdmEPLHGSXI9SJAXIBNhjnRXyI00QpzVvYN/BdESAyKxGUQg8Q8Maa9CvoxhG6807ICg8gDth/AHbjzRsX2NGQtyvhuAt1KSm0m6dJ5UvufOlT4b2CFb6azE0EsS12443VLW9CL1HIqcySz3Du1/f8uVKklUOk9FD3+5WmrH4bXh70d6XYgUhK8YDyMiZPZ3HT8NFu8t5/ucJNp4HMPoXZtRTKLWoQMk3Iq+Ja76RPY1//p97Ev2IHpnIUrfkDrKbN0d2PKfdt6C2FA8jai8jSD/H6DSf/OkagDiNp3kXahpj8EKYH3s9tVzf/Cwb+BNeEF/gzYX4JAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Muse.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
       - AI
       - 美国节点
       - 住宅落地
@@ -560,17 +555,17 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   # 3. GlobalMedia及流媒体子分组
   - name: GlobalMedia
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD00lEQVRIDe1UXWhcVRCeOefubja1P/FpQ4sEX/oQmlpkialJxEVETOMPtQ/qgy/S2Bcp1QpWlCKIL5VAoRRbKiIqhaUIbTFtqJbatGkL1bzEUqgxKFpBjcRsdu+eM+eMc3ZzN0sS9cEHQRw4d86dM3e++WbmHoD/5d+uACYJ7J7e2gPK9zBBGwM07Mn5itoDKCUnEVSA1c0oc8fIgdzofLMvAgO+ONX9lkrhKzqlNLCEb5YEaom52SXZ26q/oo16anjj+A+JLdp1K9/Pyr1qYwBTTsxLowWUZtvKqOnV+j5j7BviPJREilxs90EKwdnmAPUa1SxLYydfNunEhed8iPPAjsnOdLFz0gSXyFlXcHbROwRF+SJUqlY/jYCy2DN4knoutIdDbcWx5i+P8O69Anbc2uZbshKmDkBEUd0ryWMRTPoCPuZhpdXXjPyaTmEHVX0NLCQRBCMEJasm2oONXVbrxT5HZF39cIWnVlI6wxc/6rvxyY7znaczrW6vUHtBXFtBGNWYxXxD3i8Km+9Fr/bM7fOsArGaCAAl+yVa6IcSeEiFg+KDkz+JeunZy3e/7xyOyEkWSL9Mvfd8UMTin2b5lwwCgDML9BfgzTyt9YC/gsadJwpTV588Z3q2n+sYEsAucZmV9TlW8WhxYDokBCqUqL5oQSfvosmB81Rr1hMjuY7Hz2w44tCfd44OnChMXx08vX43gLvknXtIhmWarL8f0vwmRfTFtlPrNwcAHDiZCwOwTELeGJps+bBU+5bSvDfKqpwt8UT+q9v3XtvS3hul4QJ7PEYY7xl5dOb3wZPtQ6zhcJRBtPM8cWeL71VkBFsyDdk22MjeCjNTJuml3wXKvSNnOVMRlmRH9+8H76zdY2K6eWrgx+e7r82UQobI9mOKaaoyS98J880/l/jhyJM/AxEPcvjRQlMDGwzzXv8XQGagtpd3zQhk+FvZgiTVCQ4qheNtBy8p6Cscx4OVkhkDle53LZhVMY1LvP7IePM2GtwmZUKZmIY0tzapIIextTI9Itb6sk5DFyjYRE48GN4j+c88VYdbM3P7yqU1GUmtrC48MzcutF6XxlXkTpLRrC8vOlkNm9BxRH0BQBiMkyMwJQJbCSWVM+vG2PkvZ2+velq+WeOtG20k2n10VVekXF6atk7yCZfwchErE/92ZWd8rOdIeqPc1ZdBcVvtWvHwjWHdJzXfqjP4oVz7Zzesq25vACyP9veW/KHoEVD4Lqb4LldhIy2cURnMCdFPnaLnrg/BL/8IIKSQPwQ5x/oxueU2ISvj2H82MQZnoSgj8J+QPwCRdRmrwPxxxgAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ForeignMedia.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -583,16 +578,16 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: YouTube
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC9UlEQVRIDe1UXUtUQRh+53ysR60VzRI/yLrpIuxKabtYim69N+wPeecP8FbJP2AXgRAEXSj5QSCBkCJSoLUU6+runvk40/POzrF1E/KuLhyY886887xfzztniK7Hv2ZA5AnYUmmIwrBM1t7PhLgNWcRZLwAJCVHAOoIudHghMkiNvbRCNCHr2J8ERN+A3ac0fSc2NyuMdQHU5GQ5iONXANxlJUAEI7e80qcDn1n72RjzorCxsS3szExY39t73xOGT+rGXMnf30DwRWfGvOnd2poWxxMTQ11B8CkUYsBcljVnp3WrKhj+UVlH9hwcvghVHJMxDyNweEcbU+TcHSkIAh0JH8xmGYXj40TNJpnDQxJJQhSATMbBxnHMXjmQH97XgLJ2OLBSDlqtI4ksFU/QpL3ktarXKSyVqLi8TIXZWYIRydNTh0ViDu9wub2XmdYxZdlgAKd9mXfKjp1zD8rXWkoKR0bo5twc9S8tUVQuk2w0SKEqTuoc17Zmn6mUNwJE6skBrgIPynUsefK9zEBXPDVFtxYXaWBhgWhsjHSaXgjS7gP0RhEU6IlwpbO0nntmlDkGfeiVcQG4HwH4z5QiVa2SgnMO7hqf9wD27IftQaeJUiBYAdhvIAfxBqiQmGsXDLfoZHWVfszPU3N9Hb9eRAITGbB1a3hbxmtrGxGMayk2yp93ClcBgjV3d+k7elBbWXFVia6uFpQr6Bgue6SLS10VH4rFxyh7jXNmHEfO6XGSeR8dpQy3SR8dUcDX1FfHWB7OsLU83+PsLLb2UaSU+irCsIabXeRGXjb0wUHLaRy7flyGadfxgwXSfjaTpBJ9aTSOhpNku5vomcRBZ1bne3DLTeaRV5ivnRIfxvJZgSkl+vi0Uqm56t7G8SSiLmM+CLhJbePizh8wRR7nHLTtud14jXcwXz6Xcseds9lrov5uPHh4Q+5BOYhc+yC7EQDFUYwZYQ8mXaZcisaei0ayxM91FdgK3rX9M63XpvF8Q3c9/gMGfgFactxw8S50lgAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/YouTube.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - GlobalMedia
       - 美国节点
       - 住宅落地
@@ -606,16 +601,16 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: TikTok
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB0klEQVRIDbWUyytvURTHj9ctEiW3GzJgZsJAQlcmJso/IBMmFJIBI2IqmSqGRkaukYwMrtGd3ZCBqUcmSkieeXy+WL9WxzmH4/GtT3vttdde6+x99t5BkF79THlwzCWlyE4afOdYZVLcVxRopEBFXJGvKFBK8onvLKDcfTAGrz44R6Mp1UB8R2hOFv02+A23oP4p3EFqhU+RP1FmX5K1VplfLSl1uegJPyx3bvR4xluI9RMUtw9XENYSjiPogXyQ9OHaptgV1DE2D5uwBRtQD1HawzkATTAOq/AfruHpy9R6KXgKirwTO+5A2C7oQ4SU2XobfHYHQS/GLDwtz5wvbZQvFJLp3pvlC9TgnIFwol18OhU3kFq+wCCzi12GY+xR+AP6uTqCqWUFCpjZ7mYr2QgsON+HTPsZv5hd5jIcYC+7vjdTrcQK5JHBVqNkuuYXMiKkWC89DbGyAidEnLmoKuxq1/em3hsvXbI3pZOzBvaWqNUW+Z9ON+gCXSCL02OmC/YudRJlE63dxjcJw7AI2g4bU7sO4S3DFS09UCvgEyTZOrqt0aniveUM/YOkxBo7h274kEqYNQ36eeFC2vO/0AKfViUZhmAHDmEWmsFOHubbegRPRmyWYucoWQAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/TikTok.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - GlobalMedia
       - 美国节点
       - 住宅落地
@@ -629,16 +624,16 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Netflix
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrElEQVRIDa1VPW8TQRCd2TvbsZ1gY2xZNAFKIkRHmSaiBYlI0CLEj6Dl96AICgRlitRIUMQFFdCAbEexiHL4626HN4vPcZz7Khhpbvdmd9/bfbMfTAkmRNynbs10LMfNneEwwA+aiN4QeQ3qbvRR78Jn5Mkj+jlG1bWjXJpZ1lYqH6jRHFejI3suvTncP+fej1r7ZdylXLn2MCpPjhvwKdyWgsOP1NqK21fLRILvZM1Iolslom0PziTbRuj5ayLXn8XUEb+t7sMBeGeKMavAcT0xqFM5FQlnKCP4GCv3iR+82GzdjQdqPHZiDuP4eplMAIbACgUipElQYatEFQ69J+sAef+JBDrIwk/FOgL9D0FjWPZ1A8CvJFP7JFkqgc58hBXMF6O0hOb3R/XuvYitqlfI0gnQMsFEz7AK7aRT3iD2JhI9hfYqfyFLJdDRCnoCgthmLsKPa+K1i2qUSQBJnExTAKtkulVYZKfFtAvJCnFkEjhQ5AFb9t8BAAEGlKpM+xEhWMAyCRTBgGVo7XK6Kn6TTRvnInNszJ3bCUAu0ZpwXZGSVlDbhF9kJ4a7WuYSLEAjbNm+5kRNY21jlqtywZRPLoHO2GfmicgB6u5K0FiDmcopoKvhXALtDCBcfvYIl/dXXG5LmRpIQ55MhQhUkjPLAxJ+X3YCKS3RDRBoW5YVIlAA3xcPh+AAZ8K9QjrzLciE041VXDxM62TFCUTKN/+cfJ4THqAFipZNkGhO0qwwge4gyGEt87vSQhgFvg6ZskCy2hInFbF5iwdoptorQR0rqIPkFxKUNCCdQKiiB0pddQaY6/spGBzjNH9pIlaD64FDsiu/k9ARi+W81Bz6fujN7OFUZC7MgwjXkWXT007PcFV/E3oVGN7D1d2CXB2cCX+HSqnP5iXw//3zF6fB6Y+CMFojAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Netflix.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - GlobalMedia
       - 美国节点
       - 住宅落地
@@ -652,16 +647,16 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Disney+
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADgklEQVR42u1VXWhcRRg939zdrcaUtkma/viTUmmEEqOQKK0EQqxtBS2hlIWKD0IFRUXFgtrqwyU+VHwpKpQSqxJ/UGgEsU/RIjaUFjTxRZs0STWxsabWTXeTdO/uvXd+jg/ZJik2Jvgm9LzMw5yZ8835zswAN7AAZFEsUgBIunOW35kGARAi/O/ypPikWlDcn58z7wl8UrWJOADY0n+hUhdSG6ntWh1xCbQyJsJfUZQY+HlX1YXSAoW2af7CAiXylsGJ9QLutNqtcKE9by0uuqINGKuUiexqHeIOatCE+Lpvz9qe6e2cALO2yXyVPzwysdsSjdDqWDy29HR3i5jr1VL/8WidDSVti25y4MWagyXfZkV8UoEUkNLQyyQAbP8t+8K24YlXZ/wnJU16Ja4CqdJH6ZWaDwDYcHD4iTsP/PomfCame8Lru7P9fLZ120h235z0LJywND0AqHnjl923vz60rzShAEBaw2AXjd1g82aZc17GhCY4vr6y/er65u9GlutkxarTTcsG/1XIZwJtYm59+dxrTrP34tu138CnUopuyobeJ8bYDlCGQbWupW/iSEtftmZT12hFrMo+c2H01n3H/twMAA3tvclr4lmyFzgBpI96cRB96Iy+F/DVP5q8dXB85/G7qr5sPhs0MijuNQWedNrtMIH+SJTu7nlk3SWIsKGdyR+fFj3fYSqeHLzfpqJzk4frc5ImvVwuV64uo9Vq7nex7XahdOnQXiLUSy5wR7S21S5ivdPmDONkXxyZehuZcRZVk9PIuFCfMhFug/aG8pNq1GPwjDg5a1x5d6JTxG4dyT0IEDa2QxDpdMAO5UXvxlOJgjV4HgYBDSttiHESj8EIEDPvrKu2Fp/S4BU6lltd/DyVTNWaEA/YmPfo6MpyBVIYmu91wWgaWVksyFicCQ+ZQmqPiJe3kfvJRKbHxUjReQ/pQnjSGPnBWrUUXAIXalgjTTaWK9CJE5n3a78wITtJdBS+quuYbpAIm3v/qCJvPmDDOGcjOMbu9xVY80EmP3yTDssMdbyqmI/GU9k47G+ri1fvH1pZVn5LbZgJ7qZTm8XGe8cObbwMAOWPDlSlzESc7do0hUXn/drwz/Crn+t/Z82zZx4HADxVStgcTN9UEc7EzZ9zU3E1gqWx9GwDQvhU8KmsVocN8C1AwXuNZk4B8j/5snx//nfnBhaDvwGgECyy3KSHmwAAAABJRU5ErkJggg== # https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney%2B.png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/DisneyPlus.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - GlobalMedia
     - 美国节点
     - 住宅落地
@@ -675,25 +670,25 @@ proxy-groups:
     - JP-fixed
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
 
   - name: 哔哩哔哩
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFPElEQVR42qWWX2xcRxXGf+fMXO9uHP9Ze21XgSRQoIJCadU+UAEpTSCVqJqiSmAQPCAUIRAvSAiEeKBOH0AICYkHBCqgghASsH6oqtBKIS1GranaympTu61DjAiJS+J4115747V3770zhwf/ISlESsRIozkzOvPpnDPzfTNwPc1MrmvthtvfmvcwW9vzX4Db9tz6Xk6vf/TGQCfMMzamzCw/IAtmTDde4tTFbiYm/GY3T9UcrzT6eW1lRubNmGkcxEyYmPDXBh4zvSrK6ZWbdXr1vJs3k+nmD9/qLjONn+m8mU6vnGG2teeK7K7CkZ2URQyg77mVcruPMm2IXfYlKxS/Q7udidlXVZLzSC7B5D0IP5EkQTqdhyVP/4CKdDbayxzY37gSU7aNwguNd1rJfZ88O0iMZVS7MDPxieAcFEpg9p+w2m0sBshzAxOMFOeWSPwJ11r57sbde9/ETASE3S+vDuUhn5Sh8i222sI6G20RWTdIRXXDzHJBAhCJBoIDHCJq0UqCFTErUeouSl8Ju9R4ua0c4q5y04MR084X3XDlFluoz6nK12KU02qrWSspt7GNjMVWYC01bm4brwDlotCqKYM9OjD8Dt/ZlZfiuk9kvX07G+2faqV8565a/bPrIj/3ACr+NvXEPPBY6+7K0zdy6ZY3h+bW9M3uv9Z/rwnfjMHuAFAAjTYoHdSZLFA1x/PnS9ck3LUI9vz5ElVzLoZ5l6HqkwEAz5ipxsYgqaGOJqMSgA2eOlMo9w5+PDr9AsY+QvPBVZEGwMBTZ3pD/9BxsAtq/LY3ffWZcx/etwHAZK0hKbg8Dm5mcASnIXRrmuMzW2VqKilPLn2jXB55TcsDT7qu0uclhDXo28nAEicaQtMlpc9pf/mPzcKdr5efq32bKUsUtyY5EOlhbEyVpVe7MIqS5ZjJ5UprX0XF/0iidVOvf4/G8vtXDlQ+uXqgv8GxYwLQOPyu1caByhFprr031uuPaLSC6yr9YCBdGnYxrGke0RiL7DniGJyc7Rn88+I/hiebNvLsxQ8BDDxbv7Xv8bP9V9W4au5/2lslGz65cBvAwF8WDo+81LahZxZnmJpKvGYDppEoQMjUASzfU3ljG6jSV/uIS9wnLh2Sh0dO1r4FtnTpsDw2cuLij/H84tLSTaeX75cmMANQEC9moEgE0FqtEyTEoCgul02xenQqYcyUzxBj0FMawvv2vNj+pRIPqthDb3uh/St1rn9waWmO1zHGTHnUEoCYxi7FITHmHL9sHvamyuKaaIKL9ABQvivyFYkcM1m+v9Lc//jZL2dJ6b7ubPWJrJOU8sKuw12udfyN0Q+kOzpW3by+LtCt4sBo8cjB4BmVqCcWm04TMkI3VXPsnvNUDcbHoWqce0hWgOpWyTvA+GYJq27bh6F/JlSraMh6nAqYLAPmAZOcujqJLnIro1IFwnXReHT0Sr8AIE9e+KBCjFmobRINcCE+rZ34aWd8ff8T/xJUZ1VZs2CXxSfrZKETEp+rtINlBTEvqhoSclc0sl0SpNckdIPdLqZHtZWqg5Obwmsmbx+fLybF5He+b+hT4h2W51jIsTyFPMNCwGI0xAxDBBHUIc6D90jShXiPqCNmGaG5/JuzPbNHuffesPMefGzC/IVW/aiJO2R5ehNmvWa2GyhhsSCQgGzpkATEcpAOsAG6Jk5W8F0LEtM/zT0w8utt7draYAJiVxOr6t69+w7PEoV2O/XFvgEX3aa/T2IsaB7SfD0P51z698lTOeOjbz03Aa7ENKFq7v/6joyZbrF8B+PfDESywD8bYWsAAAAASUVORK5CYII= # https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Bilibili.png
     type: select
     default-selected: DIRECT
     proxies:
     - DIRECT
-    - 香港节点
     - 台湾节点
+    - 香港节点
 
   - name: Game
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE/0lEQVR42n2WXYhd1RXHf2vtfc58JanRlNqI4EOMCgpav4LSJmam+Zixgh834AcIogZ9sogaM5NeL6Tj1SZSCkUTFVFLtRl8sO1MxomK8QNBTQwWQ0AQYh6qwVRtbyZz79l7Lx/OzWQmmXS/nnX+a+21/vv/X8LJp1JxjIxEAJZXz6CnZzmkXwOXYumiMkg/R9gLbhffNt7jo9p/AahWlVotzYST2ehVhVrihofmU/z0HtTWA0tRD5YghTa+B1GIwRA5AGk7jWPPsbvWmMY4JcHxytdsXobPt+PySwgtSAUYEUSQdrxhQEBMEefxHRDDPjh2N6O/2zOzC+UPlR2OkXWR1cM3kOevYNZNaEYQRWT2LY2EoPhOUAUziAWUYT8QWjczPvgWVVNqkmT6SmufvBano6T4E1KIiLhT5mNmuEwggdk/ifFdnHSAWwXyy3bCIxh9jD28D6rq4B1YwwLU70R0MbEVEf0/4ByEdCNjjz7O+Vd/wSTv8+ambZzf9zVmvfh8ATFcyTnXvsRBooIY0vUQvnMJRXNucMwQBZgitG6iMf8T+uuvIvO20d3xV9bWn2JswzZSeIBYQJZfzrzO9VBLyqqtZ0K6i9g09KR+z+y774AUxnhjaC/d/3seYTc7B29iXvMWwNNfrzI+tJ0UD4Aaxj3c+UKnkjV/g/OLiQFAOU0G1AnI2/RXz8YsZ3TD02DCSK2FdQ2R7AqoKiJ7sCSYXMjhw31KlOWIC0A8bfUuU4qpI+Th78gCd4LeYgDE/3QiZlAzBA8GzjksXOcRVqLeow5SPM53PVG6GeqVovkgr286BMDA499w/RPDuMknOdrdTWZPAW9iBgP1a0gBDFD9lWJ2L8Xks8AR8i6Hz7X8SsAs0dHjKJqvMb7xRSo7yuobUw9i5mnmL5OlpzH7kLENf2JNfRCXn0sMsU3l804Mte+JxeTpZtA7ELkKl5XSkOJ+0F6uPHoY4GStmT799UFEN5OCgYE4wdK3QqXiWNinbF9fTMvHQH0VKfWi+hEa/80/Bj84ISntVw+wtn4bzq8mhatx2QWEppXzMUMzweLHs2lZqeaMPFZMD69SyWlcdhe461CGGH3kCwBW/v5ndPktaHYHIqVUxJCmZ2cWyTodYWqLZ2DzVZhfxtQPf2Ok9g3Uyiq//E5hYWTnumforx8iWQ3sdgbqvYj7M5otpTWZEEkYOoMYgCgxJvC7heu3LCLFA6griHEH8DI7H94zfYuSksbq4Vfwsg3TCdRlhOZp9IqEzwQLB1h09i/KFvUPD5LP30xoAhQUzV7wh9FoTDa/ojtfD3IOIvvxnS/QmgyI+LnfjUXyHkec/C2jG//owIRLP9tLs3EjsAgRh5OfI7IbsdvJ/K2IKDHsQP0WjEWQ5FSzAixFsi5Hau2hMXU/B1ckByj7H2myZOU+NKuQYgfoEkhLSTaBuH9h6Tu8/wPOX0xogchckhJwmcf4HqHCrqFDsEJmG86a4X58/hewhZiVJhJjC5/nWIRQpNnDbPccEj73wPe0jt3KxKbx44ZTBo+si1QqjvGNY4TmClL6GJeVPkzKKY4VxCK0wQ0jlTYK+Ezp6PGktJdQrGRi0ziViqMm6VTTb2dl2dYuzgr3gtwHXIC6GaYvoK5t+oWBfA76LMXXz7Nr69FpjLm3ipNWj+XVM5jfvYLYXlvgolJ1dT8SP0XcBI3Jd8ttYu615UfC20nAXHzlawAAAABJRU5ErkJggg== # https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/steam(1).png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Steam.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -703,17 +698,17 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
     - DIRECT
 
   - name: Spotify
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE6ElEQVRIDb1VTWxUVRQ+59735s10OiWtbVqLGlM1UiIsQIywMcYYbXABJhoTNRYSmyKSKP4sdIMxMdEElPgTbBQUWGiamLCQuGAhGpqoBKSAJQQ1qaUlgTLATOfnvXfv8btvOnWKoCu97cuZufe+7zvnOz9D9B8v/jf8znNPZ6MWfykx3cWKO4ksieYptnIi8P3jkzxU+ieM6xLkrgy0M/Mgs3kKl+7kJk3MkmAxwcaRkOYxbO6JiIeu8KcXr0V0TYKWqWf7KKO2c1rdQZEhtpbIgeM2q1mrhTilsIVNMafEmE3T/u4DV5P8jSA3MdhPad7BmgKKTQLMCq+BILEgSCLB3px1RGLLZGX9Be+zLxpJ5hFkxwcf4kDvg85B4rUDcR43gCVELpqGPUfEvoOSMlvqu+DvOlgnmSPITWy8wRj5kQPVk3iWQvACIBcFXGMmQ0oUe0h1AHTtgoJ0Bue4l5CksR/ZMVssrsy3DV92JF6dyYS0gbKpHqmEIiwjKpJvhekEEn3WelJgpUIvZp+sabXG3gSaxWBYQYqXcUa3iSOrIF9pr5ebs+uA+57DrkVw7OVsJlP+mbP+7VQNj5Z6PlpWJ07syS0pap306EZyBRM1nrWfX99tm9QjlmkAeVuOhyS2o/mgsIJ4OEwIMmMbV4qnDkEG/Ese3rzJmttYy72I5lbkIYcDD7qH+HwRUY2LR0eZ7EjKxN9d6NhZIHlMt5YWvE9ptYFCEyOy5fngk9FEIrF6CWmPpRq5JmrlXHqb01bC+DxAxxHob0JikZMc5O4C6QNqQdDn+iEq8cSCiwOf22naS56ZIZdsX3tUNosRaY3AGupkCE6I09W2FKIDSsvmmfGOMbp/S9woifvcPLWug66oe9DTaxDZo9wavM6XKq9YUSkqoRaaPbhj0PVzSYZvAMcUSEgo5oKNKRt0Tw/ymeeX4KQLPaAhTwER/U5Gjhjlfz/Tuf1rkL3Gl/kF1O1mFFuSVHGF5+oZqyaR4XMoQnQsgi6jEny11mb0WnQysSvDMIYYuO/jO0YGipWoUKk0Tz73DYfx1gI3v5WjwhOUUj1i4KUrgxiYdQKkdpTK1vEr/KEKqMzFaCeX5RA8/tV6nGelI10yTVINF4qiFYhnNWm1Bu+sycbFP0B6M4WuAUFesaGN6OQcQVSi455PpzmlFyX1bKSAztpDwi2kZSUZXshs07EiSKTPeKz3FSvx1iYxSyHdG+R5fRQjSuQR0aM4zPHiWTrtCEBXW94PL71KTd7b6IPazHHt7zrWyZIMOBefewM2ii06+Sgy+Q4bqnKavsJnN5CIs1C9Eg8Wu3d87JDnOjkumSFPZB0F3iKBN4lUFegZ4nH5mp2iiVUQQqvlkPZLYRNBc4DD+wyqpxgdac7P7C3W/P4rgoRt5MX7xPf2A6QpSS48rnl/tZ2Npn6OAnDRInuX4MqDpVs+ODyLD+aGFa969yDmfz9ZVRQkxfWFGKjobPJgDMDOfXdzDufiu7uUl0iebAR30PMI3IZZtW2YQ7MalXRMUj462zUNQOcRAdQ1Js4Id1A9P0mVHi7d9uF+h9G4cOs6a/+mFtUe9OP0GcAtgQQ+SrMmmRvPJq4i0ccwj3ZVy5XddPe1f5uvT1DnPTzgp7il1xjbiwLsQnoFE3OKUvJLeHLiFD0+nPRt/fr/bv8EtnE4zx2kA+oAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Spotify.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - GlobalMedia
       - 美国节点
       - 住宅落地
@@ -727,16 +722,16 @@ proxy-groups:
       - JP-fixed
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Telegram
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEbUlEQVR42r1VzW/UVRQ99773m+nM0NpCrYEaSxUFKbIQEolJKcUQoQLR1KlYFi5MNNGFSxNdjLP0L2DlP9ABBExQjNqO0UQTFMFYg4AKlRYo5WM6nen83nv3uhi+RIoK6kvu5r3knnPvffcc4D84OVWGKv27WVWpZ3jY3nxt7zIrZYcKDAAFolAEPABs2X9hZVwtTR7oXzxxZwC5HPesW8fFXvKFAQQA2Dxcao1cvEUFL8CYp6xPfgLVPvonLcgWwMt/gObzJFeBnu15oxuxf9Gw2Wob0gvFxVBmxJVKcV9fW6/9a7LKo12gAlEooM52y96JTk2Y56yJBijgiVTzvfDlywgzJSFiZ9JNCdLyNyBSezu2hSwkT3W2q/YdTLdyxwZmDCphYyLd2GSgoBDj4smfvKvOmAXti1kkRAQlYnvo5iFTTpVGC4U/sN24/8JKF9yAZdtvo2iZsRE0rkDj2eB8TFMnjzMIduGDS0GGFQDHs+VgEubINYDs0JApDAyEPJECwJqhU/NTieRmsjzovFufyNwTwdUQajMKicSy4ZkL58zUyWOY19KKRQ93gQAE78CJJEKtOlarVI8DwI1Dpu6d491kaBsBW00q085E0FoVBAmGmWwUsdQqKJ3+FeWps2h94CG0dS6FBg+oQEU9NWRsrVL+4P0NzVuhSha5HD+54tVBE9nX1cerTSJj4WOESkmEjTIR2ygypIKZs79h+swYgquhbUkX5rd3IHgPIgBEEFUwMcS7QwDQMwJjl3dlLdRt52TjGlgL9THUOxCREsjAWMTly6icOYW4fAlkDNoeWYmmtkUIzoGZoVCoAEGDkbiGQDhUb8rI9Rb17Blf7Z3fZIx9GqqrTXpeUiolxFMTiC+eg4iHiRrQ0rkM6ZZWkAiMYRAIBIVIUFUi5+Kq0/DYR333nYAq3WrRaP3Q+KM1X9keT556K1SmAWYYm0BjxzKkmpoBDbDGwjCDiABVBPFCUZJdtfr9dPLw48XeXg8o8Y0K2JOri9VnA4tGvxxc8naIZ382yRTIJiTTuQLckIGrzUKVIKIIKldCIQoBRxDVI8XeXg9VBkivAeSJpJjv9QDQMzxsoUpM9KlJplE7PyGlY4cRRFTIiPdegghCuB4SBEEUwYVv6wMeYQDgW+0xRgAQqXr/sahA4xpfOjyi57/+kIJzjGSGnffiQ9AQBF6C+hBMXJ2BmOg7AGibnNS5AFDEiACAq8afh9nqFAgwqXlUOX2iNvXV/tckuL0m08w+KJz34n2AsCE3O3sxnrk0CgCFbFbmBEA+L1ClI/n+c2zMFzbdyApMJ1KZbUfefXlHy3sH+muVUl6JIRyx984FsArzaDG7+Gz9q/DcFQBAdqD+piq71LujKJee/3HHm3tWvXIwKgxlZfiZBe+EuLpJJPxCiVRCTUTexaMg0uyQGkD/vg90vJRruKr/151MDQD07Bq7v3v3+O61+85Pr9051ndV2+7Ixf5U5RWQukAebb8b86XbVYj/4dBcQL8D5d1r3AuGMMgAAAAASUVORK5CYII= # https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Telegram.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -746,16 +741,16 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
 
   - name: PayPal
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD4ElEQVR42r1VTWxUVRT+vnPfvM60UECQAvJbStCiwWgiIRALCQvjxlW7dKNuTDQm7kyaMrpzZwwLE1cuYW3UxASLGhMXEmM0AjGoCwIiECztzLx37/lcvCLzakdZGG9yNu+8e75zv+/8AP/FmZ4Og1wc5Nh3tH1I4A4DoqTafzQ4YAsALl/8fPZy9VUEqH8GkAhSe6fmJkIM3zHLm5CvmoDkgGKH1vjSy+KtS1+1zy3Hq4FY7dbMjAEAoz3CEJpedpKnnlYzeYTAFhBOWCP/eOJoe6oKXqerBjD12+TyizQOBgkUQK5uECSluFQA1qJstqLptPczUwOY33xAFW/cvxykzmYdgyBJs4bkIrV/4qmTa1fqkNUinJlJyyqOQw5CBAxQgnduraT33sWsSYbc8fU3vZU+W/lh4pl3higflxIAEiQUu1CxCJVdqOz0WRdKPfrtqyo3tLYvfHDqXcydzQABqmjqA6iyC7dubhX0kJQAVuUpxT5qrM8IWABFxC1bnWs3vrRl26bnAApnZHWA6aqCYrA9tDAM9dGR0oAuIpAS1GwqTh5IKAt32FTlPFOn6G4FkdxDNoDqCQQc8FhvGRKw6ioXF1UcPpJ881hgURhoHCTystK+HyR0jx/I493uqswdjBEKwYunj6fy8JHAXgcYyYHAnwAA3z/IGsD8/MkEtEGGiUoPETSoKABPjhAq0rIMaraQtm5TfOwgfffuDEVBgPJex53hHADgh+vqB1ieI9MBwB54AkkiRqRND8TOsWcFaxCQkOfU0JCp1TJKRK8HAAXXrM/VufPJ7y/sO4+5OUO7KvnsXgUR44cnN0pplyCAJGNC2rEj+fadQ+x0ASPgDrgnLnUqFi2YjazLvexeCb30WpWoCLT7NThJAMoatksJGyAHSAqQj44AZQHEstLZMtjwaBAIKEFFN3rR+ZSp8/qVlx+9UGVPr4k8NQWbn4cn2XgWMnrsCiSRmdK6UVYMQggNCriZOgvvmXhDDDc8D+evPz/+LQBUwds+uIrke2HmIhJdQXmeNDJCpgSAyZojmXfvfHTtxYffWDG8iTmwP/MawPw8vGoKPk4LRsuMLnirZRpuxr+ajoQ8XcBpBSx+1sDPiMAxR5uO9uqDavkF7btT9JpS77KknpUlfHSsqUZjJ2MUIFMqReaXMMOEubNE+3j8t21q/YPo4hezr3Z/uTi5uH7syXDnx4OdE0fftnzYADhohrIkcqtW5IHrup91zQH70ED62PsX3uSa9bNa/KNg1sgVi1+Xlm49sfDKoRuDdvAAiv4GKgCUeqdQLH5IMYkhUNnVKjhwP8H/l/Mn2cz/Zus7UxcAAAAASUVORK5CYII= # https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/PayPal.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -765,16 +760,16 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
 
   - name: Instagram
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAF6klEQVRIDZVVaYxURRCu6u733szszJ7chyzCGpdlMZiVS0wIEIhsFIEYE0MUNf4gMQYheP2QUfGCSKIRfyCaKIjIGrmVwwQ0hiMSNBBJOBdWWO5jWeZ673WX1TPMLG78oZWZ10dV19VfVSPcQQ0NyVGA8DIBzSAAYVkK0fRSXi4unKgB5vCeR2AGAmV7EEZDIBSAVI3o1ynnC4n4yeT9Lx4pqkU7qa1NRmJx+ABRzGW9DoABDyVUSAcSUoJkFUQEZSzbky1U89xhT+yvChH6CQHlPFq5kMJODbR00sMd72AyaZQ1ECujpSjcF4AMSNDXWHFrpXRCyRo0ESKF1I/I9DIg7IHQqkbMDhJC9+I4WQoCggj/GzzhlCvAt3ZuTVjVb+PQ+uT9roL9ZcJVEYQNCXTnbZ2+4C9MorESTFhIDLKPHFqBbOQ2WyXaNSEZgWxFH2NwpSPUpJwJboIWjTjmvsXfJVRkVhTgaszoEWt/f6W9dOo/TPaMXRa9FdKnMRUZm9b+m1rAXpfgkItOImdyC1QP5U1XnG9J4Yl/U759xNIyFXVnIlCzITOIU2MzdIrD2iJiN9Znslgfle4cGxLLLBbleoS+Idt40cDJfVBU8P4QDrbRkN/d4Z2jPxzjRN2fHRRfKVRPuMIZ46Ia76F6Sgm5zqQrt2eNL7La380Iy7LCb6eMS2UYA+Z2/iLqXkPCYXdyzL3TgFWuQG0WKHoYe4IvUpO5xjKCI660CtjoRIbsGlJmVhCE/pQDLx1bdyvpNPQjUeEavngTV5ojYFxCjezSv3p0spwMrgBRUM6K9xmj3wPPPeCEJAIKxvaMiTcqIjA8omQdG39/wJZ5zdbBkXdVY7nnY1QSZEPQqg9jt7+SEOGkFWmwUzE9JlWjIw1DUu/v9HPTHvr1tetFPo8t6ceX7UmHeqdEU69JTLs4fenk3hsX/mRlbH446DzkxKiEzN1TDjCg0hQhCHdX60lDawj6897AKrOom/K8nVjL/HMB0RIgAS6DhEA8kmd0+4i+VSnVqzyAmpgphcBVVEscUS7U11zhHux2prRURu5lvHN9WaJa+x0a71NY2gWTugHHhYcuaK7XwhZATlzXDpaxc+h0aO0V97uPWgYOmnwBckeyBQ5w4tYFjLtdkkpK6wG6AZh8c7OsFLYeA/QmhgIrckY38dbZriNdM9RyvCeVQu6LguBkF6drJqqiHaoq1gEJL82AKhAK5weGGHulGUjm7SMzZ/ct8orjkVlz6jrl8YWdeAY66JwJIbuhyLutxZplKCf4kwkhon1ZFEjVuNviV1O7I8KZAEYODwzuPDrj6SUI5jfOg+RQx6Oh10GkB2qRhVTgr20Z+fU+2Gg1HIdOETLKoxCg1Mpr4trs5A7ZHpRS1LRiRXDxyebnAOU2hZG6lO80hMb5MqvRt23UlcLhLgsOt+lMqA8bE52fTOZRCX78AmEYIR8zkAY/I5DbsahhqNU7pQisH73XbD3liexUIVPrE9EO0zPeAb3Lsm5lRDuKE86ICPh+WpQRzY2bVl60Z4rEd8J3bhMkUUFVpU83OxwIC29DUciOlat2tPIw8+rs5nGB9KeByA11BfK7oo7mwviWuu85Ld3oT143Ajm28TB4UphpW/65uHzlmeDYiSv+mdam6ld/bet25n8tDz/6bJOnzM+elDFO31zsPL283lXioAyDSHD+wi7denbe5R2/HEvXPlCq7DstuPtvof9jG79dwwD4Z2lYVRWdvX5YRaM1jUHofAYUG9Hpi8tI3v356k21fpSMlcUW2QaSuXQtZU6eOkWXLnP12/fcipRqEPj2hD4X6qA9RMgwy94cP9lIXK1Ag2NKuvb9ZmA+33P15pV5A0RJkW6tft115ALluZUQhpA7cxao9TS4IT8TjJZ/kM1vmnvoeW7hFzSYtPWl4EbOmHbuau/2WLVluT2TN1A8nG37eAi/bY+FRFOBK9TcvBnoPw4ZTKd8hmxejL0rnLE27T9HFJwIo9Suz/H1bwsDsbv3N5tKqPobwdyT8U0mK1kAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Instagram.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -784,16 +779,16 @@ proxy-groups:
       - 香港节点
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: X
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEGElEQVRIDbVVbUibVxROTFzWbcwOOunUGmxHUURB0Zq5+oFsdCKZuGIRBRc/kMGov2QTuzBNJNW6OVDRyfCHyhREjDK1zLaineAHKhrxa1LTBpI5P6LVYDLNm7vnZHvFpm+r/dHz4733nvOc5733nHPPFYles4h9fX3VeXl5F8RiMXf8X1iLNjc39xsbG3XQbx23Cc2VSqUqLCxMIZFImNFo9O7o6Pjx4OBgURQYGHi1p6fHxgTE6XSyoqKiX0HoJUTK6+Li4lQGg4EjCpfLxYqLi7tge5e3i2JiYq7Pzc05CTA7O8vV1taOt7a2Gux2OzObzQy7KzwCe0yCg4OvjY+PH21Qp9PdB+QdD5hIlJ2dfXtnZ4dtbGy40tLSbgPwRnV19UP66cjIiA0n/djTSS6XR/b3928ShgThNADj64nj17Ly8vJ7BFxcXOQSEhLSYLiA8P1Nuubm5qXjzjKZ7BJOuUo2kq6uLhPsl3myF41yJMdEDtjZho+Pz0WFQqGcn5/nKLYlJSUd/zu+39DQMEE4kqGhIaufn9/VF5E+ow8NDb02OTn5DzlSLmD0zsnJ0e3t7bG1tTWWmJh4q7KyUn94eEgQBqwjKirq+jMkJy3S09NvIRfM4XCwwsLCBuC9KioqHhDh8vIy293dpSlbWlpiqampX5/EJ2SXqtVqPYVldXWVpaSkfAnQecTZ7GbGx2KxOPPz8zVCzqfVnUdi/yTC4eHhpwEBAWEo509nZmbcsamvr18B0ZunJRPEBQUFxY2OjrprvKmpaQ6gt1HO329vb7P19XUuIyPjO0HHV1EmJSXdNJlMLkoqbmgbfMVarfYunWx6evogPDz8s1fhew6blZWlQ7xdRIiR4RLSrT6Hcn5Cus7OTqp/+XOOp1EkJyffRJLd5ERGMjY2Zg8JCVFEREQkTE1NucsZF/R38MlOw3mEiYyM/AIJdRApx3GstLT0j97e3jVat7W1PQLwvczMzG+3trYYtRictPzI+aSJv7//R4ODg9tERlJXVzcFn7Px8fE3cA/cXVOj0fwGnaSsrKybMGiSh9HR0cqTuMl+iY8vOWK3j6nv8I4FBQU/2Ww2ZrVaGSpKDf1ZOhFh9Xq9GeuLPFZoPIf6niYwycDAgBX1f8UDeKaqqmqY7HQn0Ks+QSUpJiYm9kmHNjIIvOD9OIM436XbS4IeY0ciP/cg55cfYrcWwnV3d1uglMfGxn6DcuaojahUqjs8kB+90HN+2d93b4KtrKxwqP+veKPQSD/nb3VfX99fLS0teLP+e7QWFhac9Ijxft65ubl3KKYk9IKhIrS88WUjqkhDVSQkONkePVJSEPigDb9VU1PzMx5psdFofNTe3v7Dy4h5G5KrlUqlHPL0AXSM19OIn0oQkaTjutcy/xfax8j396ZJDgAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/X.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -803,16 +798,16 @@ proxy-groups:
       - 香港节点
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: GitHub
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACSUlEQVR42q2WP2hUQRDGf2/vgooWIphTMBaCCYhJGUMwCjYWNp6Q3sLCwkJCFEEE//amSar4D2wstLBSW0nEQgjRwkoSMZoysfDC5W5tvoVh3Hd3hQPD7tv53jc7s29mX8G/Ukjbej4IjAPHgZrW1oFlYBH4qbUARGmpBDMfA+aBNfOi1zVhxko4suS7gRmg5chawLY0Z5sB9pQ5KTQOAO/1UhNoGLK200TcEDYqZYe9k5TzA8DnklQ0DWly1izBLgH9hpegyUuzq4/AFeB1Jh1e3wBXgU9KXxRXYaOoy7Cl8bpJ3xngljCnpeeBm8A5g7vmOOrJ0AcsKOwtjdNAVbZuUpVOO44FoK8KnABGTUgFsF/hVrQWMt93Yda2gX2OY1Tc3DUHGVU4A+7r6iQJUwO+Oa57AZgQIFXuC+C7dh97cBCFXQdeOa6JAIzooaLxi/3EepSEX3JcwwHYyf+T6NK2KwCrLqwjPaYmR35M85bGlaCwogHVFVXLhNqtQbaBHaoP63A5AB8UUkXjIHDbVHUo6ZDpndSb7gBDmieuRUS4IcMq8Efkc6ZxdZJ+4KHZUHK4IW4AHhvSEeCrnn8Az4GTJh3B3BePgBVDHk0/empDHQQ2ZZjSzn+ZhjaccTCkVm0LK0WwCRy13RTgskC/FXYNuJjKvaR6n5nW3Ta7v2TvBNtWH6TTB84Ch4C9maJLhzgnfMPcF/fLbrW0MOX6/ayrTjufdZfQjV7v5XHgrTusnIMnwrwDTnUjz/0VTAIXMp01GPtkpz+Kv46b1fUrjPx7AAAAAElFTkSuQmCC # https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github(1).png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GitHub.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -822,16 +817,16 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
 
   - name: LinuxDo
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADv0lEQVR42q1W0U9TVxj/feee9hRuWyqlaSW0HUxhyEJQMJAQZ9Qh2Qtv25vR8bDwsL9hWfZAfNkTL25ZnL7J5pMvy1yiYcY4kxIJ3dyGji2IC6QFa0uxtz33fHugNUiQscEvOTk3N/f+fie/7/vO9xG2gJkFEZnqsxfASQCnlpaW2wuFfB8ABALBVCwWnQNwG8AUEZW3/lsDbSG3iMhlZgIw+vDhr2M3b/5wdGZmxlpYWMDq6goAoLExjEQigZ6eHvfs2aEHR450XgJwmYi4xoFtTm5V945MJjM1Pn6ROzu72O8PciDQoMPhiI5GD5po9KAJhyM6EGjQfn+QOzu7eHz8ImcymSlm7tjM9Yot1f14Op1eHBoaZqXqdCzW7CaTrZxMtnI8nnxl1d7HYs2uUnV6aGiY0+n0IjMf38xJNd+Y+dDs7Oyd8+c/jM3Pz+umpiZZqVSwG3g8HmSzWd3W1iavXv16qbu7+wQRPWZmQVUlubi4eOvChdHBe/d+0pFIkyyXyyCiXQkwM7xeL7LZrB4YGJBXrly+29LSchqArkX93LVrk4OpVEonkwkppYRt26ivr9/Vsm0bUkokEgmZSqX05OTkIIBzRGSImVWhULify+W619aKTEQCewAzG7/fplAoNBsIBPqpUCi8K4T4fq/E2wkZY4al1vpMMBgUuVzOCCH2RcQYY0KhkMjn82ekUuowM0MIwbsN6r9BCMHMDKXUYam17mNmANhPi4TjOHBdt29ffd9WSUqZUkoBgNlHXqOUgpQyJR3HeaSUArOh/YoBMxMRwXGcRy/TtOKSYBD2KsEACAyPtZGmxMxqrVC4r2ile71YZLHHejDMpt62yeHwrD8Q6JdE5OQ1T3gWPv+qYfozF3UNgo3+X+QkJPDiuUHvJ7KU+HSCiBxiZvELIN949uSW/dvIIJ7MaPg8EqbyH9PFA5QqGvEeWXzrxt2/DsRPdwH65XW9zHwotDp9xzvzfgwrf2r4fBLGrbq647kBYQGlkka4VZZ7vl3KNfaeiFav61ovEFGix/nG3pHKsetPEe+XWC+5MBUDsoDtwkICIAswFYP1kot4v6wcu/4039g7UiMnIkNb+3GGucNfXP7StzzxDv74AnieBQAXAgBVq51hqlVjoaEJeHMMpejHP67Z0Y8iRL9v7suvbfpFYNTz7Ocxa/nGUWt92sKLOaCY2fjQjgB17XDre103OvKgcuDtS/Zrmj7tNLZ8w+x9DzipSzjlK//d7jobY4ulgqmSt3lO+nD7O2Dqgx3Gln8AAU3yQKjucXMAAAAASUVORK5CYII= # https://cdn3.ldstatic.com/original/3X/9/d/9dd49731091ce8656e94433a26a3ef36062b3994.png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/LinuxDo.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -841,18 +836,18 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
     - DIRECT
 
   # 4. 科技服务（Apple / 微软默认直连，Adobe 默认拒绝）
   - name: Apple
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC60lEQVRIDZ1VO2hTURi+N+8XVBHNUJ9L1uImmMQkkKWLk8GCU5eoIB26ScVsikUHX6A4CKKggoM6GEJeTV10KWiELEXQIiQGDSp5J37f9Z7L7TVpe/PD5fznf3z/4/znXFmakNLp9AGfz7fQ7XaLkUjk1TgYyzjFVvJcLjfv8XjeOxyOxa3sqLNtZ2DUFwqFOZvN9gBy+TcI6wejjX5vqoJSqbR7MBhcHQ6Hst1ul2RZfhSNRj/rAY28qQp6vd4Jr9d7kCDNZnMVgS4aAY37sQFwiF63232IDhaL5UswGPwFlvZr7Xb7WaPRuO33+z2oagaB/xSLxfVUKjWgvZ5k/YZ8Pp93AXAB5c8jw8Oq/itak4E8B1kN3zT4OeiOgZ+CbRvfGgJdj8ViL1QfZdkUIJPJTGEynjidzlmMn9Tv9xUjgEnsOQCUD3oJwArPlUS9KrtWqVSWkslkl3LtkKGUrVbrTZfLNYv+as50YqBWq6XIkKmEFkmdTkdCVQoobbinDvyeQCBgJThJqwA9DMOgACeZDmaJVSHwPUzVWb2vVgGAT6HMicDZQlTwDcBLenDyWgDwMyx5ElL7v4Lsvxv9lQCYHI4fL5FRv6O92vuNUcZKgFqtxqb/G5lRVtvI1DPbO8pMCZBIJAheYy8nIY4vqgiiEz6jv4YI8I+TBuAY4/4cQZALYwPAqCAultFoJ3teTCR4GU/5+XK57BA+WgWYhBUYbeCyCZ2pleeAz4n/xB2c6RXhrAUIhUI/YPAYpQqd6ZVTyPNAJ1aFsxaAAvTwFp6E2qRV8DajC2/q9fpLEUB7KoQAf6xzqOIu3xszxKTQgZ9I8ng4HP4kfDdVQGG1Wr0P8OfopbBRVgIwQzyGyqqfOPLqflEPTsf/KqAQ87wLDg9x8CfF7UZv18G/RYZ1mOzHGkal+3i4kLfR90uRSGSZ/noaGYAGfD6Q9Wn84BMAeIon/HU8Hm8I52w2Ow3dGQQ6CtkNZP5O6PTrX9xPa0hqTQgsAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Apple.png
     type: select
     default-selected: DIRECT
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -865,12 +860,12 @@ proxy-groups:
       - DIRECT
 
   - name: Microsoft
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACBElEQVRIDe1VsW7UQBB9s7bXub07KQQhRSgVooIy4gv4h9R0qaiRUkBHQcdv8BF8AKJDokZKgxRyIdzFPtu3O8ysSQ6k9SGErstI57V33s57Xr/ZA7YcpPU/Hh4WD+9/O9ixZXxOcvpAZTeanbz8ZNwCu57BKdyqBeUE/2iO06Mj+FxBjx8sDrou/7AKKycLkzHJCKtm+dq3mJqCnvs6CUNRAMyYfR7zE0F8jQQUmEA8MYSd9DJAcgiBrOguieDIpJE6zx5tmyHuRiRQqLCGIGMYeIM4TxAlAhWM/pLRz2upGAM6rtP/P94S/HUPt75FvYukicQdbiwdEq2U0GU0B1gxn7Uleg8mcGrTpoaz5jeblvXyojTVKzRsDVPagMQ2X5j3VxmyfEnnvkl3MnRPGHWoea78faMdn0pzw4nEUgBpAlV/iRF/oQn2cBfdAE7bi1GhAL25JkB7uWu68AKjqSRvekQFrKO0CAXmImEfd/AMy3Xqjzt9g0qyhLdy9+PXN4hqKjSVGySIVWwnQxuLbyJQitC/4dZddEsQv8ymy9a36Ob/QGxlYIRvqAtMpu2rLhdcvKaFa47X3dQTtGL+HOdi0dGgTb2XsyKrhGIuBWZ6bgwG40LqRYQqAt5xhquze8jH8lyl1zkHfHcLnsppsy9dPwCLi7X4U5zJAbdJRprnX2d/AguRq1jL8VFzAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Microsoft.png
     type: select
     default-selected: DIRECT
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -883,12 +878,12 @@ proxy-groups:
       - DIRECT
 
   - name: Google
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFKklEQVRIDZ1VW2yURRQ+M//88++1bLu2C614CxSJFl7kQZFIfMCQEo3KEiTFRNHUWBMexHh5sYkJkWgIlNRQvEUSQixiMKEgEIlB00KsaAkUMUWEUqAttN3rf5/xzPYC2xY0nuTszvxzzvm+c+bMDIH/KGcaW3l57pcy28tolqdn5jY1ZYEQ8W/u5E4GZxsa4lWDvSuYbS9nLtQQSRKS+JoUNAvc6HM5/dnWS/bGd+/suF2caQFaW6W2fP9T9TznbuCuvB9cdJeoAs2lBkApAEFlHDzCfDcQ3peKlbw/69PmM5OBpgBc3vhs/K6+qy1GDp6HLEa1NZAuAyIpSAVANKyMAmCoHMF0AE0Hl2kjqWi8rvyrLW23gqDVTRn5ZE1p4Mbp74yIvRicEEgDAwkMWKj02L8KDsqNgcSxRExKJCZH0jqIazejjY4mAGSjpFbgnmajzF8shQHgKNaKIYAPeq8r+EGP6L95nNjM45WGD08i8FJGGLU1fmEkNuPpmZ83nZ4MMFEi88jcNYF8/y45hJ9SISCpMIh0QNpm+ZZ0aN6HMz/ePlDkLCUZevGl5UFXW5/mkbcSO7eeKlofmxQAetuTwYT7wwndt2tkGpPK4EZmQ2ClEm+G3vl183SOE99kIwXSeNt2LQBYvz+4jHt9h4jjg7QIEI+AmYnuDT13JYk7qvrnf0thDyjJLCNhDztRYvdREJ7mOIHYxumCb9jZFc5lY9wMitsCB02Kp0W3d9RX5hFAEikrHgaJwTVMiGNHWPzU4UXdXdiHU5h3XKvaYdPYUjKC2Y4tT86RahoYwuxABkmGcTWvy63EVhkVhCTcuLiKwLR19fxAhatplRTPg5ICBv4U5aNyk7xmW9MBTru791Aq6aj1mAfmokbTCrL2CZJBYgVOHlqp4IrPTcV1nA1Fg4Q+tCfpCUoGsenRCdUX4IA1M5lUJ2CqMBA6HlwA1MJhVhmrOSkmhVVyVtRE/cJX62TFdoMP15s2gEclmBDOp9jCR6prjp2dDLFya99jOT1U4dvO6IFGAyakvGHHNjnCmCexsBRBuW8fOP5uoBaHgHcZP4I7Vp8CD0xsUTuYDw3kexpw6Q21fqt8s76q/da5Gq/e9kdlH40kfKnSweSQPgPzpForlGGILTx6xQ5cymDlrvgSzuUFnCfpVzcfm79aGd1JsPy0k2qbRoJezGJZrIALvu/IgOEeUn4FgHsXtA0P+tGtA4zBZfT426PQ4wl+juW/fOHoE693trSoKk+R2v27ShO79zVfD6fqsvQqmHoWrCB2AMscTwYunVAOEzvT3psMXug7cniE5x6/ZOow6BswQOMwjJoyKzo8UbLbIPHTwuVWjupx02WPZv0ZK11RVU2zMWBOCXC3FIJ+VNwNdm1Hw5zviwDU5Iufqh84zwYO9uu0uj8XhuuyFIahDLK0BBwSBA9BBapPAvjQhECYEQCzFKhdDtSLAiezoCznfdTz2qK3kTnWYqxEaqDk5SV//pWyZj+TsWNdmXAJpGgELBEC1+Xg21hNT/kIvEpsoFYeqDDxajFBBCxA6hCU/c1r57W9Nx5cxZwokZqMy7r2dWU9zoXGfsrXpfVIyLbxcfHxccEuEXiCfcBXTuDzggSoVwE8H70cdcMfXFy19jMMWHQDTAswDrTk2CsLrglRl/PlMlfI+3D7uLp/BDahLnmOykg3d8u+nQPRr3+sbZjymqk4dwQYB2pp6dSbZ7cmhqHfcLgmucPI/BlzM4cW564TaCxiPO4z/v8P/gkvT/0qKqIAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Google.png
     type: select
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -898,17 +893,17 @@ proxy-groups:
       - 香港节点
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
       - DIRECT
 
   - name: Google Voice
-    icon: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFNklEQVR42p2WW4gcRRSG/1NV3T0zPTuzM6tx4zWKGvBB1ERB8IIKKiKIwqwiSEjiLQoGMeZFwuy+5EENIggaxYiXF3eUgIKKGhQDgrgK0aAkaBIvidkkOzM73XPp6apzfNjdODGrEs9jUXX+Puc/9VUDpxD3ffXoyKrdG0bXfvl4eXC9KlUlIrTYGfqvpFWpqgma4NU/PvmgzuoJ27UESEpG7xPndhJx7bXlz+0a3PvvAiIEIjlhhwBr9m78wi/41yaNHsgoKF9Dewr9uJ+S4C3bsZveuPy5g5XJiq6N1dzCcTWYuCqiQCRVkYH1eR32E9dTIqIs91nSuMe9ZteKY8/L+6u9or9zzQ8brq6N1VxFKvrvAgQimSDiSmVSTxDx8WoWNlKJDE4jzcOkUCBFoSJoAxHpNbqWiM5XGfPBmh82XF2jmoNU1Vzi+ZbcPjWVK7nS5uFg6bWB9d97dqWZgAgJACKSh3/c9qnxvZv6nciBnGYkEOqCqQNBHyJivaxv2LrfnCdXvb7smenq+DgpjI/Tiq1bvV589I1+1q6PkukrJNTjG7+VFwe9MK4MLWVoLkFxEVoK0FKE4gJIMiAik3YS6+WDc6hPm0EkGJ83+ZKPX3hgePjslzMtk+Z1SQ3pkiwZWW5U1279dZ//aG2M3GPffbHDy3o3JvGsE+prph6YYgi1wSqGoxYEfSECyKgUxCu2Xbhlt8Jn15uYG2tmu4c55oZqc1PHrmmO1Pda5PyHzjq3sxYAjJSV5hK0DENLEVqGoKUAJXkoDqEkBKCJWdgLfZ+tugcADI4uKbWyR84XEsVclIXRFMuSc8dArn8ZAGiUodhAsUBUAogGFAEkEHEgSaGoByYH7jMIch0EZGB7KnINBacBYYAIYkUQaO9Y9GurJLltAGC4zFo0rFgwd+fmTxjCKUglUNKDSAAgUS61EJEL137/2BKDo2nTnWenI2qOkHULQysGmZS7yertN90xNTeyAcjCERed0oBICkICgg8SA8AA4gFKiVhLIhhm0qMK6z9KiOhdF7CKXMNFro42ZlWzc6jJNxbeq0xOzl0a5iRbgA4yOT+TPUNnciM6CEs6CIvaD4s6CIe0H4baz2WNX8xoIuiU0NYQEL65dBfB3sY5tdT2uk6YSWcy+e5Px+zOO+7/HCJ0zUG7V4SWOEuHnOsfcNL9xdn2Aeb2z87F+x139ltp72fu7CPNP1srW968ZMsnBAGBINh+9zIY9RE8tdx0yOb9si6GZ1Km723cc8sTz+B/hgJBIFWFO98+AMu3IuU9Nicm6s+42fZBTvz06Ys/fHbjIDru3fnTinVTM89vmEoemAcWncAvmiPriTSdrGiM1dxgJboDm/dHVCk8UwX9YNNId+j5bGHpzYXs0ldH8ucUi/o06A5eenolrTvOrUESn4TrRUXIDnllXcyOUtaFh4v69NG8V0bI+XTIlOmM8nKj29iau1I9MrHA3gERdYLAWM1hsqIH2+VyYuJ0xs12/pAOotGWPYKod0Ta3PJi2zDT9T2Wh9RD7a/TTSCS6t8+Wp3kyiIiNgcT27prJdMSu6ZE0qDIzSCWJiLboHr7N9tGqyIiNIf6Acwvav1iIiGZyDVs5GYktg2JXF2itM5t1+BO0DUtW99BRAIRBfxTi/5FhFLe5YrKi0xLRdSkmGYpDmLVLVhvpv7LO78nB5+aN1pO6dE/bvxrq4bV6el6htypU33BkB6xxXB0d0ENv/n9DetemX9e5+7UKUe1+lelH9wa4P27Lgq2r1p20s/CIvEnS77xjqFWDbIAAAAASUVORK5CYII= # https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Googlevoice(1).png
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GoogleVoice.png
     type: select
     default-selected: 美国节点
     proxies:
     - Proxy
-    - 故障切换
+    - Fallback
     - 美国节点
     - 住宅落地
     - 台湾节点
@@ -918,16 +913,16 @@ proxy-groups:
     - 香港节点
     - TLS
     - Hybrid
-    - 主力机场分组
-    - 备用机场分组
+    - 主力机场
+    - 备用机场
 
   - name: Cloudflare 国际
     type: select
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHJaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yNDwvZXhpZjpQaXhlbFhEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWURpbWVuc2lvbj4xMTwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgqqFuwWAAACgklEQVRIDe1TzUtUURT/nXvvm/ErUqnQMJ1NES5C0lpYRBJ9CBEtTBBatGvdwmX1CGrTH9LCVZAQBCEtKoSCXLSQECeF1MiPad4047x7bufONCMzWElt58B959yP8zvn/M55QEMaDPwvA7RXAHenp7nQyb3MQb8C5Zxy8002vUQh4j9h7CnARpgaaNMYJeVOWEf94pQDYR7sZiNL0x3h4uLvgvw1QBT2ndQad4loxAH7nXy8kygoworsn+asetQZLnzeLYipP3Qh1HYidYxYtXEcrxdBk4Zw3Qois4fdEVLUpRVuJbm4Jqf3dm52rJoKJBvKPUhdSwaYgHNteUvfyLkxIrTUYVcRAk2ImZaDoas3bPxhtSmvvtL4TLbyoDZAmGqPyL1IaBryuRZ92hU+Kh71mi1oXxeah0ef08rLVVaJNFueMfbQKxqfslWKood93dtMZyTzwaKk63zKjuvgaimSt6UEzPHLcIqvsBVCSUUUmPMF+vJYnJ+VAmTC3rOBUxNEPACGsCJcmSSopV0AlCxfhte/bK99aToB1dUPc+omsPEOLrMojbKtZDfOaWuT0ZOL700UHjks43CfwSME0uX5kK82oNaDguvB5Fj55QOUtUyVJHAAwfBtUEcP3PePoOZuuDgr9ha0UqeDRPGSkUkYMxoXikKlz7wkPmNbgNtalq3Yfu9XqSFl7fyRSUMV1oHlOSA9LU3LgNjTKlQlFKk4HjSW6ag0Ne/59K5VsVZ+p03Z1vFeeSCPXSxjsDb3hnJvf1D2kzAYlG99pfLzCNuz0gOeItJLjnYBKkWsCVuB9x0B6yTbzOprt7mQL9EokGVhBFJilNlaqDo0jAYD/8zAT2J/+ZdCgtpaAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Cloudflare.png
     default-selected: 美国节点
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -937,16 +932,16 @@ proxy-groups:
       - 香港节点
       - TLS
       - Hybrid
-      - 主力机场分组
-      - 备用机场分组
+      - 主力机场
+      - 备用机场
 
   - name: Adobe
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAVCAYAAABc6S4mAAADMElEQVQ4EYVUS09TQRT+5t72tlJa2lIekWDUjSZGorBQEtyIC42AJEaiEB+JSxMT/QX+AleuXLHURDRujCs3mhhNdCFB3RgXIgEK5amFPu71Oy1zOy20nuRmZs45833nNVfhP5Juwn4rhGl4SLo7vkpWhSzy6Ett4lsjCKuRUWxuEENBVMBF5/ELA/tgY1TOjaQhAYHClsJtTxBrpECdZ+FGBmipMVUdGxIsxdEfAHrzVVfKB9E5Ho64cZzdw+yr6hIwQMt1cSuoENgjgRIAs1NF+tBu+4g1m7oEmWYcdWwMbxvo0txSg3dAxEafweUYemtw/WM9AuU6GGN5ElWT46FITJ9SNhyAiGthnHuTuzHBWgwJ5WFM0LRIDTyFGaoyZlQ5KhjIpXQEHdrXXE1fX7+tMBhkA3VzJTQSFAvAQ8vDG0btS7FsO2QFcd5XGptdBOkUorTfVwq+TQC3gWkVwrNiAI8ZNGOoCDMTubsSR7yiLe98EG3g5PSHLJzIG+XhtIg871zAH47UxxwwEzAY5E0wiGMkOqNx9FpFQD/bdjHOMoR1c8WBZJmiwgu51JrBOoGmbCMA2ZLPYbkmuGdLKlJFsNaCk1RcZoS+OLzJlzzVsYKvWqlsTOYUZs3hl34xu+HFBE5pP1mrCHI2Jph6s45eHFwPuXwAT8jjq1NLmOfplZBrESPvNpH0mtbJ6hMstqHTcjFqjqYA5BU+YRkfzEtCRtKn9DWThfSCr2TkVyu6tL9P4OYwFAK6Zey0SIBs+nckcXw+idPrSfTPJXBA7B0kJfqXkJGF3HWArkgBF8VHpGT+eRDh5lW84yT06dnXRjpssKFZOUtGm8DbtlVc4dZjve80AY+yRsNlpJn1560IBrpnkS1lEN3AAA09fEhVIvdY22hBoV0+voV2Xji32ILD4mhv4eUWkDabLRhsdo/ztzyyJQKviJu2Ah/v3lIuLSCXwwoxZeGCeCazmGPNX5vNFl82O8Bxvy4+1gKjIcuI+bDEUE/YWCnrVQLJW3PZ2El+fCYV2cEaKWHbFh6wxjGzuRXX3TvJgj/C3t+pcpnya3jPvv0wyyRYLEeMVbn3D+xM+l970bwRAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Adobe.png
     type: select
     default-selected: REJECT
     proxies:
       - Proxy
-      - 故障切换
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
@@ -961,56 +956,56 @@ proxy-groups:
 
   # 6. 广告拦截与国内网站
   - name: 广告拦截
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFOUlEQVRIDYVVXWxURRQ+M/fu3d9iLeWvkgb5CULTRLSCJgZNFA2RgiFieDaRkBANjwYf2ii86IM+aeILiT4ooKABKaFiTEBASKm2NEpMsEWl2i7QLdv9ufNz/OZuV/cKCdPeO3PPnPm+c86cc1bQ/4Z+sWujkOIDEryEbcOmwJoZL7eYHbNLNwkh/rTWvO4fuXS4vu3mBm0itXnNeilFP+SB/he8BiqI8fefuls5SR3Cg0AKYSzZbv/LwT5sREPWF24OjX1GWgqqypIxJnp8WB04IMtktCECRABZwskhZnw7eYhHWPZCxc81YvqNH6wY5xxwzXxfCCoZPgOdIcG8yZeiXVn7F/j7iMUNyBc7OSzPaRDi351NNGLGPLBGs7MmIgAJrJoozpS2Np0Y2mUV73aWa2XP5PqGX2Fl9oe6uFOx3QL9kvNE46w2cLVhxAg0Au/ALWYJPRy4tNB6lZtPr9pVFnS2UNUhDJBAEMqYk6SCI80nR74Nlb7g9N1ZBknjiBFY6+JZi6mzCM/pvBCLQLR9/qnLk0rbK9ZyFFY4q7Fe5si04Ty+orPwoBGfYgRuMyLAXFEIVcgXp5r0mNa8A0lirTYXtNJRjOFJSgEZcoY8oV1SuPCCqHHECKyOwgI3HYG+IX15PpU323Jk9vy+bukKWN2PMCgHaqw9Zo15+9fly5OQdVSdQThnTewKKJZF7g4sKNnFk3i8VCy3CylfC6RYy1UzpqX8AY7kxta0ry5Ww56MpZZkk93vGbE8BK4nBbI47sEdBBoEVafEtBr+/yiM8cfLoCN6E7UA65HKRIMJFhZFmXL1MKOsQlik50kPSRQ0hihGYLWGB4I0PAgEDgjhMiYaCAsGR/GHDUGFeLJqxEdlpr4EyWtaWq+k+SFcSxipzr5iBC6GGjXvwaoKiWNS2gO4O/YaT0hHDIeYTi/9eXzMbY10dATlYIS7Bmi4UdWtYwTWZdGsyUiIsxM2/flif7TuBBVKbV7X9eulOsjIg/Ne8j2xw1YmOzOV+XxlmbgUsvmw82r+67pOLIs0QuS8mEFGIEPeauXi1bJqjR6tW68mg2r/4JLmZjDKofbW97JEh1AbjyKkA8bwIC54bWDF0eH21p67EtQKDeUOEmmtn7K8KG25zT055jZ4dXzN6NTUT+33v9pEvLugzWeCREfnb5ObOkcnX0BqH/CtFQm2vYMPtGxzJLW7m6UbWHTfvjSJPS4lUPDfwdKv0O9QsCQSiLsfJA4WdLIQ6OJlT6Abiewj9ZANLGzuyUrqLTH3eyRWauKJ6fHCE7E7iHoREN1Qlo+uy99+P/poeA3Mza1CbSzVRPsem6zdx8XWXE/W2t4iPBxPTG+bp+a8K4l3JOfOXRAjQPyFAX4FpiNN9p5rye502O6imDmfDpo2zIRFP4WWDi+n3N655kxPhql3SpvjWqa3d1+n0tkWUwKA71kdxAjQRW+65gLrXOzSHvEKB+IGQrasXJ5qC7zMtZIuT0Nj/fe5VDIL8Gmlj5sgt/3JfP42bBNntF2PTP+jmClMxLJIKD5025ghtMeo7SJDoh6PpkYJY2VF0cauW7cK6EmfJo3tRr3snVbmi8enK5sduDPkdDq5O2vsWsX88fN/00wt4G5ndpwnmhOm/U70vRQKDAbVBkpYKCsnngrD4W+ytMDX/okM0cNFFgfRwQ7D4iQqf0tW0NYyeFRVd28gKtxBUAe813ySqM335DvQezlFFLWQCtoYLPoErfaNZ4ncT2o8Te8Ferf9U7gb3M9KxNp1vF82Eo026v0DWQhCKdgIjwsAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Advertising.png
     type: select
     proxies:
       - REJECT
-      - 故障切换
+      - Fallback
       - DIRECT
 
   - name: 国内网站
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADZElEQVRIDd1UTUhUURQ+9857o2+qMZGBqBamReVAP+pCScl10C6C2raIICKobRHUKiojaNOidi2SoMBAhDLCTdAU/UIhFi1E07By3ozv597bd97M05dNGNGmLnPmnnvuud+55zvnPqJ/fYi/kYDJ59PU2LgVWB/F6OhsElMmF3+qhw0NXWRMQSk1OL1r16okzi8zMB0dNhUKIRxM8sBS3QAw8P1ztpTHeE8ZM6q0vkBCrPSEGKqZwbf29t55ojtue/t5oNf0iQOVyuU+aUxXKQh8CJHWPcaY24HWV1JKpX84/L6vr35227Z+OD1Iab1HK3WQurvrYrBac0mIJ8UgeAlf/BS5CGJpnQrDcCDT0vJpIQBTkp2e3i20Pq7C0MIhwommYrE4ONvWtrMW+Jd8fp/j+0N1Wh8KlKqHkIEgE0xqTAwMKDHb3Lzad5wbwphW8NYKzjPaVGgXQtAKKclV6rkR4hqCj7ue99DJZrOW53UrIfodKTeUtaYUfLmgmsgj1CP3+vU1vpQw69c7E5nMs5VCbC7BEQ4/DRuHWXwERgFfIVhjnZTrUFAKIQyOS72SUt5XRC/WvX17PQaJuuhja+upNNEZAMhky0SbVU+289oCGOsMzINtCBAGQhxBhh8ej4+P7EczRZv4i2qAdjpfCsMxFJe4UCwhhDnlmSW2zYcheZCkn4+aySDoB/GbWzo6FurKQSz+E3NzDYFtZ/lOnDZqwWa8gIResVTM+I88EvtY13taz3QWCujVxRFFA6dc9Xe4FnNMaLGK8O1jPZ7jbHjNvlUfXynLaH15LJfbuAhfpWjT5OQ0HsaeslKnOQjeAFJZpCamJwaLglaBY52pQ4A1JaLeZICIIjZsn5pyMZ192tQ0g0IeQCZNaSHaPGMUKPNBl5M8WEuXoBat6yf3qmQnTUS30Bj5XM7BgzkBh0dovync/h5u0xwmXPlwpZeIbOggf9y37R09MzPFeKtmgARGpD7OZDqFlA8AFn0p+dBCH0KPaUCDnISPZbvupc4o3jIfsjjQvNafUcQJroWn1CTknQVdQqqN8QY+h8uuexWfl4kYnM//VgbsOOI4PficbC1Z1p2GYlEE6fTRFNEW3PjmV98f3kuE+v7FcZdo7bCUF5eD/OHVLee8ZH+O+36J7T9cfgcU4ArEt1Mq5QAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/China_Map.png
     type: select
     proxies:
       - DIRECT
 
-  # 7. 主力机场与备用机场（无故障切换，含各地区子分组与全节点）
-  - name: 主力机场分组
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrElEQVRIDe1SO2hUQRQ9d+a9Z0TEVYsXsxCNISQQomkUF8RCexsRBSGSItgE0UK0NVoo+ClELPxEKyGFvygIIqKIjWAwIAH/iIUQxIjJZvf9xjMvu7hviYu2moHLzJt355xzz73AwvrnHZC/qXDNsGkKffRKiHY3wWRcxPNPe+RbI4w/JsiPmoIonJUYG5VAVBmQCB/0LIbe9MvV35E0JPDvmrXKxXIJ0KKAa0rxPAtoogkJlGHEiFWAfRMDcnk+kvkJjBH/Po5ojcMoY6lKqNhACDrLswW9SNA+/s9xBwV88WKsG9svk/UkTv2F/V51D11QOEavtYoIaEEZiLBXhdiqY1yhVZ08TzsKO8Sg2QToZcYD+752sfK6NWI0LwccgdbWBksQIqLn0zrCW4LPqBJ8np/oIm5KCcP8/s6c7Tv5tg6NOutW3sNRXh5URQR8FGgGLRng+bETYBl348Rotw1mVT1SxHWSB65g8OMrHK+DQ6YHLbdNJ0seR4gLVB9Kgs9UuoVxCjH63QC3YqBZB+jQghKV97E3Pq1cktoYIWTuhqcn5WWVKNMDL0JBmuCxaYZK26j8DpX28JyjkikSt3mC1dwLjsZmktqGpzYyD66CG8fYRPD5CajEqzT0AJv4jv4mnP0ZPvZh8Jr+dzguDoENT8eU4BY4JbFE9JbfXlW93TM9oPIX9D5h6aCvOVfjDH2fcMvIOyHHNcQ2ej4HHjKHQUvmBoF7hXS8liBj0fsmjHVNYcTxsJsqV2oGAlaQoFUbtHKi3IxiW4FVzorYO8QljP4I8ayWINNk+6P7klmBEk5zUnbx4WKOK2hdGunIWkCr1u4VApIG7McNpg4+PC9fGxJUf64/Ybo51N0EW2SbSf/TYINT4PSOyU6CMDGYeHTu1+RUMRb2/8SBn0xmBXWVLkfmAAAAAElFTkSuQmCC"
+  # 7. 主力机场与备用机场（无 Fallback，含各地区子分组与全节点）
+  - name: 主力机场
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GLaDOS.png
     type: select
     proxies:
-      - 主力-美国
-      - 主力-香港
-      - 主力-台湾
-      - 主力-新加坡
-      - 主力-日本
-      - 主力-韩国
+      - 主力美国节点
+      - 主力台湾节点
+      - 主力新加坡节点
+      - 主力日本节点
+      - 主力韩国节点
+      - 主力香港节点
     use:
-      - 主力机场
+      - 主力订阅
 
-  - name: 备用机场分组
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAETklEQVRIDe1UW2seRRh+ZnZ2N19iaGlIC9HYIB4SiRBbMZIiFrEWRFBQ9MLqjVJoRVRQEK8EDxdCSy6K4I1CvQyIF0K1sVcVlLSYFkrjobYWMWmaQ3P6vnx7mBmfdzZfKXhhf0B3993ZmZ15nvd93nkHuHX9jwKq9X/n/tOxzbf1IVYdiBPE8iOJ2fKLT8I7jsMoiqJAzhuFPHzl4c1OHaWKVgeu9f41NqasQASC/n1TI9qko5HWg1rrJIpi6ChCFJlgWlodhTFZ5KyFtSWcq9rwzX415jLr3CQnvXH+6D2Tqv+VqS5f+tOmrbNP+fK/wCTSAh5MCz6BXQBvEVkSuRYByZ2KUWbL51UaPWLyshg2Ua3PFg16G8F7RXPwXOSV4uSAyZfnGDt8vPNwnOM857TmShuMBCXlQ3S/b2RDRjvVBTpm+TMrFNpSR28d8pLgheU3p0ae4xFKqmodCTzJOJ+LoUiSF455sYgjIan+eQRntxjvSm2tR/cmjSd2dmDitwKXr1oM3GkwMhijPdW4cg04/kuJwe0RTaGWaFxdAk6eKzG7aDF0l8Yd3Qm+P9VAs6xIGCYfpw0lC6Fu32bw4Wub8faRRSytFRg90IHOmsLCqsfcssc4CV7abbD7gQh/TDvc3mXw3C6FVw/n2PtQimdGEpw8W0e9ISFSPorEtMMw6KCnZex50yLLHXq6FAEU3v9iDd/8VKCNHjvmRhb++rfH8x/V8dTDBof2t2OgF6ivW6w3JfGV0WVKRQY6b2SreVX9YEhhd0jbJNELjyXYsyOmRB6fjq2jYBJqzMWjgwrD9+ngzMJKKQkNTgYs4gmBRCAxMIUVqPx0pA2tkNLbuaUSl67kmJ7PUZYlzWLrJuCDfW3YcbfGobFVnLuYIdpw0Ep9CM6GSZ854ADvyvuqFbmM9jg20cDXPzbptQ4hawJdminw+pEVrFLrlbqAiYOOJB5p7CFzHNdXCnEXBoINj1OeBBG33uXZjFbgvRdvw7FPtuDzNzuRGm5fgija7GKOtUZBJxgp1565sI6OFPjy3W58+3EPhgcSrGeUTnIgG1tz8cXpJt75bAZnL2RYWLY4ODqLXYO14P0Mt2LO8+er8VV0tLE+WLWSRMKHWvhuYg3L3Hn9vYb14/DnP01q72Apqdq698TLKq4d9ZYHllVIkwixYVGxai1NsZo1LeVOKkoWEVOXGClvKaiWsUi5KUrKLVIbFqbWhjnLnjVlWcxJR9OfhMDilxSeVpoVLEdDRSJ5ka5cVCWA30giVS36C4EQW5szN+W8cTb9GUX2O+L2e5UreNTwLAq4orcOEQioRHLjJSByVefPRiQb4F4llKc+mWh/JqzavOf4kPL6MDEe1FRD8QASwJaFE+46vnwQPDzyasnElgQ8nZr8OKV89tbCD09PXV/GVarr8RM9OrLt3lF1zT3HnXFTV0YeVyhlIh6yRWN+/Mnpm1p3a5Io8C+xHsZ3ScK6ZQAAAABJRU5ErkJggg=="
+  - name: 备用机场
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ASN.png
     type: select
     proxies:
-      - 备用-美国
-      - 备用-香港
-      - 备用-台湾
-      - 备用-新加坡
-      - 备用-日本
-      - 备用-韩国
+      - 备用美国节点
+      - 备用台湾节点
+      - 备用新加坡节点
+      - 备用日本节点
+      - 备用韩国节点
+      - 备用香港节点
     use:
-      - 备用机场
+      - 备用订阅
 
   - name: 住宅落地
     type: select
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMPSURBVEgN7VRNSFRRFD7n3ueMo9aoDZGNaUyKUFALwxb97GyjuYuKIooIqlUkVLaIwU0UgovIKKKISMGkICEKiqjGokChhUURSmL2o2L+jDO+ee+ezn0zbxpR+lkWnpn7zj3nnfOdv/suwAL99x1AXeGyky9WSoMaAdFLBBFA6JHS7l8MBSO94TXmX3dhe7sMlpXmfzqzYdQJEGx4VotZvk5QtoNF1gwA0RgBfEagIebf2HAcAGc4iZggeGLa/sjXpnXR+YIHjz8uBiE7LCtWhxAOi+DExlZheHaoBAMzITKcswRzwVvmXJb+6weZsWlWXuEkBjmTV4PN1U9Zz3kABI/er0Ejex+QFTCE3IXFhzqDYIheNvADKG0zm7SbBnbcU3tmwpsLypxuQ6KAUBD+2FL7fMWRzq0gxF3h83spOlY30LKt0xCUWE2W9Cfb46Iwwu/IJhB2Ypg9NinE2tKDHUVk262ciEdNjraDUm80BBbvvVklpNHF2Rtulm7SmTHm6LiFBGoECfO4VRMgMMB1cT9hGmxry8D13d3a38g14m9jcfkFhSym1JCdVmeiMxi34qdGz4dlng2DOqGzNXdmpezX2dn2e9dYvLt6YBItMyK4ZDRNwAQvzd29lmf48Gjurpl4yi7GdvzOZJk56JUwQ/YkcsAkGQ6zosfITASl4d3snCSaZ9iuxy84iiwuzGrzL6Xvrlm6GyU1zSGJcj/Z1mEhs5bokokDkbK4rbrfSXIdXFlrHZ2Qum23+u+N7wQIpzN07VPuAKHqc+Us7OGh+4loFaKsdYKl5qPh9HfC4ZM9198J/5Qy2QLLBx429KXB3OCZisz98spwji8PHvGBLODsKnQ2Gpiz70MQ+SzdYewuDlXEh6COj/qlvkjjtUyMORVkvtT7UOUJv8/jk3Ey+Y4SAYV2/aKpxO1ovrcwFh0eHeq+PO3YVZ2qQUEXkKbWfnh5fsLFSQ7Zlebhfd1n+Q4CKFtff5oUVvT3NN1Imc26h0pyPA8GJ6cuWnZuIb9PB0jZ/ikL60tpgf6xDvwAv7lE7cR25yEAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/United_States_Map.png
     use:
       - 住宅落地节点
 
   # 住宅 SOCKS5 在客户端使用此组选择前置。
   - name: 住宅前置
     type: select
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE6klEQVRIDY1WW2xUVRRd59zHPNqZYSpthRYYSiVqtZKUIvCjfPDRqNGEgBoS0JhoQhCjRCN/82HiC0NEIvKlifoBhA9MgPhl4gfIKxFIbLRVW3nIACmktJ32vo5r3+n0YS31JDP33nPPWevstfbZ5yrcoxV/MLab9Dss29oAo7dqjQYoIAxx01L4yg/8I96oc764TgWzwXD4zFYsQg88vHtzc8vObSbCassBbt/4EXdv/wQn0YhkahFqcm2wnMYIUXAmjILPvceT3xaViv6NNoPgpT1PFgLL2+e4macWFLZjrHwDQ3fOYXjwAqJoDCCjttJYuPRNZOZ1IJUpsE+iCo5FQbB915pU31SSaQQbP2pbkUxlD1u20xp4AYwJ+QuoigWlbc4zsOwcCg/tRrr2QfRceBn1C19E3f1d7CeJH/WaKNz4zir35yqJrt68sGd1IZdfcSSZbm71x3x2KyhlQ+skwakRnw1XqpQFb/QqBkpHeb2Cv/v38/573ofQtm41MEfeP2UKVdw4ggPnjFMqXz2aTGe6Bm9dwp/dbxNogrs6dvxKCEYm0cgCJELLzmLxA0Vk8mvokYZX9k7kbffZ11YqP0YZ8Ec3pWubupTJUudRTp7h1RSSSmSAph0+x3toWvoWvWiLiT1GbyecLsGUSXbxkHGV8nbIg0gQRWVOpO4i6izNGB+pmuWYv2AjgmAQNdnHYDMKiUYMr8irdxD7sJ1a4rdT5I7Ap+58matbx+w4jsE7J2HpNMdOlUrkidjlYkHhdWTzq2K8iAuKwccXJFhK6w7B1kaZ5y3HtuLlc7i2UmhathN1DU8zz7MkrcpFzXWC75N89wwX0cnU9BDxNzlmnIFSCKZgqw9Oe9eVQqMRfcabZIrSFgYHTqGveye5Q9hOHdPzYwTerTiCTH4tcQk+S1MEJWRJK62mgct4AYxCP15l4+JXmS1uLFUitYSZshbpzKMVn5Sk71QJJ9lkwYKtPjzrU9aqDJMDKneK+8DB3Ttncf2vA+wyqM11onHxK7Es5eHfkEgugu3OI2HEhU0vSfQBtolMieHMiKJCYOI0rM2txLJH2nHr2kGEzJryUDeu93/B8nERKe7oGkaUb+hCMt06QRJLRGwNZb62HAl19iZpKVI0NG9hketAf/e7rE9n2WcwcvcSSle+xOWe92JPVCwbaDIxia2VUQdDPwgp9OwM8ZtKEkh58P2BOKMq+e7AsmpRHu7Btb59LI59hLJYl4JQsHW537lI/c7bc0RRZR8Z+oWysar+R7t98zhGR3rpCbOemIKti5uUR5f3SrhzRSHZVb9wc1xJK/WoyhIxjXNoafsM8+avpw/xhtwr2HGO1TnJQ8GYf8JNzOVFSCNbaPj+uDxUvGF5CUdRm+2g2W1cPSBYgin0MYFUPWPcbf6Y94eT4Ih7NElFSUuXJ5uUDSmOCZLWN2+FxamCIViCKTATu2TXGtXHOrkhCqJeNykks5mumKojNPX3eC9k656gNJ8iN385Ih44giFYAi5tgkAe5CQKfG+97wXHxHTbdWnLdCLZeAOl70jwK4/NN9Da/gk9aeKBExyTuVNPM8GcPlt62IrGaPe0v9nSahsfO6VwhayQ1Xp1uaeI7H2rkK9/jhqFZ4LI//+Hfsww/jf52ULpIrNFc8dLtgXhSMm2ct+EoX94rs+WfwD3OETRTEn4mQAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Earth.png
     default-selected: 美国节点
     proxies:
       - Proxy
@@ -1023,67 +1018,56 @@ proxy-groups:
 
   # 固定出口
   - name: US-fixed
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACXUlEQVRIDe1UTWsTURQ9k5mkmSatbRUpidDUWkortGDakCyqAW2lIHSnrrqU/owu/Rvu3LmwUBBcWYsUbTALFaqQpiYx6RhjZibzPc87gZJlX8Ds+phhHjPn3XPPufcOcLkucEB49HBnS9dNSRQlJoqAadoYGYlCVU3EhiOwHQ8mROTNCh6fHsGhPdeiYJ6uQzJc78Vy7jYajRY6uoXM/A283/+K/Noyip9LmJyIYSg2jHA9gmR+hggErvgQBDDLhkRPo1Y7k8fH45S9iWr1DNM3r6FSqUMKM4yNRfGz+hvJVALy0yyG+MJ3Ucz3AgIRiqIimbwKUQyRkr9YWkqhWCwhHpcRDktoNDVYWh2/nh+SghA3BbNJges6yGYXUC4rsCwHudwcdnc/YnMzg4ODb2g2VaQXpxCJCEg+uw/m+9wEAVBYX9/pUGHl1dUFlEoN1GpNbGzcwd5eAYnEBFKp63j77gvWZANbYh02r4LzGriui0WyRFHacBwX6fQM9qnIKyuzOD6uoNXSMH9rEkOJK5jafgDPZ/wKCCpJ5LtlWGi3DdhkkaYa0DUTaluHS4StPxpEOQrjsICTozd9KEC3i4Tyj2rH83xZIEl0dTMMSF3PhxgKwWcMjO44tf8oc8B42zTQSeeE70+2OxRYvkh48L0fd7pzQF0kqB8+dajWMr+x/Mig4yTl5WsiC2zgP8iFJLuZ7UAavZshAZzjzxW5B2IeTbJ1ckpvBkTgEoFvuwMKTxbRjEny7HQ0Gon0dP3HHaNWFwpz915BYOH+/jAcWQRFNqzBeM9BfwnpOfAPn48FItxoQ94AAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(^|[^a-z0-9])US[-_ ]Fixed($|[^a-z0-9])"
     empty-fallback: REJECT
 
   - name: TW-fixed
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(^|[^a-z0-9])TW[-_ ]Fixed($|[^a-z0-9])"
     empty-fallback: REJECT
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMLSURBVEgN7VRNaxRBEH3d07urRpOQ+AH+AUUQRETBq14ExT/g1UsQPIiK3jzo0ZOCHjx4Uu/e9OYpQvwKKooYchA18WPJxtmZ/pj21cxOstkoEfFosTPTXV1dr97r6gX+2xoKqHr90MX324Zgt2nX1bVv5beJUTeHa8+uYMj+WLnUP0uSgtOP6tGjeXEbee07++5cJzbPLAaMAU1lfYGCYcYoGM0a+AvQsHEYPhSIRUBUy3VE5liq1PuolZq3Bw5cbk5OXld7Jl7uUSaZgtK64EaFiIM7N2D7eAOP33bx/pNFI1EITLjVfsPd5xcw4joo+gCkyH4zSsHHmEetd5uN6fddneaILkIO5yNOHd+Ck0fGkbDyufYGnL7xAdMzXWiTINgU1jnYQAYQJSpbwYAux6elVItxO0xM243gG3Aux9iwwbH9Q8itpxTA+CaNo3vXY+rFVzRaCbzrwntZ879nEAlHBpRJCmmY8CPjphTBW+Q6QZo5jAxpBGpdxASdDtfTFCoYxv0BQI9VIgA8SF1kGQITxCzF/KcF3Lw3g4XFnBJFPHnVxp37s9C2W8aEbgXgKJEjE3lKRr1v/1xiAh+TkYFtZuwaUQ64y4STT+exZayFNzOLBHMwCRnx+G2RVUmLnkQihxirHTQlAHSa0XQOic2XAKTfFt5GtIuIJhNvlW5kHumi0aJDKVl5XHnIg8llLmeQswBztX0L62I1qQMHu0L84tN8t6Jll8RyLv6ydiaLNRtx0gSgZCC3ch3Dk8q//O51w7KjGvkq5aB71bzsInpNRq2kCjtQwaodaznkHOocHIuygV1kAi+O11pu3hJtySWgvSOsxj1G/f46Tr61rPVX4gL3GGklRyRXo0v0PzAB8HwMu8J6UhIGa9qADEuSDG7sSUQAa/IQpnkDHA+5IacuVtOsx6WTL6mq334VJzHyF53yl2j9utzzUOsJOs8TcTM3yR/0H9Dph6rG3CQcC+b6TFUuHQ7hdgkgyw+AEZ785gxIGn8JQCXUMKWfBb6c4H1dXcJ/zy8U+AkAI5vaokIW6wAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png
 
   - name: JP-fixed
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABaklEQVRIDe1UwUqEUBS9OiY6k+jeCIKomGXRn8S0ajkw21bRF7SclkVfkPQnUcuBIJhNs1fUMse0d14jSMi1IWE2c0Hf9Z1zz3lerhKtY9UdUDzP6xyL0DTNyLKslfMILRJayaMITSiajuM82LbttqK+EAmCYCbSAxiQruuZoigLqJ0FmlCSBkVRNKrGL1MKnyeSZx32qbe/w9aUmtKAY+ZJSq+XY5rdeTSPQ0nd6FnkDge0e3VOqqFz5T9vwDEgPr2+pQ51xWVI6lf8KffwsDe+4MpJ5VC05e3mXpyiS0qFihx7wMDhgjUInyaUJZGor6OpEgOHi7pKjr80xhpYR33SjE0hmtcI5xIDhwvWAKO4NTqljN6pqJggxx6wpnFtHFOMIuL3mG4Pz+SYcqcH1miAOccouqPBUh9aaSwN/vKbQCua2lGKYi01pUGappppmlX83zk0IYLbh+/7J1EUtf67hjZM1rHaDnwDcAR7tbXprGYAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(^|[^a-z0-9])JP[-_ ]Fixed($|[^a-z0-9])"
     empty-fallback: REJECT
 
   - name: TLS
     type: fallback
     url: https://www.gstatic.com/generate_204
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADYklEQVR42sVWTWicRRh+3pn5trskMWmRqrWgiILJpQWxgqIRxEsPBpSAXmxQ6qV48SjCl/VgDxY8FXoR9GDALooHaYUetEoDBQ/2UkXwD7SlRbTJ7mZ3v5n3fTx8u7Axm2xEwQfmMDPvPM/M837vzCfYBfKcDl/AbRp8Elavi+HfgZLndDsKg7ITg+xEDggB4M1n1x6oVWpPafT3AYDL9Jd2t3Oh/sn09wBAUKQfuyuBwYJj9/xUnX344Fshc8drFTcZfDmvBmz0rBWL9N4f1398/e3V2eZ2IjKKfDmHXP/0WvXg3Xes7JvxC4UBzkG9BwFAFUKDzxyw1kxfrjebz1Qf29tcroN/F9ni7zIg9brYgQO3n5ye8gvtHiIABg+feYbMMwQHT4AbBYqJWniiVps8Va+LLY/Y8KaBHHR1iL1xdH22kk18k1VccB5SCZAsACErN5eSIEagSKApGAuzTi8eOvlZ9eqAY/QJ5su+k+rRSuYqqiAIIQk1IiVBSgI1gARAiipYyVwQuoVhjgHCcOfq/tLjqHI/CRKgKiD9Jey7a0YkE6gJCJAkiOzeYY6RAgOowZlBlGXakQB6gTOAAGgCM8JMYAaoCEhzADA3t4PA3M1+Tsif1cqvRbz0STdnzFSgBDSZiHeMar8BQL/it8nBxXIiJp5rdy0ZIclKm1IaahFQBVSJZE66BUQqnQujLNokUIdYDrp3Pt9zpdeLZwPgYjJNCYgKpKFW9pkygdvoxI9Pnb9tNc/pGg3RcXVAgtLs3HptvW0/CFyIEZoSERP6jYgFlOZCq6O/xiK+WiZrK9zWwhAuA/Lu5TtvtFrdF3odu2WE60WxGIEYgV4UM8LFnnbaG8Xzp1cnruU53ajbddvLbnGRvtEQPfF4+7nM7/mQ4p3RWNaJE6haTzsvnrk0tTIPhouQtKsTDNBoiObzDKe/mvhooyiWLGmiOUdzLiVlq1ksnbk0tZLPb0++KyyCHgCWDjeffvlIunH8Ef196Uh7YXBK/BfIUT46Lz367dSx+T9nhsfGQXbzqgHCVx7iXa0Ch50m0sKVD76T68OP0nZw4y3qx/jug/smcW7vTDhfneoeKi0avz6MC2igLJzp0Pp6jf59mvnK/puXAeBsAyb4nyH/6A+jH18HOM77Af4CbIroVYAxWZoAAAAASUVORK5CYII=" # https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/02ProxySoftLogo/Loon.png
-    use: [主力机场]
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Loon.png
+    use: [主力订阅]
     filter: "(?i)^TLS[-_ ]"
     empty-fallback: REJECT
 
   - name: Hybrid
     type: fallback
     url: https://www.gstatic.com/generate_204
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADx0lEQVR42s2VXYhVVRTHf2uvfT7udRwHC4XCPqBPscFgHnwIpoIeJIgixorwJcoiQR+EJAjuXMqHCISUHiykHoJohlSCoIdo7K2gBzPwQSIs1LTEQce5M+dj79XDuTcVTCcIasGCwzmc9dvr67/h/2MmWOMTE6YAL752bsPWN4rDL+2YnwSTxq82t3SAGNL49LQEgGj5Vs3TccPt3LLz9BoQm5oy7XTMmzUwf+ODmyBiz+46s5qFofdcZKGVnN++v3vb+aASe0WMtVgvDXUCsGlTA+92m99vCBifPKzfQG2htVGXL3taKuj14iHgswDOq3PB4UhyALa8fuo+iUMb097F6b1715z0Sy1QFNU6EojgvHiAWkwUiEAVzACCrfxgeCR/6FLwG4BnltwDSStxGSqJafQYQHRitUJQEI2h08HVsHp+kRCcX3WDJvenpm8+wzQDycD5IAAxgeAhCJDnTNIhCGUtSFTK6wFkMDX33rJcAFxb8Tlo400G6RWQuhAmJ60WWyYprsba1wNYZ2bGb9773U3vvzxWAWjboS3wObiMZgRTcBmQgnmnImJR6/1FLH8NbvHjawCakrw6dXboZBg7NPTA+h9e+fzCRgCXRnU5uBZoSwHQ3NAcJI2oXzSAqTeH3zoz9+PoJ7tG9l0NMJOONScrV3BX4fzjrEhvrRKeAvAJ4lKQFLTV39JMTDPM5xLJMgAmJky/envsAlctWn+Zjpk5gGpZShVir1fHVvRSAJCDpgBG0wHwbbJkCKkKaetCM6Zr12KDeJczELHn3z0+PC3NFlZA4c1VqZPaN1nFTLGsOf0gA0mqA5Hy96QdD5y0udNg0u32JeVKLXr0yNyOs0/ecfSxI3PbABYcrlJH4aFqys0iUCrUieAzFwA+2jTyqZ37Zd2dx9/Z/OX2ewoQ46/8BlLR6bhe7p9Lh5PbuVC/AOwpcwtlMHH+spjEJFB60Gi4PnR8xvyHj8gf11tQDxBV5suS6DQuDEpUahNIBxn0n4MXJIoArHp4UO++2v4dYFEsTRzmvaQDQKXWBOzPWe3Uggc1aDo1WMlrB77cg27XomM23IzWLp4GCE5c7bHSQ5k0/5cJUnhC4SVERZaqYR6woVBs650on0jnZw8CVElF7RSn4DTSQMvIirZKCVVd1/8EwLd3j/wE7B68rIDSScQRvGpTkHjxi2o2OxjM5lf2ZmcApoW4NEyn48ZnzGPNXTt25Ld19//cs9FFs/XHZvf8i/d6I9Fb9n2fjJ64tHvt2eLrB4+eGQWYMNPB9ytl/D+3PwF7Ta7buXp+rgAAAABJRU5ErkJggg==" # https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/02ProxySoftLogo/Surge(13).png
-    use: [主力机场]
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Surge.png
+    use: [主力订阅]
     filter: "(?i)^(Fast|Balancer|Download)[-_ ]"
     empty-fallback: REJECT
 
   # 8. 地区节点按主力、备用顺序自动切换
   - name: 美国节点
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACXUlEQVRIDe1UTWsTURQ9k5mkmSatbRUpidDUWkortGDakCyqAW2lIHSnrrqU/owu/Rvu3LmwUBBcWYsUbTALFaqQpiYx6RhjZibzPc87gZJlX8Ds+phhHjPn3XPPufcOcLkucEB49HBnS9dNSRQlJoqAadoYGYlCVU3EhiOwHQ8mROTNCh6fHsGhPdeiYJ6uQzJc78Vy7jYajRY6uoXM/A283/+K/Noyip9LmJyIYSg2jHA9gmR+hggErvgQBDDLhkRPo1Y7k8fH45S9iWr1DNM3r6FSqUMKM4yNRfGz+hvJVALy0yyG+MJ3Ucz3AgIRiqIimbwKUQyRkr9YWkqhWCwhHpcRDktoNDVYWh2/nh+SghA3BbNJges6yGYXUC4rsCwHudwcdnc/YnMzg4ODb2g2VaQXpxCJCEg+uw/m+9wEAVBYX9/pUGHl1dUFlEoN1GpNbGzcwd5eAYnEBFKp63j77gvWZANbYh02r4LzGriui0WyRFHacBwX6fQM9qnIKyuzOD6uoNXSMH9rEkOJK5jafgDPZ/wKCCpJ5LtlWGi3DdhkkaYa0DUTaluHS4StPxpEOQrjsICTozd9KEC3i4Tyj2rH83xZIEl0dTMMSF3PhxgKwWcMjO44tf8oc8B42zTQSeeE70+2OxRYvkh48L0fd7pzQF0kqB8+dajWMr+x/Mig4yTl5WsiC2zgP8iFJLuZ7UAavZshAZzjzxW5B2IeTbJ1ckpvBkTgEoFvuwMKTxbRjEny7HQ0Gon0dP3HHaNWFwpz915BYOH+/jAcWQRFNqzBeM9BfwnpOfAPn48FItxoQ94AAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 60
     timeout: 5000
     expected-status: 204
     proxies:
-      - 主力-美国
-      - 备用-美国
-
-  - name: 香港节点
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACHklEQVRIDe1Uz2tTQRD+dvcl+xKiaC/BYoxgsFA9erCCB/8BD1LwIAg9iYUKevAkePEfEPxxF6QIvRUqPRQUpHgLnlQkKEirOTSJbYhJ3tsdZ1+w9NB9eYdCLx3Yx7zdmfnmm51Z4EgOuwJiq3ruSsGq2YG19iCT0VLKv9IsBUTyUkGo+1KKg4wPLSR6RD8CSRQNYPknAwFjQLGB0PlMyUhQJDNZOqMogjxVRu7aVUBkZxukAhCNjo2FPFvFsTevYBrfsbP2DiJgV7fGgKUzyOUAJWHbLeRvXAdKpaQ88sxpqIvTDKAALlma+BnEMWS1guKTxzCfvySZUqeDqF7H8eUlwBJss4nunQXQryYnwmD7iJ+B5CtqtaHO16BvzkKcPIH+s5egnxuI1z+Cej1Q5w9kuZyA7RM72UoH2Gqh9/AR7OZvqEoFtL3NawdiYgL9p8/RvTUHU/8E5PyF8J84/Hwew5VV2I1NhA8WoOduw3z9BnVhGjrUGC6/Bf43goeCn4FzYGdRCBHem0cwcxlqagq20QBMDDE5CVEqjgVIZ+AAuPa23Ub8YR2D14uI1t4n7alqNb6jTsLSk3yyLVqV2t0i1AvvJPMTRcPhyJgvHq51Xc2dPuB9zxwU3VMBM5/OwIXlQCIME4DdTxSPVE/wXTtWAksi0PzQWWQff1/WewNrBu9annfOr9G3dqU/rh32emfQBVkukuCOOJLDrsA/CRu5Xf3LniAAAAAASUVORK5CYII="
-    type: fallback
-    url: https://www.gstatic.com/generate_204
-    interval: 60
-    timeout: 5000
-    expected-status: 204
-    proxies:
-      - 主力-香港
-      - 备用-香港
+      - 主力美国节点
+      - 备用美国节点
 
   - name: 台湾节点
     type: fallback
@@ -1092,42 +1076,53 @@ proxy-groups:
     timeout: 5000
     expected-status: 204
     proxies:
-      - 主力-台湾
-      - 备用-台湾
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMLSURBVEgN7VRNaxRBEH3d07urRpOQ+AH+AUUQRETBq14ExT/g1UsQPIiK3jzo0ZOCHjx4Uu/e9OYpQvwKKooYchA18WPJxtmZ/pj21cxOstkoEfFosTPTXV1dr97r6gX+2xoKqHr90MX324Zgt2nX1bVv5beJUTeHa8+uYMj+WLnUP0uSgtOP6tGjeXEbee07++5cJzbPLAaMAU1lfYGCYcYoGM0a+AvQsHEYPhSIRUBUy3VE5liq1PuolZq3Bw5cbk5OXld7Jl7uUSaZgtK64EaFiIM7N2D7eAOP33bx/pNFI1EITLjVfsPd5xcw4joo+gCkyH4zSsHHmEetd5uN6fddneaILkIO5yNOHd+Ck0fGkbDyufYGnL7xAdMzXWiTINgU1jnYQAYQJSpbwYAux6elVItxO0xM243gG3Aux9iwwbH9Q8itpxTA+CaNo3vXY+rFVzRaCbzrwntZ879nEAlHBpRJCmmY8CPjphTBW+Q6QZo5jAxpBGpdxASdDtfTFCoYxv0BQI9VIgA8SF1kGQITxCzF/KcF3Lw3g4XFnBJFPHnVxp37s9C2W8aEbgXgKJEjE3lKRr1v/1xiAh+TkYFtZuwaUQ64y4STT+exZayFNzOLBHMwCRnx+G2RVUmLnkQihxirHTQlAHSa0XQOic2XAKTfFt5GtIuIJhNvlW5kHumi0aJDKVl5XHnIg8llLmeQswBztX0L62I1qQMHu0L84tN8t6Jll8RyLv6ydiaLNRtx0gSgZCC3ch3Dk8q//O51w7KjGvkq5aB71bzsInpNRq2kCjtQwaodaznkHOocHIuygV1kAi+O11pu3hJtySWgvSOsxj1G/f46Tr61rPVX4gL3GGklRyRXo0v0PzAB8HwMu8J6UhIGa9qADEuSDG7sSUQAa/IQpnkDHA+5IacuVtOsx6WTL6mq334VJzHyF53yl2j9utzzUOsJOs8TcTM3yR/0H9Dph6rG3CQcC+b6TFUuHQ7hdgkgyw+AEZ785gxIGn8JQCXUMKWfBb6c4H1dXcJ/zy8U+AkAI5vaokIW6wAAAABJRU5ErkJggg=="
+      - 主力台湾节点
+      - 备用台湾节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png
 
   - name: 新加坡节点
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVRIDe1UQWsTQRh93+xkTbom20JbUg8FRfRgRazooZeC4KWHNDf/gDdLL4J49O7Rf+BRBKHQU0EQPAneDEXFSqGtaZOD2mSTbHZ2+s1MQCQUkhgQpA9mlh2+ee/N+3YHOMO/ToCq1WrQfP+hJJttqaCAZtt5CgJ+8vsI8OAhCbJJcOfWhozCcDp4tfmi8HlHKqUgr10FSCDZ/sTUBJLe0BIiUfh15VIS3bt7WWpA03Gj1dk/yGful+GtrqCx/gSiOAtxoYjO1ltQLstaxJWDaRkBmpttGW5htmitQVOTyD16iM7L15CLN6BVCvV1F+fKK6D8eccsWGTQYQwxpJ2NQCFvidTed6ATI63VgagNNRVCd7u2bJTJngBCQB8eQX3ZQWbpNtIfP+EvL0HevA4RFoBG5CIaQcGegPgEOu6i8fgpcmsP4HH28Zt3JjuOhD14PNJ0cHpT26t3AiHHw001zlvPnru4JnK/XQcTg5NzJZkmM6cBVSqV+YvTMx+zUvIK2Yazdf5oXHq2auhJo50kx9/qtQV3gskQ5PuWxvV+aMa+DRTHQL0GZ3OYfPuoTlnocf5NDqcw/7n8HwgQgy85/ibHC8NpuO11HcdxSTLSMTVb8M+ZMHzf3xiv7TO2URI4AUnhotlV1oKyAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Singapore-2.png
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 60
     timeout: 5000
     expected-status: 204
     proxies:
-      - 主力-新加坡
-      - 备用-新加坡
+      - 主力新加坡节点
+      - 备用新加坡节点
 
   - name: 日本节点
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABaklEQVRIDe1UwUqEUBS9OiY6k+jeCIKomGXRn8S0ajkw21bRF7SclkVfkPQnUcuBIJhNs1fUMse0d14jSMi1IWE2c0Hf9Z1zz3lerhKtY9UdUDzP6xyL0DTNyLKslfMILRJayaMITSiajuM82LbttqK+EAmCYCbSAxiQruuZoigLqJ0FmlCSBkVRNKrGL1MKnyeSZx32qbe/w9aUmtKAY+ZJSq+XY5rdeTSPQ0nd6FnkDge0e3VOqqFz5T9vwDEgPr2+pQ51xWVI6lf8KffwsDe+4MpJ5VC05e3mXpyiS0qFihx7wMDhgjUInyaUJZGor6OpEgOHi7pKjr80xhpYR33SjE0hmtcI5xIDhwvWAKO4NTqljN6pqJggxx6wpnFtHFOMIuL3mG4Pz+SYcqcH1miAOccouqPBUh9aaSwN/vKbQCua2lGKYi01pUGappppmlX83zk0IYLbh+/7J1EUtf67hjZM1rHaDnwDcAR7tbXprGYAAAAASUVORK5CYII="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 60
     timeout: 5000
     expected-status: 204
     proxies:
-      - 主力-日本
-      - 备用-日本
+      - 主力日本节点
+      - 备用日本节点
 
   - name: 韩国节点
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADBklEQVRIDe1UX0hTURj/bU23WqlMb8xBQVkaSNlm9m9ZUbDAVIQW9hQkogRBD+0hKJX5p54iiuhByBehl/5I7UGQYGEtxvzvwJfhYjpWuNRtbHPt7u527rHN66ZvRi8eOPd+5/u+8/vO932/c4Dt8b8rIBEO4HK5tAqFIj+RSGzJeWQyGQhWbIQMmYCoUqlekHmW53kaQCKhcamc0tHFBp/NfIPBoI9hmDKpsIdE5IS/4CzMeDyOnp4eTExMpHUpW+bf4/Ggq6sLPp9vnW9ubi4tBw2QTCYF/PTo7++HzWZDZ2cnhoaG0vpMwel0wmQyweFwUD9xtimZlki8cWpqCgMDA1AqlZDL5Tiu1VJz8PNXBKzD4OMs9pw+AVWNAYdLS6HT6eB2u2GxWFBYWIi6ujoxHGgGYo0AXFFRgXA4jJbWVuxlGHifPIer5S78r9/i17sP+H7vAdymh5CTct5qasLy8jLUajU0Go0Yisq0m8RhuKCgoDplFXpACAC9Xo+fI9OYv9mMHTkkWQIo5zkkIQEfDkHzyIyiG0bqW1JSIpAlBYFIJDJHMMqzMhA8SIMouCB/Gv0BLpGEnMDu4lm8V5ajmbmGl6rzCHyxCy6oqqpaB06Vfz9ZPRAbBXkmh8HH/GoY4YZdvg/P8k6RUFI48hhUKiI4lLkhY71hBizLwm5fPd2VymK8ydeisciIp3lnkOQJ43jCQDaOnef0FG5sbAyBQCADenWZFWB2dpbyuqOjg1L1grYY941HgJU4mTEgRsCjLK5fPADj1aNYWFhAd3c32traMD4+nhUkq0ShUIg6agk9e3t7UUqo+Pj2SVQfU8PybQ6/WQ6XdBo0Xj4IPsniVV8f7cH0NCHD/DylrThKVgABuKGhAYODg+A4jt5mg8GAGv1+OsWbnc4ZjBK2SaVS1NbWor6+Xmxek8m7MUxuXnrEYjHebDbzhGZp3WYCKSnf3t7Oe73edS6Eph6r1bqb3oPFxUXbv3jsJicny2iJlpaW7kSj0S1/rv1+/8panbal/1WBPxHte/eyqLxeAAAAAElFTkSuQmCC"
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 60
     timeout: 5000
     expected-status: 204
     proxies:
-      - 主力-韩国
-      - 备用-韩国
+      - 主力韩国节点
+      - 备用韩国节点
+
+  - name: 香港节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong-2.png
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
+    proxies:
+      - 主力香港节点
+      - 备用香港节点
 
   # 9. 各地区自动 fallback（隐藏）
   - name: 美国-自动
@@ -1137,19 +1132,8 @@ proxy-groups:
     interval: 60
     timeout: 5000
     expected-status: 204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
-    empty-fallback: REJECT
-
-  - name: 香港-自动
-    type: fallback
-    hidden: true
-    url: https://www.gstatic.com/generate_204
-    interval: 60
-    timeout: 5000
-    expected-status: 204
-    use: [主力机场, 备用机场]
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
   - name: 台湾-自动
@@ -1159,7 +1143,7 @@ proxy-groups:
     interval: 60
     timeout: 5000
     expected-status: 204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
     empty-fallback: REJECT
 
@@ -1170,7 +1154,7 @@ proxy-groups:
     interval: 60
     timeout: 5000
     expected-status: 204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
     empty-fallback: REJECT
 
@@ -1181,7 +1165,7 @@ proxy-groups:
     interval: 60
     timeout: 5000
     expected-status: 204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
@@ -1192,105 +1176,116 @@ proxy-groups:
     interval: 60
     timeout: 5000
     expected-status: 204
-    use: [主力机场, 备用机场]
+    use: [主力订阅, 备用订阅]
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
+    empty-fallback: REJECT
+
+  - name: 香港-自动
+    type: fallback
+    hidden: true
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
+    use: [主力订阅, 备用订阅]
+    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
   # 10. 各机场按地区筛选并按节点顺序自动切换
-  - name: 主力-美国
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD2ElEQVRIDbVWXUxcVRD+zt27e/fusruwFGiAJRoqIFjoNoVCDEsXrP0xmEKKQDRNEJuqGONDHxqTJm188cUH9aVNNfHBxkYQH2pabBBasGoqEZq0DWJNhcLShf1lCft/r3MXl1R+lE3KJCczZ3LON3Nm5sw5DI9RZuWJBjDp9FI0XsdzAM9xCEVj4FUqRFUcDvi96PK6EGLssV3LIi2HDNxALPZBo3v4h+QCRQ9jTacZxe3dBbnm/tYDe+uCi0soezoXLS/sQXAxCGtRPo7YdiEmyeD12nUHR3pBL9YJJkP/98Uvd/eVtZgVbMUVFYpav+5obmj+eWwckw43XjtcjcGRcThcfhx7qQZ9N+9g2ulBJ8mfnGyDJJOvGxAjSA2dXDLpe3uF++3slXc/snv84YEpxzzUahUy09PwaN4HQdAgw6hLyKJWAEchsuZl4uN3miBtAL6iJvscObE466rnb/8+fXaHZTuCkQg0ahGioEY4EoVOq4HAqxChHKTptNAadHBeGcbNi9+sm4MV8H8EnnEUUuks0+3qkOOxGI41Po/h3yZwf3oOx4/YcO0XCsucD8ebbLh8YwyTbj/ac9PxfmEWIonIroZcO+eoGNhzh0/K9soSfPrlNVQ8+xRqKgpx7qt+VFmLUFFkwQWSa/eWIsdshDk7A+fPvL4W6T80LM3aISuZbq7fjVt3H2DqkQdtL1ZiaHQCs64FvHqwik5zDzOeAFryzThdXkAn2Dwxi61LLrRkw0kh4Cj7GUY93L4A1BR/o16E279IueHBRC3ybo2ha86xqRwkXeAVIAMlcWLSiUyTHiaq5wcz88hKN0AvClS2LmRvM0HkGLbtr0F15yGqorUXLQm4mvOz5PlDpxedTbW4/us4rv50B2+17EMf8bsjDrx9dB++HRzFFBnaSXpTeQnd2I3vwWoDrHj/e7K9qhTnLvWjrLgA1TsL8Xn3AHYTL38mH1/0XEf1nhJsz8tC6MoQTnERhFI4AattPyNrNTwWlkIQKNbKUGQtcSV8gWAYWo2aGpMKVq8XrQEfIuv0otWeJ+dMJkpOtoLzUxe/Swk3VW9Yj9qa6p6UHGJ/XujeWgNbnQP246E35biUytXZfIQYdVTee/uPYY0o1MafcDGpqJSjwfAQC/w1axcM4gDo3X2iFI8jHAjWsxF5RF06Y7mEOV9zWIql0ATWd0fpUgLHA9npvffyHrYlutZnMJpzsqznVYw7qmyLJR7FzTe0ZVP0IUDiD4G4LPU450dPvIEFz79QLufYGxjHnaK6tTHI//v0LgMn4Rn1WwzJkvRho3Nw5dvyN+tCVnlgJzVgAAAAAElFTkSuQmCC"
+  - name: 主力美国节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-2.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场]
+    use: [主力订阅]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
     empty-fallback: REJECT
 
-  - name: 主力-香港
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD0UlEQVRIDZ2WXUxcRRTH/zP3Y3fZhaVSLFjAJg2V2DTU6IMmEAEfaoMljfJASPqkpprGamraJkosRiUak8ZojJoaH3zxQULqR4w+8FF4MqTtAy1VTEPlI6VFCVDosvfu3Ok5d9kEdu+WwiR39965Z37nnDn/mbkCa9p/VXueMz2842ndQN3emlcPciulEAOQ6CqeGOvNDBB8s1Cx9yEN5xtDiFZ+drXmv003S/g4KK27Beyj8amrc5JQRgrOuaiUrSkCbxXO0fBYZvgsYjJbzO7c3RiWRh+/2FrcuYlyHiZls+KpJmkI+T6bPAhcr6yAL8j0VOSi0z0ZFrOlAdRvOC2cnevAPtyM2Ldfwqippvlw8/H9fmYyW6r7mq1GlEwi8vZxxM59BavxWaiJaZpdGr5BY7YMtPFIoXxxc1MwHq9B5M034PZfAEIhWPXPQN9Zgk4koB3nvvNrpilrfgksthUT2IE3c5sALux9ewHLhNheAkHF07OzMJ+shXysGt70TaiLlwlAdQnIKscBR2Q9/RRC7W1QI1egxsehF+/4kRqPlGP5vU7YrS/CbjkEES0AUiTy3n7cPXEKemEpx0mOA1BxoBSspgaYT9RCxGJInP0MavQanJ9/hbBs2M8fgLBtuBcGIUpLYR88QEEsYvn4SYisLMRcRXVGVel5IrgoLUG8/w+k/vobsrwM3tQUEh90kXpqfBt1Y5zqUIfw60f9WiU+/hSpkVF418bSMl5d0Wyc64A6Wet2y0FEPz9LkYagSUXu0BCS333vvwsfe42mYx7Ob7/DGx2DuvEvBAvesoi4fo0EOmDP7IT1bjU1Qj5cgtSlSxAFUcqonNaEi4IzHX6NFl9qA5Zo8RnBgjROF5V0MjC7CdP0FSK2xRE+0g6rrg72C81QMzMwdj0KWbYDsrIC+tZtpP4cptpQ9AEt2C0b8joI2Yh+8hFlk6TNhWQaL4Kiupj7a+EOX4R3k5zV7KF08+/suSpiOCvJthB++RXIqkqgIAJRWAi3t8+vAysp8u5pX0nqn+s0IH+cwQ540VAGenISTs9PJNUo3L4BJH/4kYppYuWLr6Hn/kfkxFtwzv8CEQ5xWIFNLJBM8+1H/s7JU8XKoKxEJJK+ZynvKE1PGUmT10RQ47xYRYN0Em28o2YT2LGii7aQoManG+2og1Jp7wwbrFdv0JCsPknx5YFnWEJ7nXL79PVBR+ueGA3IvMhCbeqRGcxiZjGx+WxSJuxXlz2vm4+5zMG9KeqqMY9lRoJZxGT2uqDn6bMFnu4g+4b8yg52vSpU+mwRH679bLkHRBuB0Gc26wwAAAAASUVORK5CYII="
+  - name: 主力台湾节点
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场]
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
-    empty-fallback: REJECT
-
-  - name: 主力-台湾
-    type: fallback
-    url: https://www.gstatic.com/generate_204
-    use: [主力机场]
+    use: [主力订阅]
     filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
     empty-fallback: REJECT
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMLSURBVEgN7VRNaxRBEH3d07urRpOQ+AH+AUUQRETBq14ExT/g1UsQPIiK3jzo0ZOCHjx4Uu/e9OYpQvwKKooYchA18WPJxtmZ/pj21cxOstkoEfFosTPTXV1dr97r6gX+2xoKqHr90MX324Zgt2nX1bVv5beJUTeHa8+uYMj+WLnUP0uSgtOP6tGjeXEbee07++5cJzbPLAaMAU1lfYGCYcYoGM0a+AvQsHEYPhSIRUBUy3VE5liq1PuolZq3Bw5cbk5OXld7Jl7uUSaZgtK64EaFiIM7N2D7eAOP33bx/pNFI1EITLjVfsPd5xcw4joo+gCkyH4zSsHHmEetd5uN6fddneaILkIO5yNOHd+Ck0fGkbDyufYGnL7xAdMzXWiTINgU1jnYQAYQJSpbwYAux6elVItxO0xM243gG3Aux9iwwbH9Q8itpxTA+CaNo3vXY+rFVzRaCbzrwntZ879nEAlHBpRJCmmY8CPjphTBW+Q6QZo5jAxpBGpdxASdDtfTFCoYxv0BQI9VIgA8SF1kGQITxCzF/KcF3Lw3g4XFnBJFPHnVxp37s9C2W8aEbgXgKJEjE3lKRr1v/1xiAh+TkYFtZuwaUQ64y4STT+exZayFNzOLBHMwCRnx+G2RVUmLnkQihxirHTQlAHSa0XQOic2XAKTfFt5GtIuIJhNvlW5kHumi0aJDKVl5XHnIg8llLmeQswBztX0L62I1qQMHu0L84tN8t6Jll8RyLv6ydiaLNRtx0gSgZCC3ch3Dk8q//O51w7KjGvkq5aB71bzsInpNRq2kCjtQwaodaznkHOocHIuygV1kAi+O11pu3hJtySWgvSOsxj1G/f46Tr61rPVX4gL3GGklRyRXo0v0PzAB8HwMu8J6UhIGa9qADEuSDG7sSUQAa/IQpnkDHA+5IacuVtOsx6WTL6mq334VJzHyF53yl2j9utzzUOsJOs8TcTM3yR/0H9Dph6rG3CQcC+b6TFUuHQ7hdgkgyw+AEZ785gxIGn8JQCXUMKWfBb6c4H1dXcJ/zy8U+AkAI5vaokIW6wAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png
 
-  - name: 主力-新加坡
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADLElEQVRIDd1UXUgUURg99+7srO6iorVB2pJUUBRYYIiEPSTBUr4o2A8KhQX5FmT0kIj6VGK9RD5kFFaUKCUhsYgvIRGFkaWI9SBZsralu6Cz/u3OzM7t3lG3NF13pac+uDs73HPOd7/vO3MJVgZj8nUoDiBtcUdZiVjlXWAVXEXaLAhR/wSQpZcTjCU3tnWctb/rL2MTfpehqhRWCUSSliAxn4QQg2RkeOfyDrRePH3o0QuSOScIJrue+ewVN27fdXa9LDe+joK5tkEuLIDxcwJqz2sgFIZIBkJjJpEozU7pHzzc5PUV5DLfhXqexCIYLbvzzznbO6vDX76BFh+H485N6IEA5p97wKxWSO4j0CcVGOEwDIsFBqWrLp0QRKYUpE0EcnbJ6d5bHU/76C42bJN7P55ho2OgOXvhaKiFPvgJs3WNYMFpkORkyO5C0NQUgLGFFaMOxlvKfOMQmkKblsJpp8pUlq6qsBUXgSTZEHrYDmnfHjiu1YDxU89U1ZrtstddgTX/IKDpMVIAumFAaAptyfSKwQjhZVNXpkkUvRen196+B5ub56c2zER67wczEWjUG2sn4ppCO2oRxrMaP8ZNAt26BerQZzBNg2VnNiLDI7Ds2A6tbwDMHwD4HOKNqC2EHcOdXbw+HbaTJfwZgbUgH0kV5WARA7ZTJbAdO2r+j1dc4KIVgLtFHxjCbG0D7NWXYK+pQuhBG7RXb0AsFPNN94BIBETYNYFYqEC4g7dIVBFq7UCwtMLsvZS7n89ixtxj3H5senbBRRwr8DGX0OQhJXHvEW5BsjmDn9QCMT5jcgrhx88A2QqyKd0EJvJDRKVcU2hLWT39uqPmMhw2WyIa62IJt7fQluD3g+Tlgdjt65ISAZA5fhVx7d8zSIQdD3ZxBlGbxsPZCOY/SBAKhYRhF0y7kR6szWFCm46MjMxrmvZ9bdzGdoSm0DbZY2Njlewfh9AU4uaQFUVpCQQCTzZ21r9ZQktoip3oxd7c3GwtKio6n5qaWkYpdfG9RB1m8PAGg8FWj8dzv7KyUluWQLwsRXd3t0OWZeLnX2I84XQ6oaoqc7vd/DZcHr8Akr3CH/nWo4kAAAAASUVORK5CYII="
+  - name: 主力新加坡节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Singapore.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场]
+    use: [主力订阅]
     filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
     empty-fallback: REJECT
 
-  - name: 主力-日本
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACQUlEQVRIDbWWz2oTURTGz2SSMhlKWmhcqCBBEa1TsYJiF0pF6KKV1D6EoBtfQYKvoAtx3yeIFEqhg8Wd4kJMR2tMQtWFGHAkIZkOTcbz3VhpnHNjSe2BIZNzvu937p9wbwzaF8Vi0XYcZ8o0zbFOp7Ov8u9X9hB7fpZKpXf5fL4Vc1Sr1TuNRuNtGIbdaMiAFwxmLfU1qFQqizscQ3JjtiAIQjBVE9d1R33f34ypDpkAE+xELpdzbNue7JvSf/gCJthJHuhYKpXSIqPdXaqvvaD6yktqf9xWOvvsKZpYuE7ZuVkykknRCybYqEaigpPNzQ/kPXhE/vorFkVkkKmk9dUN+vxkmcZvXaXJxw9p9MI5HSJK6CpNb4vezN+lHwxPkMXoNH+OqKf3bqkaNM33WzoM64XohiF59wsUbH9jsCUoeinUoPHuFQgeKcQGWAJ/4/VA+B4MTaCFRwq5wXNXrblkkHLYnzp7pBAbtMtf/2yoZPo7h82HRwqxQdTV/rAkhsrpPGKD9JkTPOmDH3bQwiOF2CB7+6akHZjTeeQG87M0PjNNXQoGQlGEBtose6QQG5iWReefFmjk+AQDdiSfyqEGDbTwSCE2gDBzyaHLK88oMzPFK9zmJ+BmoXrwjhxqSsNaXeAsMnTFzPRFuuIu0/fiWu+w+/RFSdOnT1J24QYdW5zTjvw30yC+fa7xTXTI0z9uBxPsRK1WK7VaLU83i2HzYIKt/LjecM3FxzFcpu/K3BthuVxeOopLv2+Dj+Jvyy83EbfCB47TOQAAAABJRU5ErkJggg=="
+  - name: 主力日本节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-2.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场]
+    use: [主力订阅]
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
-  - name: 主力-韩国
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEJUlEQVRIDa1WSUikVxD+et9ij9IqKjHEpcNEnZDJMo4Y04doMBMS8WDHgyAICgo5SMBJBGlFc/DgJYsiGiM4eFBQIh4UXIjGxIMz2g5xARfcxW1UWru11c6r0r+VzmZIP+j/vapX9VW9qlf1WgafkZWVpSgqKtL5sG9F1tbWOtvb289vCsskoq2tTZecnPy50Wi0ymSyEIn/X2aPx7N9eHjYNjIy8q3VanV6dcfGxvTb29s/CQG/DMIiTK+BlZWVEr8g3wBZW1srIQOK8vJypcVi+Uar1YYRY2NjA2ITwcHBRN56zM7O4vT0FAEBAaxzcXERIjB/IHCtUqk0EVc4AJvNhpOTE2RmZiItLQ0Gg+EfjRwfH6O/vx8dHR0s19DQAIFHPxNhy6+0PTS3trZic3MTIlFobGxEX1/f1fbfT4ODg6irq8PW1haCgoIwOjoqCTOmkiiyuLi4iJaWFgQGBkIul/NR09PTWfjC6cL+wM84mvydjgnDvXgEfmCBXK/jUw4MDLAOOVddXY2wsDBERkayLhsgwPn5eYSHh2N/fx8ulws1NTXQaDQ4WVrGYokNjmd2VpA+hjfvIaq6AtroV1FaWori4mIcHBzAZDIxVlRU1LUBSk5qaiqI2dzcjIiICMTFxeFcxHfhcTmOBDh5Kw05PDi2T2LxsQ2v/VjLoKKGsLS0hLy8PMTGxuLo6OjagKQYExODsrIyqFQqZk0OP4fr2XNorsCpKlWec7yQ66DQq6AaH+fQmT59hIKCArjdbqjVagmOZynJXiYJiEpmunfWAYdcDbUAVeBCzGdoDHgH1tBsZId8hi5DHE7HL0NHOr7gBMI58KL7LFYURgzeScEX7qfQCCPthgR8H/CAEy28wNdi70OlDOE+ejfJPxmgfFCIyKP3XzehVn8Xv6rNUIkTUGggDPEQl9AlU8P51v1LUtyufw3RwsICqqqqUF9fz0ofJ0XiQbwJjhPghUxzDU67rjO8HReK+5Y3WJYKrKKiAnNzc0xLH84BxY6KisAnJibQ2dmJ6elpvKRT4cmXFjyMDwWcbgYlYFq/ezcET76ywKhXY29vD0NDQ7Db7YzR29sL0SbYBodI9A1ER0djeXkZiYmJUCgULNjU1ATzy0b013yErl+W8Nv0Nis9FOCfvPcKO0AhraysREpKCncBqmTCOjsTjojBBoggZm5uLrq7u3nD4XCgp6cHGRkZ0GuVyE6N4R9v3vjQyWdmZrgTJCQkcNGZzWZvHUjXlO9lTk4OxIPDFZyfn8/FdwPrL5eioaGwsJBbjGj7SEpKkuQu7zq1a9EexqVWvr6+7pmampLIW88iZ57V1VWvPGESNlujx8G746eF9OBwiMQj893Ozk6XdLb/O+/u7nYRJuFcxkks/PXoi8vRNjw87H30vQYkr/39t+UPaNTdhf8/QCwAAAAASUVORK5CYII="
+  - name: 主力韩国节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea-2.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [主力机场]
+    use: [主力订阅]
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
     empty-fallback: REJECT
 
-  - name: 备用-美国
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE30lEQVRIDaVVCWxURRj+573Z93aXttv73ra0tKVKEQzSckRLUYMRwXB4xBQpljTRhKDEhMSoaD1CCMYgUfAiwZIoIRJjCCTGVg1WghCQipaW3vf5ttttt++9nRn/V7ulhRaK/smfmTfH9/0z/zf/I3BHO65kFDiztEF9fogqJXz891tq4eDlBj9ATSRAHQEwbwdBZ578LPlQ+YNFX3/XvLm20btg05pk/fcrWkjoiBcQFDjA6ACS9AKcHAX4wg3QPh2WtfYWW77+THFKsnN3v2ZkccHNOQ7FzzgnTW0+xycP9bFl8YwFhJCAMUo4p5CQUK8WFu4lLtfnQIiYDHjTCfYoKzfm7ZMIeSkqQhmuue41I1w2Mz5GZef/6HPqekByrF8nyblRNvkGCkeSDDCMQ8zjySkTYvceQozg9JQTuPNOHHysIOmFwSHDqPytJ3Tr5nTP5aua/Wqtx15alNV9+ufO8Lcvlsn5RgO/+eIFIUSRZZve1nYgmvOdQQIp2Fm05tTWF4uySyqqupS6hiHHru3z+46dbHTpBiPbn83UDh2tjW3vHLFLNsoJlZmglE92kGWGpKNKWlqptmLF80HcsRMI/1+pW3YP/Pjrhb70gvwYzesz5EtXPc41BYm+ukav0tTqU5581D3w07ke18H3l9H7F4RPuqEgFIB1+eMRd10EyFtKSOtYDh4pbi0ymDR36aJIb32LT7VYlyyM8lXXeBw2Sth990YOX6jW5nhHTJt+/LjOK0cZG9PSDfDJPSQJv6elZSOOfUgh7Yh9wGtusquUhTipMJCJUgIhc2TwY1JliXJVlcmw36Qc4xste8MxAt2gT0a8qa/iN0r3uUqAgzRcodlZc8PcCD5yqqLDtXZ1kubxGvR0ZYfrmSfSPH9ign851x26ZUNG7w9nO12ON9+xO+NMsEBmMusGVFleuDw9PZO+9srilK++bYr0j5psZ0mO99Nj18LDQpXAjuL5/R8dqYnKSAsztj01z3O4vDaG2oikbtwQoLkRYIOpep+GTELpZhN3/omXH8iN3hsWSocrqrpDV6+I9wwOmfKFKwMh6x5OGqqp9yoNmJdNj7v7K6p6Xe9Vv0uXmw18QujTIFtDKspWZ+x1KT7KKZn4VLy+gJwQ62CeIdNmmpwmxtl5n6bLlAKJi1F5e6dfDQtThFMlfMpTnYFgfFiQ4YBYGwD4XuAuCdPPschYApHQGfatlkzqO7FAoAasVXcygle0mTrPnKo32loNfO7KbCJDecoY0LTvIMiI8YCQZUNyu2utTNmwIp5TABbfTnrBzbNpLYVhji61AOTjacH07dpVbktNzcEJDO7/G940pc3N5Uv27/+3ZJ0Xws2E6EDnJjqW4v/k1l4Lw8KyMK1QresaM23lyi1yR8fhQADhg4N32VpgFMsAS0wsjTh79qi1fYLA+ujD2qGmpOwwGDOJuDueiXLd0nIgGmCiXFu4E3ZYCJvQtP3C72eCMcGFYLNxa621h2naBxbGBCB2ppxgbEIIIgYHS/TKyldJZ+c8TgjDWh/AhzlF+3jAsV+mJIQsEhKuq6tW7Zvul3krwTh9D0A8qmEbLngakbMxLDUofoZrUB46zl/DfH2D81/GAnSNb53SzEgQXFWHwPEAGajfTPR0HBf4E2lEr0PE+kwkCq6drv0HChh++I8J4KIAAAAASUVORK5CYII="
+  - name: 主力香港节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong-3.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [备用机场]
+    use: [主力订阅]
+    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
+    empty-fallback: REJECT
+
+  - name: 备用美国节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US.png
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    use: [备用订阅]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
     empty-fallback: REJECT
 
-  - name: 备用-香港
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEc0lEQVRIDbWWa2xUVRDH/+fcu7t3X92tQiuKLRCSViI0IsqjUQMYiQQxwUhINEgU5AM+0kSjicQPRAnqBxKsJpUmGqJE8QOJwZiYPky0rcG0Ji2RYrCF+gAsZbes+957jzNnt/toV/1gmGRvzj135jdz5sycswL/IePN4UWGcNbYwtiplPMgqwshuwxlH7OV/H7xaPTCvyHEP3083xRe75Z4zgE2uoQIOVDIqry2i6wkBL2raQl0Zxy0Lz0X7a3GmuNgfFE4LH3ikFBqt0sKI+0okJOqQnB4JDlylK2E6HQS6tXFF6LRcuUKBxNN825VRu6EJURrgsCFgMv1q44Z4iNHKaX6hG1ubzh39Y8ZRQ5Cy/DyUK0t7c/dBI9XgytymE5BZdKkXxGXDoRt2JYZzCpgKZUFCdjykE9iXZIU54iTT5L/4W0I730JwrIAcjhb2JYZzJr5ph2M3RG+31TqGU7LHCGQcLkw/+2jqG//BO6lzXAiU1xKc1R5ghnMYia/aweEbeMNLeILEbMCpyXw6A74N21FengQ7hUrISkDKp2GymZIobIEmFFgtbG9JE+NFMtGrhYtBDcXNkDZNlQyDpXLwbt+M3KXfoPzVwzCbUF4LFh33Uu/NTT2FvYlb85PZjGT2bQa0WpJBNOFnHJUwcd36Tzbk38iNTgAJzYNIQ2Ytzfi+scdqHvnKDx3r9Wpy54fxdRbryHZ10POPfkY6ekRIphy0ErF5ezkJioKrUAGggg9tQ81T+xB/XvHkZsYoxXlMHXgZVgtq+BuXg6bVnT9eCfcy1pQ//6ncDfdSavNljDEZDY1pNgw06H6q2Eg0fuVrpLkt10AO6wJI3LkIEXoRoLmIu0HARoHt+9CemQIV/c/D+kPEKq08ZpJbEF5op2Cq+iaBhxJ7Qv7UbvvFeQu/w5nOoLYiY+QnRiHa2EjvBs2IzM6gtTp78jBIOwrl/KlS2mcJVmT6rmHdn1T+SqEYSJ65E2k+nthrb5Pb2r24hi8ax9A6od+mHULYK1ap8s10f0lhM8/i0sR02LoCOmRCvIYH1wVwkulVKWGBmDcXKfLdN4b78L30FZ4Vq6mufnI/TqO0O4XYdQv0GmssKcXZmq2EKqPKihWbOmCJte/p+UeBHc8jUTXqfxsNgv72iSF56IUnYEMhvSPjvEKPrOYyWy55Gz0ItVQN5+KRXFsmLc14Ka21yFME4FtTxKoBtcOH0Dssw+ROTOkV2VPXoFNXU33Q9GUB8xiJrNNniD0YcrXI5wYXbBk4CTimKYyTP14Wm96/OsvkDk7DN6fy3sewy2dJ5Ec+EbvAzfejHCYfHwzk+f4XcvYstoOv8CzfCpqocbTJyeVqRZKizALxUYr5F7I/PIzwLVfVp5+ij6u8MGSnyJ72a7ogI/YYE6eoq6ufqLm3ZSedJRAUmrK4F6CU/f2x0xny4oRqu1yB/xyQy8cdsA3kZPAlpRCB7WMzRFVbh9rlYS/sQ7rsg3blt9mrFlMUcksP7phl/5sR//3b8vfjHQWzrYNqm8AAAAASUVORK5CYII="
+  - name: 备用台湾节点
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [备用机场]
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
-    empty-fallback: REJECT
-
-  - name: 备用-台湾
-    type: fallback
-    url: https://www.gstatic.com/generate_204
-    use: [备用机场]
+    use: [备用订阅]
     filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
     empty-fallback: REJECT
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMLSURBVEgN7VRNaxRBEH3d07urRpOQ+AH+AUUQRETBq14ExT/g1UsQPIiK3jzo0ZOCHjx4Uu/e9OYpQvwKKooYchA18WPJxtmZ/pj21cxOstkoEfFosTPTXV1dr97r6gX+2xoKqHr90MX324Zgt2nX1bVv5beJUTeHa8+uYMj+WLnUP0uSgtOP6tGjeXEbee07++5cJzbPLAaMAU1lfYGCYcYoGM0a+AvQsHEYPhSIRUBUy3VE5liq1PuolZq3Bw5cbk5OXld7Jl7uUSaZgtK64EaFiIM7N2D7eAOP33bx/pNFI1EITLjVfsPd5xcw4joo+gCkyH4zSsHHmEetd5uN6fddneaILkIO5yNOHd+Ck0fGkbDyufYGnL7xAdMzXWiTINgU1jnYQAYQJSpbwYAux6elVItxO0xM243gG3Aux9iwwbH9Q8itpxTA+CaNo3vXY+rFVzRaCbzrwntZ879nEAlHBpRJCmmY8CPjphTBW+Q6QZo5jAxpBGpdxASdDtfTFCoYxv0BQI9VIgA8SF1kGQITxCzF/KcF3Lw3g4XFnBJFPHnVxp37s9C2W8aEbgXgKJEjE3lKRr1v/1xiAh+TkYFtZuwaUQ64y4STT+exZayFNzOLBHMwCRnx+G2RVUmLnkQihxirHTQlAHSa0XQOic2XAKTfFt5GtIuIJhNvlW5kHumi0aJDKVl5XHnIg8llLmeQswBztX0L62I1qQMHu0L84tN8t6Jll8RyLv6ydiaLNRtx0gSgZCC3ch3Dk8q//O51w7KjGvkq5aB71bzsInpNRq2kCjtQwaodaznkHOocHIuygV1kAi+O11pu3hJtySWgvSOsxj1G/f46Tr61rPVX4gL3GGklRyRXo0v0PzAB8HwMu8J6UhIGa9qADEuSDG7sSUQAa/IQpnkDHA+5IacuVtOsx6WTL6mq334VJzHyF53yl2j9utzzUOsJOs8TcTM3yR/0H9Dph6rG3CQcC+b6TFUuHQ7hdgkgyw+AEZ785gxIGn8JQCXUMKWfBb6c4H1dXcJ/zy8U+AkAI5vaokIW6wAAAABJRU5ErkJggg=="
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png
 
-  - name: 备用-新加坡
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADjklEQVRIDb2VTWhUVxTHz7vvZT6S6BinaYLGL2IkRF1Yph1aKS2UuFCyEdy4EZpdpd11VdzoVhAFwU2KCqWLbArpRlOLm6JpbbQzVYbEKNE8STJMZl4yk/d57/WcO7xxdOw0GvTC/Xhzz/n9zz33vHkA77hpa+FfkIWNhyw/qVtunOx5ImpfT7QUvtOSy//n31QgNzOTarv77wnj/tQgyxd6IOBRBTR0V3Qm54K9e8YrB/Zd6e/tvfNfQq8V+E0uJ3f/dO102+3J4fbSStQvWcB5ABKq5jTqmgZGeytUtnS59uefjMwdHTr1maYtvSrUIJCVq9s6zl0e7SyupMUXn0LwaBb8m3+AXLIADP1lfymBCQGxTQkoHkxNFE4eP7Zfa31ab8TqHyjyjrM/jnY+y6flt1+DdzcL7s+/AOv6ENjunQCeX28OgKcQug6r1jJs+v1WOnn+6igx6o1eCEip9Y7eOLN54l46OPwV8KkZCK7dBONgCvOhgxaN4vpjAIy6oTEGtmNDx5+ZNDHQppaZmsCD2dkD7bcmh92VMrDtW0E8egLKDHn84WMQcyZI11NRNwjQDyjiLBWBGMQKbWoCsb/uDbeZCxEhBYiFPLAdPdWUYBr0XduB9e4ECALsPPRtmCldxCBWuKkEqM6jU48Hg3JFRej/eh2Mj/aDgZcsctMgnprqROKJiemqxRQyXsyYGGIQi5i0YdDw5WLwgW7Ob+Uco8Mo+N8ZcM5egsiRQQi2dAO/8w+I+cVq9Awpr7sHAmHjXACxiImPy0og7jgxFo9FAMtN06v3w+/nVO61jRtA+j5oG9rxdIrRfOBYusgiJhkqAfA8iH3/DcRaWkCI+irBNUWL97A2Ot21Bg4GZK1U/0WUgG3bjuzu9lhbqyHxiOtpDO9IVlY9e3HBIY66Mc/z5n3XNRnlAN/M9XRiEIuYNYFUKrWKbVxTqVhP/JRNDYhFzJoALcrl8gh2T8cqettGvsQgVsioFfXAwMBksVgcWa8AMYjVIEA/lEqlHwqFwkQkEgn31zyTD/kSo6lTNpvdls/nb0tsQRBI13WbdrKhRj7k2xQebmYymQ7TNC9WKhVHeeNAIN/3VQ+htEc2ZEs+oX/93PTdzOVyqUQicSIejw8yxnqwQtQnE7muEGIO359xy7Ku9Pf3v9knsz4CWo+NjbX29fV1YQFUP/qc29PT0wtDQ0OqFF+1f6/PzwHXqg2RqkY8zwAAAABJRU5ErkJggg=="
+  - name: 备用新加坡节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Singapore-1.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [备用机场]
+    use: [备用订阅]
     filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
     empty-fallback: REJECT
 
-  - name: 备用-日本
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADHUlEQVRIDbVV3UsUURQ/s7u6m6UgfWmi64LmmkFCRC9RWIkU9kHkCtmf0Ev0DwgR9iDRq/VgUAYuPSTGQn5kH9CLhOFGuovYxrruuMtCm/vpzOztnLGdnXFn1EIPzMy55/zu75w7595zAXZZuK34/X5/a3l5+QWLxdLKcVwN4nMoIVEUv8Tj8anm5mbvVhy6fiRuj8ViY+l0OsMMJJVKpRHjmZ+fP69LomccGBgoWV5e7s9kMoIBb5EZk1gLhUJ9bre7VI9TsXk8HivP8y+KGLZpoLmbBllaWurfjCsniIyezQRX8lDJGBWlyPgf2+x2+7jNZjOrAcAYREcmIDI8CinfT9lV5qyHQ92dcPDqRWRQKGRfNpsVAoFAh9PpnFJ4ent7TZFIZGxjZuLvBPvWc5dNgJ2NQy2bBIf8kD4B9czrusOEX/GN01g0Gp3s6uqSE5XD+3y+U3V1dZ8xe0s+KhMl+H77HoSHX4EZytCszRSAgQhJOOK6CceGHgFnKSycNsji4uLplpaWGRMR4j5vV5OTLeaZAn74NZLvxdFGckJwYIF9wLtHZCxZ8oJcJRUVFWdpLAcwm83H8878d+XlG8yR5YeGX8LwQ6NFfjqYZJQD4Ak9oEYwScKC/kBnYdlqv1onTNofAJqjFgxQS2M5gMlkKlE7d0LHpNe5iQz7Cq8m5cxY1iYH5ECblRqT1wmz52g90By1SJIUpLEcBQNMq52kH77ViWXUK64WSZiqnitaI44EQZghoxwgkUh8xH6iSXf/5Tao6r6O+SURplds2qYJqHJdA8KqBbnE1dXVT2STA8zOzs5gkHdqEO1r59MHUN3jwl+1hoHSGEaQH9JzqFe7bkDTk/uaM0AcyWTyg9fr/Uq68g/m5ubOORyOMavVqu2I/9EqsKd1NDQ0FFoFRSLZiWYXDAb71tl03n/b9fOi5rJNQzgcfkb3iQ51wUQAarlYqH+5cCRc/ePBwUFbgWkLja5BvA7fYqCs0QLIR9fqwsLCJSM6pchGACz+ycrKyjN42k8gpga/pXiIwvhM425539jYKO93o/m7bv8D/U/v1HsiohAAAAAASUVORK5CYII="
+  - name: 备用日本节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-3.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [备用机场]
+    use: [备用订阅]
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
-  - name: 备用-韩国
-    icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEZklEQVRIDZVVWUhcZxT+ZtUZR6sTtzBKbUnaJm5QaVoptFgGDViwfRElwZBYqrTWhz4UMw/GIrRSfReXPrS20CQUYhGtURE6ICoMYlxi2xdnRkUdx32Z/facv86Qdq6DHrj3/vfc83/f+c92gQtIS0uLlq8LbIEilvHg4GBSfn6+Wa/Xl6rV6lylUmkke4nE7fP55o+Pj59OTk6OVVZWHsbCifpGXqrX1tbqDw8P/2S0WHJwcLC4urp6j0CUUUByiunp6czt7e3fYoHKfdva2no8NTV1SQ4zopubm8vY3d2dlgM4j44csy4sLHAYo6Wrq0vjdrsHGIhIpJWVlfNgChuHwyFROMWaTvKIRBXFQIB1YcTm5mappqZGGh0dlTweT1gd9aQkS0NDQ1J1dbXU0dEhvodCIcnpdN4OE4jEUCUkkXzFSgKFzWYDJQ90KhwdHYVtEfJ6Ifl8kXcKCTo7O0FEWF9fx/z8PBQKBQiraWJiQseGgsBkMpkTExNf3dvbQ29vL7RaLagMUXPnDoxGI7x2J5bvf43Fj25h8eNbsD/4Fr71DdA+NDQ0IDs7G0tLS2hvb8fJyQkMBkNuVlbWexGC+Pj4Mn6hJ2pra0FkyMvLw4fl5QTuwF93P4fr8RN4HU54lh1w/fQQf9d+Af+mC2azWXidnp4u9lK/gPoFOp2ulDG50RTkuZWO9S4rWCgfoOZCMnk/a2lD6NEvUCQkiG9xUgA+hRqqgz1c+vQeTE1fYmNjg7sPmZmZwoZvVCgjKSkppWrKuIbi9p/SouMJw22fhPHnuyjXKuCTghRPCd2JNzCqu4oCvR33bXMwhULIyMiIAIcXp12vVO/s7Eik5CtK4qQQfk4ogDdhFfkhN57or+F7w5tkJ2HRYESubhUFRByjiSV1XV2dv6qqyv0iOo0JjiHoiLielw2L8wOodUoEFFTeFCIhXj+Cb70NqDTY3NwUIXrxJMFgcIvsJFFFPLh4k5fKcGxsDE1NTWhraxM4D24X4uXLegRO/ECArmAIOPbj+isp+KT6hrBpbW2FxWKB1WqF3082JETwjJ+CgErrd04SNRW6u7uhUqnApxgYGMCVrCSMtt/E3ZtX8frlRFwzJeGzijcw/F0ZTKl6jIyMIC0tTfRCT08PAoEAg2N/f/8pE4hxPT4+bigqKrJReb42PDyMvr4+aDQa0WxMyL3A4vEGREnGaf+dBOxEfX09UlNTkZOTg4qKChQWFoKqcnZmZuadkpISjzgBLQ6prERMysrKhDF7QvlBwml5MkF8nBphcH5PTk4WBNzt3EMMzt4TwTcMzjYR4QFFyfqVBwpXFs0TXp5LlpeXI8PO5XL9SKDyPzKe5wT+x7lQZYxoL//hkiJeyy1oSBnJi4cy+89UUVgkGtM/UMJfksOU0ynsdnsNTdRZHr9nCQOTjY3+B1VyIKyTj9WpNeVFV1xc/D4l0EwTNo9GivglEukW1fszGtMj/f391sbGRu9ZBBfVs0Mxnfo/4D+MkZgnemJ8yQAAAABJRU5ErkJggg=="
+  - name: 备用韩国节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea.png
     type: fallback
     url: https://www.gstatic.com/generate_204
-    use: [备用机场]
+    use: [备用订阅]
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
+    empty-fallback: REJECT
+
+  - name: 备用香港节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong.png
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    use: [备用订阅]
+    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
 # --- 路由规则 ---
