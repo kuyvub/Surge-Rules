@@ -123,9 +123,55 @@ git push origin main
 | YAML 校验失败 | 看报错的占位符或提供者名。6 个占位符都应保留，各出现一次。核对工作流校验与 YAML 的提供者名称 |
 | 发布接口返回 `401` | 对照两端的发布令牌，以及 GitHub Secret 是否存进 `clash-production` |
 | 发布接口返回 `404` | 核对生产 Worker 地址、GitHub Secret 里的订阅 ID、Worker 的 ID 校验和原 KV 记录 |
+| 客户端原订阅返回 `404`，Worker 根地址能打开 | 按原 ID 在 `SUBS` 绑定的命名空间查找 KV 记录。记录缺失时见第 8 节的恢复步骤 |
 | 发布接口返回 `422`，或原链接返回 `503` | 核对六项 Worker 凭证配置、住宅端口类型、YAML 占位值和模板大小 |
 | Actions 成功，客户端仍显示旧配置 | 先确认客户端刷新的是原 `/s/` 地址，再检查是不是另一个订阅。KV 更新后可以稍等再刷新 |
 | 备用机场或某个备用地区只显示 `REJECT` | 先看 `备用订阅` 的下载状态和节点总数，再检查地区筛选是否匹配。旧 Worker 的启动缓存曾按旧提供者名写入，改名后要核对实际下发的 `备用订阅` 是否包含 `payload`。缺少快照时，客户端首启依赖备用源能直接下载 |
 | 图标显示成旧版 | 核对原订阅里的图标 URL。复用同一张图的路径时可更新查询参数，让客户端重新下载 |
 
 需要恢复已发布的 YAML 时，可在 Git 中撤回对应配置提交并推送 `main`，再看最新 Actions 和原订阅。若只是 Worker 的绑定或代码改错，在 Cloudflare 恢复正确生产绑定或选用此前可用的 Worker 版本，然后核对原链接。
+
+## 8. 2026-12-10 原订阅 404 的排查与恢复
+
+### 404 原因
+
+Worker 根地址返回 HTTP 200，但用 Mihomo、FLClash 和 Clash Verge 的客户端标识访问原订阅都返回 HTTP 404，响应正文为 `Subscription expired or does not exist`。Cloudflare 生产 Worker 的 `SUBS` 绑定仍指向 `CONFIG_KV`。在该命名空间按原订阅 ID 搜索，确实查不到对应记录。缺失的 KV 记录是这次 404 的直接原因。
+
+2yaml 删除历史记录时会根据记录的订阅 URL 对对应的 Worker 发出 `DELETE /delete/<订阅ID>`。当时 Worker 的删除入口会直接删除相应的 KV 条目。这个行为可以解释事故现象，现有记录无法确认触发删除的具体操作。
+
+### 按原 ID 恢复订阅
+
+1. 从客户端保存的原链接或 Obsidian 私有记录取出 `/s/` 后的原 ID。保留客户端的原 URL。
+2. 到 Cloudflare → **Workers & Pages** → **mihomo-2yaml** → **Settings → Bindings**，顺着 `SUBS` 的绑定进入 `CONFIG_KV`，用完整原 ID 搜索。只有记录确实缺失时才添加。
+3. 用 GitHub `main` 上的生产 YAML 生成 KV 值。以下命令在 `Surge-Rules` 仓库根目录执行，将结果写到本机临时文件：
+
+   ```bash
+   git fetch origin main
+   tmp_record=$(mktemp)
+   git show origin/main:Clash/Config/Profiles4KUYVUB.yaml |
+     ruby -rjson -e 'puts JSON.generate(managedProfile: "kuyvub-v1", baseYaml: STDIN.read)' > "$tmp_record"
+   printf 'KV 值文件：%s\n' "$tmp_record"
+   ```
+
+   JSON 中的 `baseYaml` 使用带占位符的仓库 YAML。机场和住宅凭证由 Worker 在客户端拉取时填写。
+
+4. 在 `CONFIG_KV` 的 **KV 对 → 添加条目** 中，键填原 ID，值粘贴上一步生成的完整 JSON。保存为无过期时间的记录。粘贴完成后可以删除临时文件。
+5. GitHub → **Actions → Deploy KUYVUB Clash config → Run workflow**，选 `main` 并运行。工作流要求原 ID 下已有 `managedProfile: "kuyvub-v1"` 的记录，补回记录后才能按原 ID 发布。
+6. 用 FLClash 或 Clash Verge 刷新原订阅，并核对新配置和备用机场。在这次恢复中，原链接重新返回 HTTP 200，规则和分组与 `main` 一致，备用机场源返回了 28 个节点。[恢复后发布记录](https://github.com/kuyvub/Surge-Rules/actions/runs/48565378220)
+
+### 生产 Worker 的 2yaml 防误删
+
+在 `DELETE /delete/<订阅ID>` 的处理逻辑中，先计算请求 ID 的 SHA-256，与 Worker 已用于订阅读取和 CI 发布鉴权的 `KUYVUB_PROFILE_HASH` 比较。命中 KUYVUB 时直接返回 HTTP `409`，在调用 `env.SUBS.delete(id)` 之前结束请求。其它 2yaml 托管记录继续走原删除逻辑。
+
+```js
+const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id));
+const hash = Array.from(new Uint8Array(digest), byte =>
+  byte.toString(16).padStart(2, "0")).join("");
+if (hash === KUYVUB_PROFILE_HASH) {
+  return jsonError("KUYVUB managed subscription cannot be deleted from 2yaml", 409, corsHeaders);
+}
+```
+
+2yaml 页面可能仍会移除浏览器里的历史项。云端删除是否成功以 Worker 响应和原链接能否下载为准。这项保护覆盖 2yaml 的 Worker 删除入口，Cloudflare 控制台直接管理 KV 的权限仍然有效。
+
+Cloudflare 生产版本 `75cf8e7f` 已接管全部流量。模拟测试验证受保护 ID 的请求返回 `409` 且未执行 KV 删除。上线后重新运行 GitHub Actions 成功，使用三种客户端标识拉取原链接都返回 HTTP 200。[防误删上线后发布记录](https://github.com/kuyvub/Surge-Rules/actions/runs/48570922672)
