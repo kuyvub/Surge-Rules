@@ -47,26 +47,21 @@ jobs:
           abort "Unexpected credential field" if profile.key?("secret") || profile.key?("authentication")
           puts JSON.generate({managedProfile: "kuyvub-v1", baseYaml: template})
           RUBY
-      - name: Publish sanitized YAML to Cloudflare KV
+      - name: Publish KUYVUB subscription through Cloudflare Worker
         env:
-          CLOUDFLARE_KV_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN }}
+          CLOUDFLARE_PUBLISH_TOKEN: ${{ secrets.CLOUDFLARE_PUBLISH_TOKEN }}
           KUYVUB_SUBSCRIPTION_ID: ${{ secrets.KUYVUB_SUBSCRIPTION_ID }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_KV_NAMESPACE_ID: ${{ vars.CLOUDFLARE_KV_NAMESPACE_ID }}
         run: |
-          for id_name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_KV_NAMESPACE_ID KUYVUB_SUBSCRIPTION_ID; do
-            if [[ ! ${!id_name} =~ ^[[:xdigit:]]{32}$ ]]; then
-              printf 'Missing or invalid %s\n' "$id_name" >&2
-              exit 1
-            fi
-          done
-          : "${CLOUDFLARE_KV_TOKEN:?Set the Cloudflare Workers KV Storage Write token}"
-          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces/$CLOUDFLARE_KV_NAMESPACE_ID/values/$KUYVUB_SUBSCRIPTION_ID"
+          if [[ ! $KUYVUB_SUBSCRIPTION_ID =~ ^[0-9a-f]{32}$ || ! $CLOUDFLARE_PUBLISH_TOKEN =~ ^[0-9a-f]{64}$ ]]; then
+            printf 'Missing or invalid production Secrets\n' >&2
+            exit 1
+          fi
           curl --fail --silent --show-error --max-time 30 --retry 3 \
             --request PUT \
-            --header "Authorization: Bearer $CLOUDFLARE_KV_TOKEN" \
-            --header 'Content-Type: application/octet-stream' \
+            --header "Authorization: Bearer $CLOUDFLARE_PUBLISH_TOKEN" \
+            --header "X-Kuyvub-Subscription-ID: $KUYVUB_SUBSCRIPTION_ID" \
+            --header 'Content-Type: application/json' \
             --data-binary "@$RUNNER_TEMP/kuyvub-kv.json" \
             --output "$RUNNER_TEMP/kuyvub-kv-response.json" \
-            "$endpoint"
+            'https://mihomo-2yaml.kuyvub.workers.dev/ci/kuyvub/publish'
           jq -e '.success == true' "$RUNNER_TEMP/kuyvub-kv-response.json" > /dev/null
