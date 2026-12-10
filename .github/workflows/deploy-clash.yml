@@ -32,8 +32,8 @@ jobs:
           providers = profile.fetch("proxy-providers")
           residential = providers.fetch("住宅落地节点").fetch("payload").fetch(0)
           placeholders = {
-            "MAIN_SUBSCRIPTION_URL" => providers.fetch("主力机场").fetch("url"),
-            "BACKUP_SUBSCRIPTION_URL" => providers.fetch("备用机场").fetch("url"),
+            "MAIN_SUBSCRIPTION_URL" => providers.fetch("主力订阅").fetch("url"),
+            "BACKUP_SUBSCRIPTION_URL" => providers.fetch("备用订阅").fetch("url"),
             "RESIDENTIAL_IP" => residential.fetch("server"),
             "RESIDENTIAL_PORT" => residential.fetch("port"),
             "RESIDENTIAL_USERNAME" => residential.fetch("username"),
@@ -43,7 +43,7 @@ jobs:
             marker = "@@KUYVUB_#{name}@@"
             abort "Missing or duplicate placeholder for #{name}" unless value == marker && template.scan(marker).length == 1
           end
-          abort "Unexpected proxy entries" unless Array(profile["proxies"]).empty? && providers.keys.sort == %w[主力机场 备用机场 住宅落地节点].sort && providers.fetch("住宅落地节点").fetch("payload").size == 1
+          abort "Unexpected proxy entries" unless Array(profile["proxies"]).empty? && providers.keys.sort == %w[主力订阅 备用订阅 住宅落地节点].sort && providers.fetch("住宅落地节点").fetch("payload").size == 1
           abort "Unexpected credential field" if profile.key?("secret") || profile.key?("authentication")
           puts JSON.generate({managedProfile: "kuyvub-v1", baseYaml: template})
           RUBY
