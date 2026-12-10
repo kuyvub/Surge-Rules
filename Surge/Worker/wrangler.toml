@@ -1,0 +1,12 @@
+name = "surge-family-config"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[build]
+command = "node scripts/build.mjs"
+
+[vars]
+MANAGED_INTERVAL = "86400"
+MANAGED_STRICT = "false"
+PROFILE_FILENAME = "Surge-Family_Remote.conf"

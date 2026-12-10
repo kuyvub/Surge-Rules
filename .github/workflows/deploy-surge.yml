@@ -1,0 +1,41 @@
+name: Deploy Surge Family Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Surge/Configs/Surge-Family_Remote.conf
+      - Surge/Worker/**
+      - .github/workflows/deploy-surge.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-surge-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Surge template and generate bundle
+        run: node Surge/Worker/scripts/build.mjs
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: Surge/Worker
+          command: deploy --keep-vars
