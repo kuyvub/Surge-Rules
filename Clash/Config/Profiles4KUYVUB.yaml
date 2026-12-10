@@ -901,78 +901,72 @@ proxy-groups:
     filter: "(?i)^(Fast|Balancer|Download)[-_ ]"
     empty-fallback: REJECT
 
-# 8. 独立地区节点（美/港/台/新/日/韩，含地区自动 fallback 与全局故障切换）
+  # 8. 地区节点按主力、备用顺序自动切换
   - name: 美国节点
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACXUlEQVRIDe1UTWsTURQ9k5mkmSatbRUpidDUWkortGDakCyqAW2lIHSnrrqU/owu/Rvu3LmwUBBcWYsUbTALFaqQpiYx6RhjZibzPc87gZJlX8Ds+phhHjPn3XPPufcOcLkucEB49HBnS9dNSRQlJoqAadoYGYlCVU3EhiOwHQ8mROTNCh6fHsGhPdeiYJ6uQzJc78Vy7jYajRY6uoXM/A283/+K/Noyip9LmJyIYSg2jHA9gmR+hggErvgQBDDLhkRPo1Y7k8fH45S9iWr1DNM3r6FSqUMKM4yNRfGz+hvJVALy0yyG+MJ3Ucz3AgIRiqIimbwKUQyRkr9YWkqhWCwhHpcRDktoNDVYWh2/nh+SghA3BbNJges6yGYXUC4rsCwHudwcdnc/YnMzg4ODb2g2VaQXpxCJCEg+uw/m+9wEAVBYX9/pUGHl1dUFlEoN1GpNbGzcwd5eAYnEBFKp63j77gvWZANbYh02r4LzGriui0WyRFHacBwX6fQM9qnIKyuzOD6uoNXSMH9rEkOJK5jafgDPZ/wKCCpJ5LtlWGi3DdhkkaYa0DUTaluHS4StPxpEOQrjsICTozd9KEC3i4Tyj2rH83xZIEl0dTMMSF3PhxgKwWcMjO44tf8oc8B42zTQSeeE70+2OxRYvkh48L0fd7pzQF0kqB8+dajWMr+x/Mig4yTl5WsiC2zgP8iFJLuZ7UAavZshAZzjzxW5B2IeTbJ1ckpvBkTgEoFvuwMKTxbRjEny7HQ0Gon0dP3HHaNWFwpz915BYOH+/jAcWQRFNqzBeM9BfwnpOfAPn48FItxoQ94AAAAASUVORK5CYII="
-    type: select
-    default-selected: 美国-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 美国-自动
       - 主力-美国
       - 备用-美国
-      - 故障切换
-    filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
-    include-all-providers: true
 
   - name: 香港节点
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACHklEQVRIDe1Uz2tTQRD+dvcl+xKiaC/BYoxgsFA9erCCB/8BD1LwIAg9iYUKevAkePEfEPxxF6QIvRUqPRQUpHgLnlQkKEirOTSJbYhJ3tsdZ1+w9NB9eYdCLx3Yx7zdmfnmm51Z4EgOuwJiq3ruSsGq2YG19iCT0VLKv9IsBUTyUkGo+1KKg4wPLSR6RD8CSRQNYPknAwFjQLGB0PlMyUhQJDNZOqMogjxVRu7aVUBkZxukAhCNjo2FPFvFsTevYBrfsbP2DiJgV7fGgKUzyOUAJWHbLeRvXAdKpaQ88sxpqIvTDKAALlma+BnEMWS1guKTxzCfvySZUqeDqF7H8eUlwBJss4nunQXQryYnwmD7iJ+B5CtqtaHO16BvzkKcPIH+s5egnxuI1z+Cej1Q5w9kuZyA7RM72UoH2Gqh9/AR7OZvqEoFtL3NawdiYgL9p8/RvTUHU/8E5PyF8J84/Hwew5VV2I1NhA8WoOduw3z9BnVhGjrUGC6/Bf43goeCn4FzYGdRCBHem0cwcxlqagq20QBMDDE5CVEqjgVIZ+AAuPa23Ub8YR2D14uI1t4n7alqNb6jTsLSk3yyLVqV2t0i1AvvJPMTRcPhyJgvHq51Xc2dPuB9zxwU3VMBM5/OwIXlQCIME4DdTxSPVE/wXTtWAksi0PzQWWQff1/WewNrBu9annfOr9G3dqU/rh32emfQBVkukuCOOJLDrsA/CRu5Xf3LniAAAAAASUVORK5CYII="
-    type: select
-    default-selected: 香港-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 香港-自动
       - 主力-香港
       - 备用-香港
-      - 故障切换
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
-    include-all-providers: true
 
   - name: 台湾节点
-    type: select
-    default-selected: 台湾-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 台湾-自动
       - 主力-台湾
       - 备用-台湾
-      - 故障切换
-    filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
-    include-all-providers: true
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAAYoAMABAAAAAEAAAAYAAAAAOI1da0AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTQ0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpkxjV8AAAMLSURBVEgN7VRNaxRBEH3d07urRpOQ+AH+AUUQRETBq14ExT/g1UsQPIiK3jzo0ZOCHjx4Uu/e9OYpQvwKKooYchA18WPJxtmZ/pj21cxOstkoEfFosTPTXV1dr97r6gX+2xoKqHr90MX324Zgt2nX1bVv5beJUTeHa8+uYMj+WLnUP0uSgtOP6tGjeXEbee07++5cJzbPLAaMAU1lfYGCYcYoGM0a+AvQsHEYPhSIRUBUy3VE5liq1PuolZq3Bw5cbk5OXld7Jl7uUSaZgtK64EaFiIM7N2D7eAOP33bx/pNFI1EITLjVfsPd5xcw4joo+gCkyH4zSsHHmEetd5uN6fddneaILkIO5yNOHd+Ck0fGkbDyufYGnL7xAdMzXWiTINgU1jnYQAYQJSpbwYAux6elVItxO0xM243gG3Aux9iwwbH9Q8itpxTA+CaNo3vXY+rFVzRaCbzrwntZ879nEAlHBpRJCmmY8CPjphTBW+Q6QZo5jAxpBGpdxASdDtfTFCoYxv0BQI9VIgA8SF1kGQITxCzF/KcF3Lw3g4XFnBJFPHnVxp37s9C2W8aEbgXgKJEjE3lKRr1v/1xiAh+TkYFtZuwaUQ64y4STT+exZayFNzOLBHMwCRnx+G2RVUmLnkQihxirHTQlAHSa0XQOic2XAKTfFt5GtIuIJhNvlW5kHumi0aJDKVl5XHnIg8llLmeQswBztX0L62I1qQMHu0L84tN8t6Jll8RyLv6ydiaLNRtx0gSgZCC3ch3Dk8q//O51w7KjGvkq5aB71bzsInpNRq2kCjtQwaodaznkHOocHIuygV1kAi+O11pu3hJtySWgvSOsxj1G/f46Tr61rPVX4gL3GGklRyRXo0v0PzAB8HwMu8J6UhIGa9qADEuSDG7sSUQAa/IQpnkDHA+5IacuVtOsx6WTL6mq334VJzHyF53yl2j9utzzUOsJOs8TcTM3yR/0H9Dph6rG3CQcC+b6TFUuHQ7hdgkgyw+AEZ785gxIGn8JQCXUMKWfBb6c4H1dXcJ/zy8U+AkAI5vaokIW6wAAAABJRU5ErkJggg=="
 
   - name: 新加坡节点
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVRIDe1UQWsTQRh93+xkTbom20JbUg8FRfRgRazooZeC4KWHNDf/gDdLL4J49O7Rf+BRBKHQU0EQPAneDEXFSqGtaZOD2mSTbHZ2+s1MQCQUkhgQpA9mlh2+ee/N+3YHOMO/ToCq1WrQfP+hJJttqaCAZtt5CgJ+8vsI8OAhCbJJcOfWhozCcDp4tfmi8HlHKqUgr10FSCDZ/sTUBJLe0BIiUfh15VIS3bt7WWpA03Gj1dk/yGful+GtrqCx/gSiOAtxoYjO1ltQLstaxJWDaRkBmpttGW5htmitQVOTyD16iM7L15CLN6BVCvV1F+fKK6D8eccsWGTQYQwxpJ2NQCFvidTed6ATI63VgagNNRVCd7u2bJTJngBCQB8eQX3ZQWbpNtIfP+EvL0HevA4RFoBG5CIaQcGegPgEOu6i8fgpcmsP4HH28Zt3JjuOhD14PNJ0cHpT26t3AiHHw001zlvPnru4JnK/XQcTg5NzJZkmM6cBVSqV+YvTMx+zUvIK2Yazdf5oXHq2auhJo50kx9/qtQV3gskQ5PuWxvV+aMa+DRTHQL0GZ3OYfPuoTlnocf5NDqcw/7n8HwgQgy85/ibHC8NpuO11HcdxSTLSMTVb8M+ZMHzf3xiv7TO2URI4AUnhotlV1oKyAAAAAElFTkSuQmCC"
-    type: select
-    default-selected: 新加坡-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 新加坡-自动
       - 主力-新加坡
       - 备用-新加坡
-      - 故障切换
-    filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
-    include-all-providers: true
 
   - name: 日本节点
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABaklEQVRIDe1UwUqEUBS9OiY6k+jeCIKomGXRn8S0ajkw21bRF7SclkVfkPQnUcuBIJhNs1fUMse0d14jSMi1IWE2c0Hf9Z1zz3lerhKtY9UdUDzP6xyL0DTNyLKslfMILRJayaMITSiajuM82LbttqK+EAmCYCbSAxiQruuZoigLqJ0FmlCSBkVRNKrGL1MKnyeSZx32qbe/w9aUmtKAY+ZJSq+XY5rdeTSPQ0nd6FnkDge0e3VOqqFz5T9vwDEgPr2+pQ51xWVI6lf8KffwsDe+4MpJ5VC05e3mXpyiS0qFihx7wMDhgjUInyaUJZGor6OpEgOHi7pKjr80xhpYR33SjE0hmtcI5xIDhwvWAKO4NTqljN6pqJggxx6wpnFtHFOMIuL3mG4Pz+SYcqcH1miAOccouqPBUh9aaSwN/vKbQCua2lGKYi01pUGappppmlX83zk0IYLbh+/7J1EUtf67hjZM1rHaDnwDcAR7tbXprGYAAAAASUVORK5CYII="
-    type: select
-    default-selected: 日本-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 日本-自动
       - 主力-日本
       - 备用-日本
-      - 故障切换
-    filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
-    include-all-providers: true
 
   - name: 韩国节点
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADBklEQVRIDe1UX0hTURj/bU23WqlMb8xBQVkaSNlm9m9ZUbDAVIQW9hQkogRBD+0hKJX5p54iiuhByBehl/5I7UGQYGEtxvzvwJfhYjpWuNRtbHPt7u527rHN66ZvRi8eOPd+5/u+8/vO932/c4Dt8b8rIBEO4HK5tAqFIj+RSGzJeWQyGQhWbIQMmYCoUqlekHmW53kaQCKhcamc0tHFBp/NfIPBoI9hmDKpsIdE5IS/4CzMeDyOnp4eTExMpHUpW+bf4/Ggq6sLPp9vnW9ubi4tBw2QTCYF/PTo7++HzWZDZ2cnhoaG0vpMwel0wmQyweFwUD9xtimZlki8cWpqCgMDA1AqlZDL5Tiu1VJz8PNXBKzD4OMs9pw+AVWNAYdLS6HT6eB2u2GxWFBYWIi6ujoxHGgGYo0AXFFRgXA4jJbWVuxlGHifPIer5S78r9/i17sP+H7vAdymh5CTct5qasLy8jLUajU0Go0Yisq0m8RhuKCgoDplFXpACAC9Xo+fI9OYv9mMHTkkWQIo5zkkIQEfDkHzyIyiG0bqW1JSIpAlBYFIJDJHMMqzMhA8SIMouCB/Gv0BLpGEnMDu4lm8V5ajmbmGl6rzCHyxCy6oqqpaB06Vfz9ZPRAbBXkmh8HH/GoY4YZdvg/P8k6RUFI48hhUKiI4lLkhY71hBizLwm5fPd2VymK8ydeisciIp3lnkOQJ43jCQDaOnef0FG5sbAyBQCADenWZFWB2dpbyuqOjg1L1grYY941HgJU4mTEgRsCjLK5fPADj1aNYWFhAd3c32traMD4+nhUkq0ShUIg6agk9e3t7UUqo+Pj2SVQfU8PybQ6/WQ6XdBo0Xj4IPsniVV8f7cH0NCHD/DylrThKVgABuKGhAYODg+A4jt5mg8GAGv1+OsWbnc4ZjBK2SaVS1NbWor6+Xmxek8m7MUxuXnrEYjHebDbzhGZp3WYCKSnf3t7Oe73edS6Eph6r1bqb3oPFxUXbv3jsJicny2iJlpaW7kSj0S1/rv1+/8panbal/1WBPxHte/eyqLxeAAAAAElFTkSuQmCC"
-    type: select
-    default-selected: 韩国-自动
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    expected-status: 204
     proxies:
-      - 韩国-自动
       - 主力-韩国
       - 备用-韩国
-      - 故障切换
-    filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
-    include-all-providers: true
 
   # 9. 各地区自动 fallback（隐藏）
   - name: 美国-自动
@@ -1041,23 +1035,26 @@ proxy-groups:
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
     empty-fallback: REJECT
 
-  # 10. 各机场内部地区子分组（无故障切换）
+  # 10. 各机场按地区筛选并按节点顺序自动切换
   - name: 主力-美国
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD2ElEQVRIDbVWXUxcVRD+zt27e/fusruwFGiAJRoqIFjoNoVCDEsXrP0xmEKKQDRNEJuqGONDHxqTJm188cUH9aVNNfHBxkYQH2pabBBasGoqEZq0DWJNhcLShf1lCft/r3MXl1R+lE3KJCczZ3LON3Nm5sw5DI9RZuWJBjDp9FI0XsdzAM9xCEVj4FUqRFUcDvi96PK6EGLssV3LIi2HDNxALPZBo3v4h+QCRQ9jTacZxe3dBbnm/tYDe+uCi0soezoXLS/sQXAxCGtRPo7YdiEmyeD12nUHR3pBL9YJJkP/98Uvd/eVtZgVbMUVFYpav+5obmj+eWwckw43XjtcjcGRcThcfhx7qQZ9N+9g2ulBJ8mfnGyDJJOvGxAjSA2dXDLpe3uF++3slXc/snv84YEpxzzUahUy09PwaN4HQdAgw6hLyKJWAEchsuZl4uN3miBtAL6iJvscObE466rnb/8+fXaHZTuCkQg0ahGioEY4EoVOq4HAqxChHKTptNAadHBeGcbNi9+sm4MV8H8EnnEUUuks0+3qkOOxGI41Po/h3yZwf3oOx4/YcO0XCsucD8ebbLh8YwyTbj/ac9PxfmEWIonIroZcO+eoGNhzh0/K9soSfPrlNVQ8+xRqKgpx7qt+VFmLUFFkwQWSa/eWIsdshDk7A+fPvL4W6T80LM3aISuZbq7fjVt3H2DqkQdtL1ZiaHQCs64FvHqwik5zDzOeAFryzThdXkAn2Dwxi61LLrRkw0kh4Cj7GUY93L4A1BR/o16E279IueHBRC3ybo2ha86xqRwkXeAVIAMlcWLSiUyTHiaq5wcz88hKN0AvClS2LmRvM0HkGLbtr0F15yGqorUXLQm4mvOz5PlDpxedTbW4/us4rv50B2+17EMf8bsjDrx9dB++HRzFFBnaSXpTeQnd2I3vwWoDrHj/e7K9qhTnLvWjrLgA1TsL8Xn3AHYTL38mH1/0XEf1nhJsz8tC6MoQTnERhFI4AattPyNrNTwWlkIQKNbKUGQtcSV8gWAYWo2aGpMKVq8XrQEfIuv0otWeJ+dMJkpOtoLzUxe/Swk3VW9Yj9qa6p6UHGJ/XujeWgNbnQP246E35biUytXZfIQYdVTee/uPYY0o1MafcDGpqJSjwfAQC/w1axcM4gDo3X2iFI8jHAjWsxF5RF06Y7mEOV9zWIql0ATWd0fpUgLHA9npvffyHrYlutZnMJpzsqznVYw7qmyLJR7FzTe0ZVP0IUDiD4G4LPU450dPvIEFz79QLufYGxjHnaK6tTHI//v0LgMn4Rn1WwzJkvRho3Nw5dvyN+tCVnlgJzVgAAAAAElFTkSuQmCC"
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
     empty-fallback: REJECT
 
   - name: 主力-香港
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD0UlEQVRIDZ2WXUxcRRTH/zP3Y3fZhaVSLFjAJg2V2DTU6IMmEAEfaoMljfJASPqkpprGamraJkosRiUak8ZojJoaH3zxQULqR4w+8FF4MqTtAy1VTEPlI6VFCVDosvfu3Ok5d9kEdu+WwiR39965Z37nnDn/mbkCa9p/VXueMz2842ndQN3emlcPciulEAOQ6CqeGOvNDBB8s1Cx9yEN5xtDiFZ+drXmv003S/g4KK27Beyj8amrc5JQRgrOuaiUrSkCbxXO0fBYZvgsYjJbzO7c3RiWRh+/2FrcuYlyHiZls+KpJmkI+T6bPAhcr6yAL8j0VOSi0z0ZFrOlAdRvOC2cnevAPtyM2Ldfwqippvlw8/H9fmYyW6r7mq1GlEwi8vZxxM59BavxWaiJaZpdGr5BY7YMtPFIoXxxc1MwHq9B5M034PZfAEIhWPXPQN9Zgk4koB3nvvNrpilrfgksthUT2IE3c5sALux9ewHLhNheAkHF07OzMJ+shXysGt70TaiLlwlAdQnIKscBR2Q9/RRC7W1QI1egxsehF+/4kRqPlGP5vU7YrS/CbjkEES0AUiTy3n7cPXEKemEpx0mOA1BxoBSspgaYT9RCxGJInP0MavQanJ9/hbBs2M8fgLBtuBcGIUpLYR88QEEsYvn4SYisLMRcRXVGVel5IrgoLUG8/w+k/vobsrwM3tQUEh90kXpqfBt1Y5zqUIfw60f9WiU+/hSpkVF418bSMl5d0Wyc64A6Wet2y0FEPz9LkYagSUXu0BCS333vvwsfe42mYx7Ob7/DGx2DuvEvBAvesoi4fo0EOmDP7IT1bjU1Qj5cgtSlSxAFUcqonNaEi4IzHX6NFl9qA5Zo8RnBgjROF5V0MjC7CdP0FSK2xRE+0g6rrg72C81QMzMwdj0KWbYDsrIC+tZtpP4cptpQ9AEt2C0b8joI2Yh+8hFlk6TNhWQaL4Kiupj7a+EOX4R3k5zV7KF08+/suSpiOCvJthB++RXIqkqgIAJRWAi3t8+vAysp8u5pX0nqn+s0IH+cwQ540VAGenISTs9PJNUo3L4BJH/4kYppYuWLr6Hn/kfkxFtwzv8CEQ5xWIFNLJBM8+1H/s7JU8XKoKxEJJK+ZynvKE1PGUmT10RQ47xYRYN0Em28o2YT2LGii7aQoManG+2og1Jp7wwbrFdv0JCsPknx5YFnWEJ7nXL79PVBR+ueGA3IvMhCbeqRGcxiZjGx+WxSJuxXlz2vm4+5zMG9KeqqMY9lRoJZxGT2uqDn6bMFnu4g+4b8yg52vSpU+mwRH679bLkHRBuB0Gc26wwAAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
   - name: 主力-台湾
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
     empty-fallback: REJECT
@@ -1065,41 +1062,47 @@ proxy-groups:
 
   - name: 主力-新加坡
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADLElEQVRIDd1UXUgUURg99+7srO6iorVB2pJUUBRYYIiEPSTBUr4o2A8KhQX5FmT0kIj6VGK9RD5kFFaUKCUhsYgvIRGFkaWI9SBZsralu6Cz/u3OzM7t3lG3NF13pac+uDs73HPOd7/vO3MJVgZj8nUoDiBtcUdZiVjlXWAVXEXaLAhR/wSQpZcTjCU3tnWctb/rL2MTfpehqhRWCUSSliAxn4QQg2RkeOfyDrRePH3o0QuSOScIJrue+ewVN27fdXa9LDe+joK5tkEuLIDxcwJqz2sgFIZIBkJjJpEozU7pHzzc5PUV5DLfhXqexCIYLbvzzznbO6vDX76BFh+H485N6IEA5p97wKxWSO4j0CcVGOEwDIsFBqWrLp0QRKYUpE0EcnbJ6d5bHU/76C42bJN7P55ho2OgOXvhaKiFPvgJs3WNYMFpkORkyO5C0NQUgLGFFaMOxlvKfOMQmkKblsJpp8pUlq6qsBUXgSTZEHrYDmnfHjiu1YDxU89U1ZrtstddgTX/IKDpMVIAumFAaAptyfSKwQjhZVNXpkkUvRen196+B5ub56c2zER67wczEWjUG2sn4ppCO2oRxrMaP8ZNAt26BerQZzBNg2VnNiLDI7Ds2A6tbwDMHwD4HOKNqC2EHcOdXbw+HbaTJfwZgbUgH0kV5WARA7ZTJbAdO2r+j1dc4KIVgLtFHxjCbG0D7NWXYK+pQuhBG7RXb0AsFPNN94BIBETYNYFYqEC4g7dIVBFq7UCwtMLsvZS7n89ixtxj3H5senbBRRwr8DGX0OQhJXHvEW5BsjmDn9QCMT5jcgrhx88A2QqyKd0EJvJDRKVcU2hLWT39uqPmMhw2WyIa62IJt7fQluD3g+Tlgdjt65ISAZA5fhVx7d8zSIQdD3ZxBlGbxsPZCOY/SBAKhYRhF0y7kR6szWFCm46MjMxrmvZ9bdzGdoSm0DbZY2Njlewfh9AU4uaQFUVpCQQCTzZ21r9ZQktoip3oxd7c3GwtKio6n5qaWkYpdfG9RB1m8PAGg8FWj8dzv7KyUluWQLwsRXd3t0OWZeLnX2I84XQ6oaoqc7vd/DZcHr8Akr3CH/nWo4kAAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
     empty-fallback: REJECT
 
   - name: 主力-日本
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACQUlEQVRIDbWWz2oTURTGz2SSMhlKWmhcqCBBEa1TsYJiF0pF6KKV1D6EoBtfQYKvoAtx3yeIFEqhg8Wd4kJMR2tMQtWFGHAkIZkOTcbz3VhpnHNjSe2BIZNzvu937p9wbwzaF8Vi0XYcZ8o0zbFOp7Ov8u9X9hB7fpZKpXf5fL4Vc1Sr1TuNRuNtGIbdaMiAFwxmLfU1qFQqizscQ3JjtiAIQjBVE9d1R33f34ypDpkAE+xELpdzbNue7JvSf/gCJthJHuhYKpXSIqPdXaqvvaD6yktqf9xWOvvsKZpYuE7ZuVkykknRCybYqEaigpPNzQ/kPXhE/vorFkVkkKmk9dUN+vxkmcZvXaXJxw9p9MI5HSJK6CpNb4vezN+lHwxPkMXoNH+OqKf3bqkaNM33WzoM64XohiF59wsUbH9jsCUoeinUoPHuFQgeKcQGWAJ/4/VA+B4MTaCFRwq5wXNXrblkkHLYnzp7pBAbtMtf/2yoZPo7h82HRwqxQdTV/rAkhsrpPGKD9JkTPOmDH3bQwiOF2CB7+6akHZjTeeQG87M0PjNNXQoGQlGEBtose6QQG5iWReefFmjk+AQDdiSfyqEGDbTwSCE2gDBzyaHLK88oMzPFK9zmJ+BmoXrwjhxqSsNaXeAsMnTFzPRFuuIu0/fiWu+w+/RFSdOnT1J24QYdW5zTjvw30yC+fa7xTXTI0z9uBxPsRK1WK7VaLU83i2HzYIKt/LjecM3FxzFcpu/K3BthuVxeOopLv2+Dj+Jvyy83EbfCB47TOQAAAABJRU5ErkJggg=="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
   - name: 主力-韩国
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEJUlEQVRIDa1WSUikVxD+et9ij9IqKjHEpcNEnZDJMo4Y04doMBMS8WDHgyAICgo5SMBJBGlFc/DgJYsiGiM4eFBQIh4UXIjGxIMz2g5xARfcxW1UWru11c6r0r+VzmZIP+j/vapX9VW9qlf1WgafkZWVpSgqKtL5sG9F1tbWOtvb289vCsskoq2tTZecnPy50Wi0ymSyEIn/X2aPx7N9eHjYNjIy8q3VanV6dcfGxvTb29s/CQG/DMIiTK+BlZWVEr8g3wBZW1srIQOK8vJypcVi+Uar1YYRY2NjA2ITwcHBRN56zM7O4vT0FAEBAaxzcXERIjB/IHCtUqk0EVc4AJvNhpOTE2RmZiItLQ0Gg+EfjRwfH6O/vx8dHR0s19DQAIFHPxNhy6+0PTS3trZic3MTIlFobGxEX1/f1fbfT4ODg6irq8PW1haCgoIwOjoqCTOmkiiyuLi4iJaWFgQGBkIul/NR09PTWfjC6cL+wM84mvydjgnDvXgEfmCBXK/jUw4MDLAOOVddXY2wsDBERkayLhsgwPn5eYSHh2N/fx8ulws1NTXQaDQ4WVrGYokNjmd2VpA+hjfvIaq6AtroV1FaWori4mIcHBzAZDIxVlRU1LUBSk5qaiqI2dzcjIiICMTFxeFcxHfhcTmOBDh5Kw05PDi2T2LxsQ2v/VjLoKKGsLS0hLy8PMTGxuLo6OjagKQYExODsrIyqFQqZk0OP4fr2XNorsCpKlWec7yQ66DQq6AaH+fQmT59hIKCArjdbqjVagmOZynJXiYJiEpmunfWAYdcDbUAVeBCzGdoDHgH1tBsZId8hi5DHE7HL0NHOr7gBMI58KL7LFYURgzeScEX7qfQCCPthgR8H/CAEy28wNdi70OlDOE+ejfJPxmgfFCIyKP3XzehVn8Xv6rNUIkTUGggDPEQl9AlU8P51v1LUtyufw3RwsICqqqqUF9fz0ofJ0XiQbwJjhPghUxzDU67rjO8HReK+5Y3WJYKrKKiAnNzc0xLH84BxY6KisAnJibQ2dmJ6elpvKRT4cmXFjyMDwWcbgYlYFq/ezcET76ywKhXY29vD0NDQ7Db7YzR29sL0SbYBodI9A1ER0djeXkZiYmJUCgULNjU1ATzy0b013yErl+W8Nv0Nis9FOCfvPcKO0AhraysREpKCncBqmTCOjsTjojBBoggZm5uLrq7u3nD4XCgp6cHGRkZ0GuVyE6N4R9v3vjQyWdmZrgTJCQkcNGZzWZvHUjXlO9lTk4OxIPDFZyfn8/FdwPrL5eioaGwsJBbjGj7SEpKkuQu7zq1a9EexqVWvr6+7pmampLIW88iZ57V1VWvPGESNlujx8G746eF9OBwiMQj893Ozk6XdLb/O+/u7nYRJuFcxkks/PXoi8vRNjw87H30vQYkr/39t+UPaNTdhf8/QCwAAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [主力机场]
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
     empty-fallback: REJECT
 
   - name: 备用-美国
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE30lEQVRIDaVVCWxURRj+573Z93aXttv73ra0tKVKEQzSckRLUYMRwXB4xBQpljTRhKDEhMSoaD1CCMYgUfAiwZIoIRJjCCTGVg1WghCQipaW3vf5ttttt++9nRn/V7ulhRaK/smfmTfH9/0z/zf/I3BHO65kFDiztEF9fogqJXz891tq4eDlBj9ATSRAHQEwbwdBZ578LPlQ+YNFX3/XvLm20btg05pk/fcrWkjoiBcQFDjA6ACS9AKcHAX4wg3QPh2WtfYWW77+THFKsnN3v2ZkccHNOQ7FzzgnTW0+xycP9bFl8YwFhJCAMUo4p5CQUK8WFu4lLtfnQIiYDHjTCfYoKzfm7ZMIeSkqQhmuue41I1w2Mz5GZef/6HPqekByrF8nyblRNvkGCkeSDDCMQ8zjySkTYvceQozg9JQTuPNOHHysIOmFwSHDqPytJ3Tr5nTP5aua/Wqtx15alNV9+ufO8Lcvlsn5RgO/+eIFIUSRZZve1nYgmvOdQQIp2Fm05tTWF4uySyqqupS6hiHHru3z+46dbHTpBiPbn83UDh2tjW3vHLFLNsoJlZmglE92kGWGpKNKWlqptmLF80HcsRMI/1+pW3YP/Pjrhb70gvwYzesz5EtXPc41BYm+ukav0tTqU5581D3w07ke18H3l9H7F4RPuqEgFIB1+eMRd10EyFtKSOtYDh4pbi0ymDR36aJIb32LT7VYlyyM8lXXeBw2Sth990YOX6jW5nhHTJt+/LjOK0cZG9PSDfDJPSQJv6elZSOOfUgh7Yh9wGtusquUhTipMJCJUgIhc2TwY1JliXJVlcmw36Qc4xste8MxAt2gT0a8qa/iN0r3uUqAgzRcodlZc8PcCD5yqqLDtXZ1kubxGvR0ZYfrmSfSPH9ign851x26ZUNG7w9nO12ON9+xO+NMsEBmMusGVFleuDw9PZO+9srilK++bYr0j5psZ0mO99Nj18LDQpXAjuL5/R8dqYnKSAsztj01z3O4vDaG2oikbtwQoLkRYIOpep+GTELpZhN3/omXH8iN3hsWSocrqrpDV6+I9wwOmfKFKwMh6x5OGqqp9yoNmJdNj7v7K6p6Xe9Vv0uXmw18QujTIFtDKspWZ+x1KT7KKZn4VLy+gJwQ62CeIdNmmpwmxtl5n6bLlAKJi1F5e6dfDQtThFMlfMpTnYFgfFiQ4YBYGwD4XuAuCdPPschYApHQGfatlkzqO7FAoAasVXcygle0mTrPnKo32loNfO7KbCJDecoY0LTvIMiI8YCQZUNyu2utTNmwIp5TABbfTnrBzbNpLYVhji61AOTjacH07dpVbktNzcEJDO7/G940pc3N5Uv27/+3ZJ0Xws2E6EDnJjqW4v/k1l4Lw8KyMK1QresaM23lyi1yR8fhQADhg4N32VpgFMsAS0wsjTh79qi1fYLA+ujD2qGmpOwwGDOJuDueiXLd0nIgGmCiXFu4E3ZYCJvQtP3C72eCMcGFYLNxa621h2naBxbGBCB2ppxgbEIIIgYHS/TKyldJZ+c8TgjDWh/AhzlF+3jAsV+mJIQsEhKuq6tW7Zvul3krwTh9D0A8qmEbLngakbMxLDUofoZrUB46zl/DfH2D81/GAnSNb53SzEgQXFWHwPEAGajfTPR0HBf4E2lEr0PE+kwkCq6drv0HChh++I8J4KIAAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
     empty-fallback: REJECT
 
   - name: 备用-香港
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEc0lEQVRIDbWWa2xUVRDH/+fcu7t3X92tQiuKLRCSViI0IsqjUQMYiQQxwUhINEgU5AM+0kSjicQPRAnqBxKsJpUmGqJE8QOJwZiYPky0rcG0Ji2RYrCF+gAsZbes+957jzNnt/toV/1gmGRvzj135jdz5sycswL/IePN4UWGcNbYwtiplPMgqwshuwxlH7OV/H7xaPTCvyHEP3083xRe75Z4zgE2uoQIOVDIqry2i6wkBL2raQl0Zxy0Lz0X7a3GmuNgfFE4LH3ikFBqt0sKI+0okJOqQnB4JDlylK2E6HQS6tXFF6LRcuUKBxNN825VRu6EJURrgsCFgMv1q44Z4iNHKaX6hG1ubzh39Y8ZRQ5Cy/DyUK0t7c/dBI9XgytymE5BZdKkXxGXDoRt2JYZzCpgKZUFCdjykE9iXZIU54iTT5L/4W0I730JwrIAcjhb2JYZzJr5ph2M3RG+31TqGU7LHCGQcLkw/+2jqG//BO6lzXAiU1xKc1R5ghnMYia/aweEbeMNLeILEbMCpyXw6A74N21FengQ7hUrISkDKp2GymZIobIEmFFgtbG9JE+NFMtGrhYtBDcXNkDZNlQyDpXLwbt+M3KXfoPzVwzCbUF4LFh33Uu/NTT2FvYlb85PZjGT2bQa0WpJBNOFnHJUwcd36Tzbk38iNTgAJzYNIQ2Ytzfi+scdqHvnKDx3r9Wpy54fxdRbryHZ10POPfkY6ekRIphy0ErF5ezkJioKrUAGggg9tQ81T+xB/XvHkZsYoxXlMHXgZVgtq+BuXg6bVnT9eCfcy1pQ//6ncDfdSavNljDEZDY1pNgw06H6q2Eg0fuVrpLkt10AO6wJI3LkIEXoRoLmIu0HARoHt+9CemQIV/c/D+kPEKq08ZpJbEF5op2Cq+iaBhxJ7Qv7UbvvFeQu/w5nOoLYiY+QnRiHa2EjvBs2IzM6gtTp78jBIOwrl/KlS2mcJVmT6rmHdn1T+SqEYSJ65E2k+nthrb5Pb2r24hi8ax9A6od+mHULYK1ap8s10f0lhM8/i0sR02LoCOmRCvIYH1wVwkulVKWGBmDcXKfLdN4b78L30FZ4Vq6mufnI/TqO0O4XYdQv0GmssKcXZmq2EKqPKihWbOmCJte/p+UeBHc8jUTXqfxsNgv72iSF56IUnYEMhvSPjvEKPrOYyWy55Gz0ItVQN5+KRXFsmLc14Ka21yFME4FtTxKoBtcOH0Dssw+ROTOkV2VPXoFNXU33Q9GUB8xiJrNNniD0YcrXI5wYXbBk4CTimKYyTP14Wm96/OsvkDk7DN6fy3sewy2dJ5Ec+EbvAzfejHCYfHwzk+f4XcvYstoOv8CzfCpqocbTJyeVqRZKizALxUYr5F7I/PIzwLVfVp5+ij6u8MGSnyJ72a7ogI/YYE6eoq6ufqLm3ZSedJRAUmrK4F6CU/f2x0xny4oRqu1yB/xyQy8cdsA3kZPAlpRCB7WMzRFVbh9rlYS/sQ7rsg3blt9mrFlMUcksP7phl/5sR//3b8vfjHQWzrYNqm8AAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
   - name: 备用-台湾
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
     empty-fallback: REJECT
@@ -1107,21 +1110,24 @@ proxy-groups:
 
   - name: 备用-新加坡
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADjklEQVRIDb2VTWhUVxTHz7vvZT6S6BinaYLGL2IkRF1Yph1aKS2UuFCyEdy4EZpdpd11VdzoVhAFwU2KCqWLbArpRlOLm6JpbbQzVYbEKNE8STJMZl4yk/d57/WcO7xxdOw0GvTC/Xhzz/n9zz33vHkA77hpa+FfkIWNhyw/qVtunOx5ImpfT7QUvtOSy//n31QgNzOTarv77wnj/tQgyxd6IOBRBTR0V3Qm54K9e8YrB/Zd6e/tvfNfQq8V+E0uJ3f/dO102+3J4fbSStQvWcB5ABKq5jTqmgZGeytUtnS59uefjMwdHTr1maYtvSrUIJCVq9s6zl0e7SyupMUXn0LwaBb8m3+AXLIADP1lfymBCQGxTQkoHkxNFE4eP7Zfa31ab8TqHyjyjrM/jnY+y6flt1+DdzcL7s+/AOv6ENjunQCeX28OgKcQug6r1jJs+v1WOnn+6igx6o1eCEip9Y7eOLN54l46OPwV8KkZCK7dBONgCvOhgxaN4vpjAIy6oTEGtmNDx5+ZNDHQppaZmsCD2dkD7bcmh92VMrDtW0E8egLKDHn84WMQcyZI11NRNwjQDyjiLBWBGMQKbWoCsb/uDbeZCxEhBYiFPLAdPdWUYBr0XduB9e4ECALsPPRtmCldxCBWuKkEqM6jU48Hg3JFRej/eh2Mj/aDgZcsctMgnprqROKJiemqxRQyXsyYGGIQi5i0YdDw5WLwgW7Ob+Uco8Mo+N8ZcM5egsiRQQi2dAO/8w+I+cVq9Awpr7sHAmHjXACxiImPy0og7jgxFo9FAMtN06v3w+/nVO61jRtA+j5oG9rxdIrRfOBYusgiJhkqAfA8iH3/DcRaWkCI+irBNUWL97A2Ot21Bg4GZK1U/0WUgG3bjuzu9lhbqyHxiOtpDO9IVlY9e3HBIY66Mc/z5n3XNRnlAN/M9XRiEIuYNYFUKrWKbVxTqVhP/JRNDYhFzJoALcrl8gh2T8cqettGvsQgVsioFfXAwMBksVgcWa8AMYjVIEA/lEqlHwqFwkQkEgn31zyTD/kSo6lTNpvdls/nb0tsQRBI13WbdrKhRj7k2xQebmYymQ7TNC9WKhVHeeNAIN/3VQ+htEc2ZEs+oX/93PTdzOVyqUQicSIejw8yxnqwQtQnE7muEGIO359xy7Ku9Pf3v9knsz4CWo+NjbX29fV1YQFUP/qc29PT0wtDQ0OqFF+1f6/PzwHXqg2RqkY8zwAAAABJRU5ErkJggg=="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
     empty-fallback: REJECT
 
   - name: 备用-日本
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADHUlEQVRIDbVV3UsUURQ/s7u6m6UgfWmi64LmmkFCRC9RWIkU9kHkCtmf0Ev0DwgR9iDRq/VgUAYuPSTGQn5kH9CLhOFGuovYxrruuMtCm/vpzOztnLGdnXFn1EIPzMy55/zu75w7595zAXZZuK34/X5/a3l5+QWLxdLKcVwN4nMoIVEUv8Tj8anm5mbvVhy6fiRuj8ViY+l0OsMMJJVKpRHjmZ+fP69LomccGBgoWV5e7s9kMoIBb5EZk1gLhUJ9bre7VI9TsXk8HivP8y+KGLZpoLmbBllaWurfjCsniIyezQRX8lDJGBWlyPgf2+x2+7jNZjOrAcAYREcmIDI8CinfT9lV5qyHQ92dcPDqRWRQKGRfNpsVAoFAh9PpnFJ4ent7TZFIZGxjZuLvBPvWc5dNgJ2NQy2bBIf8kD4B9czrusOEX/GN01g0Gp3s6uqSE5XD+3y+U3V1dZ8xe0s+KhMl+H77HoSHX4EZytCszRSAgQhJOOK6CceGHgFnKSycNsji4uLplpaWGRMR4j5vV5OTLeaZAn74NZLvxdFGckJwYIF9wLtHZCxZ8oJcJRUVFWdpLAcwm83H8878d+XlG8yR5YeGX8LwQ6NFfjqYZJQD4Ak9oEYwScKC/kBnYdlqv1onTNofAJqjFgxQS2M5gMlkKlE7d0LHpNe5iQz7Cq8m5cxY1iYH5ECblRqT1wmz52g90By1SJIUpLEcBQNMq52kH77ViWXUK64WSZiqnitaI44EQZghoxwgkUh8xH6iSXf/5Tao6r6O+SURplds2qYJqHJdA8KqBbnE1dXVT2STA8zOzs5gkHdqEO1r59MHUN3jwl+1hoHSGEaQH9JzqFe7bkDTk/uaM0AcyWTyg9fr/Uq68g/m5ubOORyOMavVqu2I/9EqsKd1NDQ0FFoFRSLZiWYXDAb71tl03n/b9fOi5rJNQzgcfkb3iQ51wUQAarlYqH+5cCRc/ePBwUFbgWkLja5BvA7fYqCs0QLIR9fqwsLCJSM6pchGACz+ycrKyjN42k8gpga/pXiIwvhM425539jYKO93o/m7bv8D/U/v1HsiohAAAAAASUVORK5CYII="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
   - name: 备用-韩国
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEZklEQVRIDZVVWUhcZxT+ZtUZR6sTtzBKbUnaJm5QaVoptFgGDViwfRElwZBYqrTWhz4UMw/GIrRSfReXPrS20CQUYhGtURE6ICoMYlxi2xdnRkUdx32Z/facv86Qdq6DHrj3/vfc83/f+c92gQtIS0uLlq8LbIEilvHg4GBSfn6+Wa/Xl6rV6lylUmkke4nE7fP55o+Pj59OTk6OVVZWHsbCifpGXqrX1tbqDw8P/2S0WHJwcLC4urp6j0CUUUByiunp6czt7e3fYoHKfdva2no8NTV1SQ4zopubm8vY3d2dlgM4j44csy4sLHAYo6Wrq0vjdrsHGIhIpJWVlfNgChuHwyFROMWaTvKIRBXFQIB1YcTm5mappqZGGh0dlTweT1gd9aQkS0NDQ1J1dbXU0dEhvodCIcnpdN4OE4jEUCUkkXzFSgKFzWYDJQ90KhwdHYVtEfJ6Ifl8kXcKCTo7O0FEWF9fx/z8PBQKBQiraWJiQseGgsBkMpkTExNf3dvbQ29vL7RaLagMUXPnDoxGI7x2J5bvf43Fj25h8eNbsD/4Fr71DdA+NDQ0IDs7G0tLS2hvb8fJyQkMBkNuVlbWexGC+Pj4Mn6hJ2pra0FkyMvLw4fl5QTuwF93P4fr8RN4HU54lh1w/fQQf9d+Af+mC2azWXidnp4u9lK/gPoFOp2ulDG50RTkuZWO9S4rWCgfoOZCMnk/a2lD6NEvUCQkiG9xUgA+hRqqgz1c+vQeTE1fYmNjg7sPmZmZwoZvVCgjKSkppWrKuIbi9p/SouMJw22fhPHnuyjXKuCTghRPCd2JNzCqu4oCvR33bXMwhULIyMiIAIcXp12vVO/s7Eik5CtK4qQQfk4ogDdhFfkhN57or+F7w5tkJ2HRYESubhUFRByjiSV1XV2dv6qqyv0iOo0JjiHoiLielw2L8wOodUoEFFTeFCIhXj+Cb70NqDTY3NwUIXrxJMFgcIvsJFFFPLh4k5fKcGxsDE1NTWhraxM4D24X4uXLegRO/ECArmAIOPbj+isp+KT6hrBpbW2FxWKB1WqF3082JETwjJ+CgErrd04SNRW6u7uhUqnApxgYGMCVrCSMtt/E3ZtX8frlRFwzJeGzijcw/F0ZTKl6jIyMIC0tTfRCT08PAoEAg2N/f/8pE4hxPT4+bigqKrJReb42PDyMvr4+aDQa0WxMyL3A4vEGREnGaf+dBOxEfX09UlNTkZOTg4qKChQWFoKqcnZmZuadkpISjzgBLQ6prERMysrKhDF7QvlBwml5MkF8nBphcH5PTk4WBNzt3EMMzt4TwTcMzjYR4QFFyfqVBwpXFs0TXp5LlpeXI8PO5XL9SKDyPzKe5wT+x7lQZYxoL//hkiJeyy1oSBnJi4cy+89UUVgkGtM/UMJfksOU0ynsdnsNTdRZHr9nCQOTjY3+B1VyIKyTj9WpNeVFV1xc/D4l0EwTNo9GivglEukW1fszGtMj/f391sbGRu9ZBBfVs0Mxnfo/4D+MkZgnemJ8yQAAAABJRU5ErkJggg=="
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
     use: [备用机场]
     filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
     empty-fallback: REJECT
