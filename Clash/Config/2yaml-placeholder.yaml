@@ -1,0 +1,6 @@
+# 2yaml requires an additional subscription. The base config supplies all nodes.
+proxies: []
+proxy-providers:
+  placeholder:
+    type: inline
+    payload: []
