@@ -1,2 +1,2 @@
 # surge-rules
-Surge、Loon 和 Quantumult X 的自用配置、规则与模块。
+Surge、Loon、Quantumult X和 Clash 的自用配置、规则与模块。
