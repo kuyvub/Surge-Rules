@@ -1,0 +1,10 @@
+name = "loon-family-config"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[build]
+command = "node scripts/build.mjs"
+
+[vars]
+PROFILE_FILENAME = "Loon.conf"

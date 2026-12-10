@@ -1,0 +1,41 @@
+name: Deploy Loon Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Loon/Config/Loon.conf
+      - Loon/Worker/**
+      - .github/workflows/deploy-loon.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-loon-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Loon template and generate bundle
+        run: node Loon/Worker/scripts/build.mjs
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: Loon/Worker
+          command: deploy --keep-vars
