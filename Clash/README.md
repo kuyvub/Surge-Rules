@@ -30,7 +30,7 @@ GitHub Actions 先校验 YAML 和凭证占位符，再调用 Worker 的 `PUT /ci
 1. 打开 Cloudflare → **Workers & Pages** → **mihomo-2yaml**，核对生产域名为 `mihomo-2yaml.kuyvub.workers.dev`。
 2. 在 Worker 的 **Bindings** 核对类型为 **KV Namespace**、变量名为 `SUBS`。恢复原链接时，选回原来的 KV 命名空间。KV 里原订阅 ID 对应的记录应含 `managedProfile: "kuyvub-v1"` 和 `baseYaml`。
 3. 在 **Settings → Variables and Secrets** 设置下表中的绑定。修改后确认保存到了生产 Worker。
-4. 使用现有生产 Worker 版本恢复代码。这个版本需要同时提供 `/s/<订阅ID>` 和 `/ci/kuyvub/publish`，并保留现有订阅 ID 的校验。桌面目录里的旧 2yaml Worker 脚本可以用于旧版用途。用它覆盖生产代码会丢失这套 CI 发布入口。
+4. 需要重建时，按 [Worker 重建指南](Worker/README.md) 部署仓库中的源码。它提供 `/s/<订阅ID>` 和 `/ci/kuyvub/publish`。部署时填入原订阅 ID 的 SHA-256 绑定 `KUYVUB_PROFILE_HASH`，并设置 `SUBSCRIPTION_ALLOWED_HOSTS`，让 Worker 能安全拉取备用源。
 5. 回到客户端确认原订阅能更新，再从 GitHub 手动运行一次发布。
 
 Cloudflare 入口和文档见 [Workers & Pages](https://dash.cloudflare.com/) · [Worker Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) · [Workers KV](https://developers.cloudflare.com/kv/)。
