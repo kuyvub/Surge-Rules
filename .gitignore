@@ -2,3 +2,4 @@
 .wrangler/
 .dev.vars
 Surge/Worker/src/template.generated.js
+QuantumultX/Worker/src/template.generated.js
