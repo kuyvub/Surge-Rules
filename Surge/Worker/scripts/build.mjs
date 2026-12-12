@@ -22,7 +22,9 @@ const EXPECTED_PLACEHOLDERS = {
   US_RESIDENTIAL_PORT: 1,
   US_RESIDENTIAL_USER: 1,
   US_RESIDENTIAL_PASS: 1,
-  ALIYUN_VPN_IP: 1,
+  ALIYUN_VPN_IP: 3,
+  ALIYUN_VPN_PORT: 1,
+  ALIYUN_VPN_PSK: 1,
   ALIYUN_ECS_TEST_IP: 1,
   ALIYUN_ECS_ASR_IP: 1,
   ALIYUN_ECS_APP_IP: 1,
@@ -93,6 +95,9 @@ for (const rawLine of lines) {
   }
   if (/^US-Residential\s*=/.test(line) && !/^US-Residential\s*=\s*socks5,\s*\{\{US_RESIDENTIAL_HOST\}\},\s*\{\{US_RESIDENTIAL_PORT\}\},\s*username=\{\{US_RESIDENTIAL_USER\}\},\s*password=\{\{US_RESIDENTIAL_PASS\}\},/.test(line)) {
     fail("Potential secret leak detected (hardcoded US-Residential credentials).");
+  }
+  if (/^阿里云VPN\s*=/.test(line) && !/^阿里云VPN\s*=\s*ss,\s*\{\{ALIYUN_VPN_IP\}\},\s*\{\{ALIYUN_VPN_PORT\}\},\s*encrypt-method=2022-blake3-aes-256-gcm,\s*password=\{\{ALIYUN_VPN_PSK\}\},/.test(line)) {
+    fail("Potential secret leak detected (hardcoded Aliyun VPN credentials).");
   }
   if (/^(?:主力机场订阅|备用机场订阅|容灾机场订阅|兜底机场订阅)\s*=/.test(line) && !/policy-path=\{\{SUB_(?:PRIMARY|BACKUP|DISASTER|FALLBACK)\}\}/.test(line)) {
     fail("Potential secret leak detected (hardcoded subscription policy-path).");

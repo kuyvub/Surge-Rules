@@ -16,7 +16,7 @@ GitHub 公开仓库 (Surge-Rules)
 Cloudflare Worker (surge-family-config)
   ├── 内置构建好的 Surge 模板
   ├── 运行时校验 ACCESS_TOKEN（常量时间比对，失败返回 404）
-  ├── 注入 Cloudflare Workers Secrets（16 项敏感信息）
+  ├── 注入 Cloudflare Workers Secrets（18 项敏感信息）
   └── 首行动态拼接 #!MANAGED-CONFIG + Cache-Control: no-store
             │
             ▼ (HTTPS 自动托管同步，默认每 24 小时)
@@ -59,7 +59,7 @@ Surge Mac / iOS 家庭设备
 所有敏感信息**仅保存在 Cloudflare Workers Secrets**（切勿写入本仓库），路径：
 Cloudflare Dashboard → **Workers & Pages** → **surge-family-config** → **Settings** → **Variables and Secrets**。
 
-共 16 项 Secrets：
+共 18 项 Secrets：
 
 | Secret 名称 | 用途说明 |
 | :--- | :--- |
@@ -69,7 +69,9 @@ Cloudflare Dashboard → **Workers & Pages** → **surge-family-config** → **S
 | `US_RESIDENTIAL_PORT` | 住宅代理端口 |
 | `US_RESIDENTIAL_USER` | 住宅代理用户名 |
 | `US_RESIDENTIAL_PASS` | 住宅代理密码 |
-| `ALIYUN_VPN_IP` | 阿里云 IKEv2 VPN 网关入口公网 IP（本机 `aliyun-vpn-socks` 直连豁免防回环） |
+| `ALIYUN_VPN_IP` | 阿里云白名单跳板服务器公网 IP |
+| `ALIYUN_VPN_PORT` | 阿里云 `Shadowsocks-2022` 节点端口 |
+| `ALIYUN_VPN_PSK` | 阿里云 `Shadowsocks-2022`（`2022-blake3-aes-256-gcm`）32 字节 Base64 密钥 |
 | `ALIYUN_ECS_TEST_IP` | 阿里云测试服务器公网 IP（走 `阿里云服务器` 策略组） |
 | `ALIYUN_ECS_ASR_IP` | 阿里云录制转写服务器公网 IP（走 `阿里云服务器` 策略组） |
 | `ALIYUN_ECS_APP_IP` | 阿里云应用服务器公网 IP（走 `阿里云服务器` 策略组） |
