@@ -111,7 +111,7 @@ rm -f /tmp/secrets.json
 
 ## 各端敏感凭证（Cloudflare Secrets）清单
 
-### 1. Surge（`surge-family-config`，共 12 项）
+### 1. Surge（`surge-family-config`，共 16 项）
 
 | Secret 名称 | 用途 |
 | :--- | :--- |
@@ -121,6 +121,10 @@ rm -f /tmp/secrets.json
 | `US_RESIDENTIAL_PORT` | 住宅 socks5 落地节点端口 |
 | `US_RESIDENTIAL_USER` | 住宅 socks5 落地节点用户名 |
 | `US_RESIDENTIAL_PASS` | 住宅 socks5 落地节点密码 |
+| `ALIYUN_VPN_IP` | 阿里云 IKEv2 VPN 网关公网 IP（直连豁免防回环） |
+| `ALIYUN_ECS_TEST_IP` | 阿里云测试服务器公网 IP（走 `阿里云服务器` 策略组） |
+| `ALIYUN_ECS_ASR_IP` | 阿里云录制转写服务器公网 IP（走 `阿里云服务器` 策略组） |
+| `ALIYUN_ECS_APP_IP` | 阿里云应用服务器公网 IP（走 `阿里云服务器` 策略组） |
 | `SUB_PRIMARY` | 主力机场 Surge 远程订阅链接 |
 | `SUB_BACKUP` | 备用机场 Surge 远程订阅链接 |
 | `SUB_DISASTER` | 容灾机场 Surge 远程订阅链接 |

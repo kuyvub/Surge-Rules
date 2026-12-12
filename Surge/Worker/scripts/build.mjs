@@ -22,6 +22,10 @@ const EXPECTED_PLACEHOLDERS = {
   US_RESIDENTIAL_PORT: 1,
   US_RESIDENTIAL_USER: 1,
   US_RESIDENTIAL_PASS: 1,
+  ALIYUN_VPN_IP: 1,
+  ALIYUN_ECS_TEST_IP: 1,
+  ALIYUN_ECS_ASR_IP: 1,
+  ALIYUN_ECS_APP_IP: 1,
   SUB_PRIMARY: 1,
   SUB_BACKUP: 1,
   SUB_DISASTER: 1,
@@ -92,6 +96,9 @@ for (const rawLine of lines) {
   }
   if (/^(?:主力机场订阅|备用机场订阅|容灾机场订阅|兜底机场订阅)\s*=/.test(line) && !/policy-path=\{\{SUB_(?:PRIMARY|BACKUP|DISASTER|FALLBACK)\}\}/.test(line)) {
     fail("Potential secret leak detected (hardcoded subscription policy-path).");
+  }
+  if (/^IP-CIDR,\s*\d+\.\d+\.\d+\.\d+\/\d+,\s*阿里云服务器\b/.test(line)) {
+    fail("Potential secret leak detected (hardcoded Aliyun server IP).");
   }
 }
 
