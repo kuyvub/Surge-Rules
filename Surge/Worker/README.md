@@ -72,9 +72,9 @@ Cloudflare Dashboard → **Workers & Pages** → **surge-family-config** → **S
 | `ALIYUN_VPN_IP` | 阿里云白名单跳板服务器公网 IP |
 | `ALIYUN_VPN_PORT` | 阿里云 `Shadowsocks-2022` 节点端口 |
 | `ALIYUN_VPN_PSK` | 阿里云 `Shadowsocks-2022`（`2022-blake3-aes-256-gcm`）32 字节 Base64 密钥 |
-| `ALIYUN_ECS_TEST_IP` | 阿里云测试服务器公网 IP（走 `阿里云服务器` 策略组） |
-| `ALIYUN_ECS_ASR_IP` | 阿里云录制转写服务器公网 IP（走 `阿里云服务器` 策略组） |
-| `ALIYUN_ECS_APP_IP` | 阿里云应用服务器公网 IP（走 `阿里云服务器` 策略组） |
+| `ALIYUN_ECS_TEST_IP` | 阿里云测试服务器公网 IP（走 `AliCloud` 策略组） |
+| `ALIYUN_ECS_ASR_IP` | 阿里云录制转写服务器公网 IP（走 `AliCloud` 策略组） |
+| `ALIYUN_ECS_APP_IP` | 阿里云应用服务器公网 IP（走 `AliCloud` 策略组） |
 | `SUB_PRIMARY` | 主力机场 Surge 远程订阅链接 |
 | `SUB_BACKUP` | 备用机场 Surge 远程订阅链接 |
 | `SUB_DISASTER` | 容灾机场 Surge 远程订阅链接 |
