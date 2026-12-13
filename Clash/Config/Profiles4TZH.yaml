@@ -429,6 +429,7 @@ proxy-groups:
 
   - name: Claude
     type: select
+    default-selected: TW-fixed
     proxies:
       - AI
       - 全球加速
@@ -501,6 +502,7 @@ proxy-groups:
 
   - name: YouTube
     type: select
+    default-selected: 新加坡节点
     proxies:
       - 国外媒体
       - 全球加速
