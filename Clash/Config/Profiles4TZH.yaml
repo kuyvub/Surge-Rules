@@ -28,6 +28,14 @@ proxy-providers:
 
 proxies:
 
+# 住宅 SOCKS5 可选字段（当前配置未启用住宅落地）
+# - name: 住宅 SOCKS5
+#   type: socks5
+#   server: "@@TZH_RESIDENTIAL_IP@@"
+#   port: "@@TZH_RESIDENTIAL_PORT@@"
+#   username: "@@TZH_RESIDENTIAL_USERNAME@@"
+#   password: "@@TZH_RESIDENTIAL_PASSWORD@@"
+
 mixed-port: 7890
 allow-lan: true
 ipv6: true
