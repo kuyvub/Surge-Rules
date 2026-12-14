@@ -1,12 +1,12 @@
 # KUYVUB Clash 自部署与 GitHub Actions 自动发布
 
-**KUYVUB 原订阅链接格式**
+**KUYVUB 订阅链接格式**
 
 ```text
-https://mihomo-2yaml.kuyvub.workers.dev/s/<订阅ID>
+https://profiles4kuyvub.kuyvub.workers.dev/s/<订阅ID>
 ```
 
-这份笔记记录 `kuyvub/Surge-Rules` 的 KUYVUB Clash/Mihomo 生产订阅。日常在本地修改 `Clash/Config/Profiles4KUYVUB.yaml`，推送到 `main`，GitHub Actions 会把配置发布到 Cloudflare Worker。FLClash 和 Clash Verge 更新原订阅即可。
+这份笔记记录 `kuyvub/Surge-Rules` 的 KUYVUB Clash/Mihomo 生产订阅。日常在本地修改 `Clash/Config/Profiles4KUYVUB.yaml`，推送到 `main`，GitHub Actions 会把配置发布到 `profiles4kuyvub` Worker。旧域名 `mihomo-2yaml.kuyvub.workers.dev` 通过 service binding 转发到同一个 Worker，FLClash 和 Clash Verge 已有的订阅可以继续刷新。
 
 ## 1. 发布链路和文件位置
 
@@ -18,7 +18,8 @@ https://mihomo-2yaml.kuyvub.workers.dev/s/<订阅ID>
 | `Clash/Icons/*.png` | 策略组用的公开 PNG。YAML 通过 GitHub Raw 引用 |
 | `.github/workflows/deploy-clash.yml` | 工作流 `Deploy KUYVUB Clash config` |
 | `clash-production` | GitHub 生产环境，仅从 `main` 发布 |
-| `mihomo-2yaml` | Cloudflare Workers & Pages 里的生产 Worker |
+| `profiles4kuyvub` | Cloudflare Workers & Pages 里的生产 Worker |
+| `mihomo-2yaml` | 旧域名的转发 Worker，通过 `KUYVUB_WORKER` 绑定访问生产 Worker |
 | `SUBS` | Worker 的 Workers KV 绑定变量，指向保存托管记录的 KV 命名空间 |
 
 仓库和工作流入口见 [Surge-Rules](https://github.com/kuyvub/Surge-Rules) · [KUYVUB YAML](https://github.com/kuyvub/Surge-Rules/blob/main/Clash/Config/Profiles4KUYVUB.yaml) · [发布工作流](https://github.com/kuyvub/Surge-Rules/blob/main/.github/workflows/deploy-clash.yml) · [运行记录](https://github.com/kuyvub/Surge-Rules/actions/workflows/deploy-clash.yml)。
@@ -27,7 +28,7 @@ GitHub Actions 先校验 YAML 和凭证占位符，再调用 Worker 的 `PUT /ci
 
 ## 2. 第一次配置或恢复生产 Worker
 
-1. 打开 Cloudflare → **Workers & Pages** → **mihomo-2yaml**，核对生产域名为 `mihomo-2yaml.kuyvub.workers.dev`。
+1. 打开 Cloudflare → **Workers & Pages** → **profiles4kuyvub**，核对生产域名为 `profiles4kuyvub.kuyvub.workers.dev`。
 2. 在 Worker 的 **Bindings** 核对类型为 **KV Namespace**、变量名为 `SUBS`。恢复原链接时，选回原来的 KV 命名空间。KV 里原订阅 ID 对应的记录应含 `managedProfile: "kuyvub-v1"` 和 `baseYaml`。
 3. 在 **Settings → Variables and Secrets** 设置下表中的绑定。修改后确认保存到了生产 Worker。
 4. 需要重建时，按 [Worker 重建指南](Worker/README.md) 部署仓库中的源码。它提供 `/s/<订阅ID>` 和 `/ci/kuyvub/publish`。部署时填入原订阅 ID 的 SHA-256 绑定 `KUYVUB_PROFILE_HASH`，并设置 `SUBSCRIPTION_ALLOWED_HOSTS`，让 Worker 能安全拉取备用源。
@@ -82,9 +83,9 @@ git push origin main
 - 更换机场订阅或住宅凭证时，直接在生产 Worker 的 **Variables and Secrets** 改对应值。Worker 在响应订阅请求时读取新值。同一个 `/s/` 链接可以继续用。
 - 有需要可以手动重发当前 `main`。命令是 `gh workflow run deploy-clash.yml --repo kuyvub/Surge-Rules --ref main`。网页版本在 [Actions 运行记录](https://github.com/kuyvub/Surge-Rules/actions/workflows/deploy-clash.yml)。
 
-## 5. 到哪里看原订阅链接
+## 5. 到哪里看订阅链接
 
-原订阅格式为 `https://mihomo-2yaml.kuyvub.workers.dev/s/<原订阅ID>`。Cloudflare 面板的 Worker 域名是访问入口。完整链接从 FLClash 或 Clash Verge 的现有订阅记录复制，也可在 Obsidian 的 个人 Obsidian 笔记《Limbopro2Yaml Mihomo 内核订阅转换》 找 KUYVUB 那条私有记录。
+新订阅入口为 `https://profiles4kuyvub.kuyvub.workers.dev/s/<原订阅ID>`。订阅 ID 沿用现有记录。完整链接从 FLClash 或 Clash Verge 的现有订阅记录复制，也可在 Obsidian 的 个人 Obsidian 笔记《Limbopro2Yaml Mihomo 内核订阅转换》 找 KUYVUB 那条私有记录。
 
 在工作流里看到成功后，保留客户端里的原 URL，点击订阅的 **更新**。生成或导入新 URL 会建立另一条客户端记录。日常发布是更新原 KV 记录，所以无需为新配置重新创建订阅。
 
@@ -101,7 +102,7 @@ git push origin main
   trap 'rm -rf "$tmp_dir"' EXIT
   read -rsp '粘贴原订阅链接：' sub_url
   printf '\n'
-  [[ "$sub_url" =~ ^https://mihomo-2yaml\.kuyvub\.workers\.dev/s/[0-9a-f]{32}$ ]] || exit 1
+  [[ "$sub_url" =~ ^https://(profiles4kuyvub|mihomo-2yaml)\.kuyvub\.workers\.dev/s/[0-9a-f]{32}$ ]] || exit 1
   printf 'url = "%s"\n' "$sub_url" |
     curl -q --config - --fail --silent --show-error --max-time 20 \
       --user-agent 'Mihomo' --output "$tmp_dir/live.yaml" || exit 1
@@ -142,7 +143,7 @@ Worker 根地址返回 HTTP 200，但用 Mihomo、FLClash 和 Clash Verge 的客
 ### 按原 ID 恢复订阅
 
 1. 从客户端保存的原链接或 Obsidian 私有记录取出 `/s/` 后的原 ID。保留客户端的原 URL。
-2. 到 Cloudflare → **Workers & Pages** → **mihomo-2yaml** → **Settings → Bindings**，顺着 `SUBS` 的绑定进入 `CONFIG_KV`，用完整原 ID 搜索。只有记录确实缺失时才添加。
+2. 到 Cloudflare → **Workers & Pages** → **profiles4kuyvub** → **Settings → Bindings**，顺着 `SUBS` 的绑定进入 `CONFIG_KV`，用完整原 ID 搜索。只有记录确实缺失时才添加。
 3. 用 GitHub `main` 上的生产 YAML 生成 KV 值。以下命令在 `Surge-Rules` 仓库根目录执行，将结果写到本机临时文件：
 
    ```bash

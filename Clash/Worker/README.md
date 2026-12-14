@@ -1,6 +1,6 @@
 # Clash Worker 重建指南
 
-这里保存 KUYVUB 的 Worker 源码，可用于 Cloudflare 控制台或 Wrangler 部署。源码已内置 YAML 解析依赖，包含 `/s/<订阅ID>` 下载、`/ci/kuyvub/publish` 发布和 2yaml 防误删功能。生产配置的日常更新仍由现有 GitHub Actions 处理。[Worker 源码](src/index.mjs) · [自动发布与恢复流程](../README.md)
+这里保存 KUYVUB 生产 Worker `profiles4kuyvub` 的源码，可用于 Cloudflare 控制台或 Wrangler 部署。源码已内置 YAML 解析依赖，包含 `/s/<订阅ID>` 下载、`/ci/kuyvub/publish` 发布和 2yaml 防误删功能。生产配置的日常更新由 GitHub Actions 处理。[Worker 源码](src/index.mjs) · [自动发布与恢复流程](../README.md)
 
 ## 1. 部署 Worker 并绑定 KV
 
@@ -8,6 +8,8 @@
 - **Wrangler** 可把 [wrangler.toml.example](wrangler.toml.example) 复制成 `wrangler.local.toml`，填写 Worker 名称与 KV 命名空间 ID。从 `Clash/Worker` 执行 `npx wrangler deploy --config wrangler.local.toml --keep-vars`。部署完成后在控制台配置 Secrets。[Wrangler 文档](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)
 
 要保留旧订阅，沿用原 Worker 域名、原订阅 ID 和原 KV。若恢复到新 KV 命名空间，先绑定新命名空间，再按第 3 步补回原 ID 对应的记录。
+
+旧域名 `mihomo-2yaml.kuyvub.workers.dev` 由 [转发 Worker](legacy/) 保留订阅兼容。重建时先确认 `profiles4kuyvub` 正常运行，再为 `mihomo-2yaml` 部署 [转发模块](legacy/index.mjs)，按 [配置](legacy/cloudflare.config.ts) 添加指向 `profiles4kuyvub` 的 `KUYVUB_WORKER` service binding，并启用 `workers.dev`。
 
 ## 2. 设置 Workers Secrets
 

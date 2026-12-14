@@ -63,5 +63,5 @@ jobs:
             --header 'Content-Type: application/json' \
             --data-binary "@$RUNNER_TEMP/kuyvub-kv.json" \
             --output "$RUNNER_TEMP/kuyvub-kv-response.json" \
-            'https://mihomo-2yaml.kuyvub.workers.dev/ci/kuyvub/publish'
+            'https://profiles4kuyvub.kuyvub.workers.dev/ci/kuyvub/publish'
           jq -e '.success == true' "$RUNNER_TEMP/kuyvub-kv-response.json" > /dev/null
