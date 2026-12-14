@@ -78,11 +78,16 @@ for (const marker of foundMarkers) {
   }
 }
 
-// 5. Guard against accidental secret leaks in public template (line-by-line, no regex backtracking).
+// 5. Guard against accidental secret leaks and DNS-leak rule regressions.
 const lines = content.split(/\r?\n/);
-for (const rawLine of lines) {
-  const line = rawLine.trim();
+let currentSection = "";
+for (let i = 0; i < lines.length; i++) {
+  const line = lines[i].trim();
   if (!line || line.startsWith("#")) continue;
+  if (/^\[.+\]$/.test(line)) {
+    currentSection = line;
+    continue;
+  }
 
   if (/^ca-p12\s*=/.test(line) && line !== "ca-p12 = {{CA_P12}}") {
     fail("Potential secret leak detected (hardcoded ca-p12).");
@@ -104,6 +109,21 @@ for (const rawLine of lines) {
   }
   if (/^IP-CIDR,\s*\d+\.\d+\.\d+\.\d+\/\d+,\s*AliCloud\b/.test(line)) {
     fail("Potential secret leak detected (hardcoded Aliyun server IP).");
+  }
+
+  // Enforce no-resolve on all IP/GEOIP/RULE-SET rules (including inner sub-rules of AND/OR/NOT) to prevent DNS leaks.
+  if (currentSection === "[Rule]") {
+    if (/^(?:IP-CIDR|IP-CIDR6|IP-ASN|GEOIP|RULE-SET),/.test(line) && !/(?:^|,)no-resolve(?:,|$)/.test(line)) {
+      fail(`DNS leak risk at line ${i + 1}: IP/GEOIP/RULE-SET rule missing no-resolve -> ${line}`);
+    }
+    if (/^(?:AND|OR|NOT),/.test(line)) {
+      const subRules = line.match(/\((?:IP-CIDR|IP-CIDR6|IP-ASN|GEOIP),[^)]+\)/g) || [];
+      for (const sub of subRules) {
+        if (!/,\s*no-resolve\)$/.test(sub)) {
+          fail(`DNS leak risk at line ${i + 1}: logical sub-rule ${sub} must place no-resolve inside its inner parentheses!`);
+        }
+      }
+    }
   }
 }
 
