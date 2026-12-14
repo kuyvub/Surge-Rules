@@ -1,0 +1,76 @@
+name: Deploy TZH Clash config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Clash/Config/Profiles4TZH.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-tzh-clash
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: tzh-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Queued runs publish the current main profile when they start.
+          ref: main
+          persist-credentials: false
+
+      - name: Validate TZH template
+        run: |
+          ruby -ryaml <<'RUBY'
+          template = File.read('Clash/Config/Profiles4TZH.yaml')
+          profile = YAML.safe_load(template, aliases: false)
+          providers = profile.fetch('proxy-providers')
+          expected_urls = {
+            '主力机场' => '@@TZH_MAIN_SUBSCRIPTION_URL@@',
+            '备用机场' => '@@TZH_BACKUP_SUBSCRIPTION_URL@@'
+          }
+          abort 'Unexpected TZH proxy providers' unless providers.keys.sort == expected_urls.keys.sort
+          expected_urls.each do |name, marker|
+            provider = providers.fetch(name)
+            unless provider.fetch('url') == marker && template.scan(marker).size == 1
+              abort "Missing or duplicate TZH placeholder for #{name}"
+            end
+            abort "TZH provider #{name} must refresh via DIRECT" unless provider.fetch('proxy') == 'DIRECT'
+          end
+          abort 'Unexpected static proxy credentials' unless Array(profile['proxies']).empty?
+          abort 'Unexpected profile credential' if profile.key?('secret') || profile.key?('authentication')
+          %w[proxy-groups rules].each do |name|
+            value = profile.fetch(name)
+            abort "Invalid or empty TZH #{name}" unless value.is_a?(Array) && !value.empty?
+          end
+          RUBY
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install Cloudflare CLI
+        run: npm install --global cf@0.15.0
+
+      - name: Publish TZH template to Cloudflare KV
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.TZH_CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.TZH_CLOUDFLARE_API_TOKEN }}
+          TZH_KV_NAMESPACE_ID: ${{ vars.TZH_KV_NAMESPACE_ID }}
+          CF_SEND_TELEMETRY: 'false'
+        run: |
+          if [[ ! $CLOUDFLARE_ACCOUNT_ID =~ ^[0-9a-f]{32}$ || ! $TZH_KV_NAMESPACE_ID =~ ^[0-9a-f]{32}$ || -z $CLOUDFLARE_API_TOKEN ]]; then
+            printf 'Missing or invalid TZH Cloudflare publish settings\n' >&2
+            exit 1
+          fi
+          cf kv keys update profile.template.yaml \
+            --namespace-id "$TZH_KV_NAMESPACE_ID" \
+            --file Clash/Config/Profiles4TZH.yaml
