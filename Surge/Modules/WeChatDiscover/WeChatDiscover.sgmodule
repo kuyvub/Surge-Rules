@@ -1,0 +1,10 @@
+#!name=微信发现页控制
+#!desc=Mac 微信 4.2.1，配合“微信发现页助手”使用。按行遮挡，保留原位置。停用模块会恢复全部显示。
+#!system=mac
+#!category=KUYVUB
+#!arguments=hideMoments:false,hideChannels:false,hideSearch:false,hideGames:false,hideMiniPrograms:false
+#!arguments-desc=true 隐藏，false 显示。修改后保存。\nhideMoments  朋友圈\nhideChannels  视频号\nhideSearch  搜一搜\nhideGames  游戏\nhideMiniPrograms  小程序
+
+[Rule]
+# 助手仅用 surge-cli rule match 模拟匹配保留域名，读取本行五个开关。不会发起网络请求。
+OR,((DOMAIN,discover.wechat-toggle.invalid), (DOMAIN,wxmask-{{{hideMoments}}}-{{{hideChannels}}}-{{{hideSearch}}}-{{{hideGames}}}-{{{hideMiniPrograms}}}.wechat-toggle.invalid)),REJECT
