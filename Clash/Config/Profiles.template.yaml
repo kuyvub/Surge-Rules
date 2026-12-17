@@ -12,7 +12,7 @@ proxy-providers:
     proxy: DIRECT
     url: "@@KUYVUB_MAIN_SUBSCRIPTION_URL@@"
     path: ./proxy_providers/main_airport.yaml
-    interval: 3600
+    interval: 86400
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -24,7 +24,7 @@ proxy-providers:
     proxy: DIRECT
     url: "@@KUYVUB_BACKUP_SUBSCRIPTION_URL@@"
     path: ./proxy_providers/backup_airport.yaml
-    interval: 3600
+    interval: 86400
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
