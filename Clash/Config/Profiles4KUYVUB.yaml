@@ -449,7 +449,7 @@ rule-providers:
 
 # --- 策略组定义 ---
 proxy-groups:
-  # 1. Proxy、未知流量兜底与 Fallback
+  # 按 Surge 中对应服务的顺序排列，保留 Clash 独有策略组。
   - name: Proxy
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Global.png?v=small1
     type: select
@@ -494,7 +494,43 @@ proxy-groups:
     exclude-filter: "^住宅 SOCKS5$"
     empty-fallback: REJECT
 
-  # 2. AI 总分组与独立平台
+  - name: GlobalMedia
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ForeignMedia.png?v=small1
+    type: select
+    default-selected: 美国节点
+    proxies:
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - US-fixed
+      - TW-fixed
+      - JP-fixed
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+
+  - name: 住宅落地
+    type: select
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/United_States_Map.png?v=small1
+    use:
+      - 住宅落地节点
+
+  - name: 住宅前置
+    type: select
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Earth.png?v=small1
+    default-selected: 美国节点
+    proxies:
+      - Proxy
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+
   - name: AI
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Anthropic.png?v=small1
     type: select
@@ -634,29 +670,8 @@ proxy-groups:
       - 主力机场
       - 备用机场
 
-  # 3. GlobalMedia及流媒体子分组
-  - name: GlobalMedia
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ForeignMedia.png?v=small1
-    type: select
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - US-fixed
-      - TW-fixed
-      - JP-fixed
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-
-  - name: YouTube
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/YouTube.png?v=small1
+  - name: Spotify
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Spotify.png?v=small1
     type: select
     default-selected: 美国节点
     proxies:
@@ -678,6 +693,27 @@ proxy-groups:
 
   - name: TikTok
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/TikTok.png?v=small1
+    type: select
+    default-selected: 美国节点
+    proxies:
+      - Proxy
+      - Fallback
+      - GlobalMedia
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - US-fixed
+      - TW-fixed
+      - JP-fixed
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+
+  - name: YouTube
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/YouTube.png?v=small1
     type: select
     default-selected: 美国节点
     proxies:
@@ -765,46 +801,61 @@ proxy-groups:
     - 备用机场
     - DIRECT
 
-  - name: Spotify
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Spotify.png?v=small1
+  - name: Cloudflare
     type: select
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Cloudflare.png?v=small1
     default-selected: 美国节点
     proxies:
       - Proxy
       - Fallback
-      - GlobalMedia
       - 美国节点
       - 住宅落地
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - US-fixed
-      - TW-fixed
-      - JP-fixed
       - TLS
       - Hybrid
       - 主力机场
       - 备用机场
 
-  - name: Telegram
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Telegram.png?v=small1
+  - name: Oracle
+    type: select
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Oracle.png?v=small1
+    default-selected: 美国节点
+    proxies:
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Google
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Google.png?v=small1
     type: select
     default-selected: 美国节点
     proxies:
-    - Proxy
-    - Fallback
-    - 美国节点
-    - 住宅落地
-    - 台湾节点
-    - 新加坡节点
-    - 日本节点
-    - TLS
-    - Hybrid
-    - 主力机场
-    - 备用机场
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
 
-  - name: PayPal
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/PayPal.png?v=small1
+  - name: Google Voice
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GoogleVoice.png?v=small1
     type: select
     default-selected: 美国节点
     proxies:
@@ -839,6 +890,38 @@ proxy-groups:
       - 备用机场
       - DIRECT
 
+  - name: Apple
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Apple.png?v=small1
+    type: select
+    default-selected: DIRECT
+    proxies:
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - DIRECT
+
+  - name: Microsoft
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Microsoft.png?v=small1
+    type: select
+    default-selected: DIRECT
+    proxies:
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - DIRECT
+
   - name: Amazon
     type: select
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Amazon.png?v=small1
@@ -857,6 +940,40 @@ proxy-groups:
       - 主力机场
       - 备用机场
       - DIRECT
+
+  - name: Adobe
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Adobe.png?v=small1
+    type: select
+    default-selected: REJECT
+    proxies:
+      - Proxy
+      - Fallback
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - DIRECT
+      - REJECT
+
+  - name: PayPal
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/PayPal.png?v=small1
+    type: select
+    default-selected: 美国节点
+    proxies:
+    - Proxy
+    - Fallback
+    - 美国节点
+    - 住宅落地
+    - 台湾节点
+    - 新加坡节点
+    - 日本节点
+    - TLS
+    - Hybrid
+    - 主力机场
+    - 备用机场
 
   - name: Wise
     type: select
@@ -933,6 +1050,23 @@ proxy-groups:
       - 主力机场
       - 备用机场
       - DIRECT
+
+  - name: Telegram
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Telegram.png?v=small1
+    type: select
+    default-selected: 美国节点
+    proxies:
+    - Proxy
+    - Fallback
+    - 美国节点
+    - 住宅落地
+    - 台湾节点
+    - 新加坡节点
+    - 日本节点
+    - TLS
+    - Hybrid
+    - 主力机场
+    - 备用机场
 
   - name: Discord
     type: select
@@ -1137,127 +1271,12 @@ proxy-groups:
       - 备用机场
       - DIRECT
 
-  # 4. 科技服务（Apple / 微软默认直连，Adobe 默认拒绝）
-  - name: Apple
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Apple.png?v=small1
+  - name: 国内网站
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/China_Map.png?v=small1
     type: select
-    default-selected: DIRECT
     proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
       - DIRECT
 
-  - name: Microsoft
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Microsoft.png?v=small1
-    type: select
-    default-selected: DIRECT
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
-      - DIRECT
-
-  - name: Google
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Google.png?v=small1
-    type: select
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-      - DIRECT
-
-  - name: Google Voice
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GoogleVoice.png?v=small1
-    type: select
-    default-selected: 美国节点
-    proxies:
-    - Proxy
-    - Fallback
-    - 美国节点
-    - 住宅落地
-    - 台湾节点
-    - 新加坡节点
-    - 日本节点
-    - TLS
-    - Hybrid
-    - 主力机场
-    - 备用机场
-
-  - name: Cloudflare
-    type: select
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Cloudflare.png?v=small1
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-
-  - name: Oracle
-    type: select
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Oracle.png?v=small1
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-      - DIRECT
-
-  - name: Adobe
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Adobe.png?v=small1
-    type: select
-    default-selected: REJECT
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - TLS
-      - Hybrid
-      - DIRECT
-      - REJECT
-
-  # 6. 广告拦截与国内网站
   - name: 广告拦截
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Advertising.png?v=small1
     type: select
@@ -1266,13 +1285,6 @@ proxy-groups:
       - Fallback
       - DIRECT
 
-  - name: 国内网站
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/China_Map.png?v=small1
-    type: select
-    proxies:
-      - DIRECT
-
-  # 7. 主力机场与备用机场（无 Fallback，含各地区子分组与全节点）
   - name: 主力机场
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GLaDOS.png?v=small1
     type: select
@@ -1292,76 +1304,6 @@ proxy-groups:
     use:
       - 备用订阅
 
-  - name: 住宅落地
-    type: select
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/United_States_Map.png?v=small1
-    use:
-      - 住宅落地节点
-
-  # 住宅 SOCKS5 在客户端使用此组选择前置。
-  - name: 住宅前置
-    type: select
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Earth.png?v=small1
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - 美国节点
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-
-  # 固定出口
-  - name: US-fixed
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-1.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [主力订阅, 备用订阅]
-    filter: "(?i)(^|[^a-z0-9])US[-_ ]Fixed($|[^a-z0-9])"
-    empty-fallback: REJECT
-
-  - name: TW-fixed
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [主力订阅, 备用订阅]
-    filter: "(?i)(^|[^a-z0-9])TW[-_ ]Fixed($|[^a-z0-9])"
-    empty-fallback: REJECT
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png?v=small1
-
-  - name: JP-fixed
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-1.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [主力订阅, 备用订阅]
-    filter: "(?i)(^|[^a-z0-9])JP[-_ ]Fixed($|[^a-z0-9])"
-    empty-fallback: REJECT
-
-  - name: TLS
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Loon.png?v=small1
-    use: [主力订阅]
-    filter: "(?i)^TLS[-_ ]"
-    empty-fallback: REJECT
-
-  - name: Hybrid
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Surge.png?v=small1
-    use: [主力订阅]
-    filter: "(?i)^(Fast|Balancer|Download)[-_ ]"
-    empty-fallback: REJECT
-
-  # 8. 地区节点按主力、备用顺序自动切换
   - name: 美国节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-1.png?v=small1
     type: fallback
@@ -1479,7 +1421,56 @@ proxy-groups:
     filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
-  # 10. 各机场按地区筛选并按节点顺序自动切换
+  - name: US-fixed
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-1.png?v=small1
+    type: fallback
+    interval: 3600
+    lazy: true
+    url: https://www.gstatic.com/generate_204
+    use: [主力订阅, 备用订阅]
+    filter: "(?i)(^|[^a-z0-9])US[-_ ]Fixed($|[^a-z0-9])"
+    empty-fallback: REJECT
+
+  - name: TW-fixed
+    type: fallback
+    interval: 3600
+    lazy: true
+    url: https://www.gstatic.com/generate_204
+    use: [主力订阅, 备用订阅]
+    filter: "(?i)(^|[^a-z0-9])TW[-_ ]Fixed($|[^a-z0-9])"
+    empty-fallback: REJECT
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png?v=small1
+
+  - name: JP-fixed
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-1.png?v=small1
+    type: fallback
+    interval: 3600
+    lazy: true
+    url: https://www.gstatic.com/generate_204
+    use: [主力订阅, 备用订阅]
+    filter: "(?i)(^|[^a-z0-9])JP[-_ ]Fixed($|[^a-z0-9])"
+    empty-fallback: REJECT
+
+  - name: TLS
+    type: fallback
+    interval: 3600
+    lazy: true
+    url: https://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Loon.png?v=small1
+    use: [主力订阅]
+    filter: "(?i)^TLS[-_ ]"
+    empty-fallback: REJECT
+
+  - name: Hybrid
+    type: fallback
+    interval: 3600
+    lazy: true
+    url: https://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Surge.png?v=small1
+    use: [主力订阅]
+    filter: "(?i)^(Fast|Balancer|Download)[-_ ]"
+    empty-fallback: REJECT
+
   - name: 主力美国节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-2.png?v=small1
     type: fallback
