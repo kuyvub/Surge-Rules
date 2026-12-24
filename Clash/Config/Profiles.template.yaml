@@ -145,6 +145,20 @@ tun:
 
 # --- 规则集定义（沿用 Profiles4limbo.yaml，已保留广告拦截并补齐 instagram） ---
 rule-providers:
+  stun:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/STUN/STUN.list
+    path: ./ruleset/stun.list
+  speedtest:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Speedtest/Speedtest.list
+    path: ./ruleset/speedtest.list
   spark:
     type: http
     behavior: classical
@@ -1008,6 +1022,121 @@ proxy-groups:
     - 备用机场
     - DIRECT
 
+  - name: IP Check
+    type: select
+    default-selected: 住宅落地
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/IPCheck.png?v=small1
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: WebRTC
+    type: select
+    default-selected: REJECT
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/WebRTC.png?v=small1
+    proxies:
+      - REJECT
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Dev SSH
+    type: select
+    default-selected: Proxy
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/DevSSH.png?v=small1
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Remote Desktop
+    type: select
+    default-selected: Proxy
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/RemoteDesktop.png?v=small1
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Glados
+    type: select
+    default-selected: 住宅落地
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GLaDOS.png?v=small1
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: DNSHE
+    type: select
+    default-selected: 美国节点
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/DNSHE.png?v=small1
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
   # 4. 科技服务（Apple / 微软默认直连，Adobe 默认拒绝）
   - name: Apple
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Apple.png?v=small1
@@ -1403,10 +1532,82 @@ proxy-groups:
 
 # --- 路由规则 ---
 rules:
+  - AND,((OR,((DST-PORT,22),(DST-PORT,3389),(DST-PORT,5900-5906))),(OR,((IP-CIDR,127.0.0.0/8,no-resolve),(IP-CIDR,10.0.0.0/8,no-resolve),(IP-CIDR,172.16.0.0/12,no-resolve),(IP-CIDR,192.168.0.0/16,no-resolve),(IP-CIDR,169.254.0.0/16,no-resolve)))),DIRECT
   # 拦截常见 STUN/TURN 请求，以及浏览器的其他 UDP（DNS 仍由 TUN 接管）。
-  - "DOMAIN-REGEX,(?i)(^|\\.)(stun|turn|turns)[0-9]*([.-]|$),REJECT"
-  - "DST-PORT,3478-3481/5349/19302-19309,REJECT"
+  - "DOMAIN-REGEX,(?i)(^|\\.)(stun|turn|turns)[0-9]*([.-]|$),WebRTC"
+  - "DST-PORT,3478-3481/5349/19302-19309,WebRTC"
   - "AND,((NETWORK,UDP),(PROCESS-NAME-REGEX,(?i)^(Google Chrome.*|chrome(\\.exe)?|chromium(-browser)?|Safari( Technology Preview)?|com\\.apple\\.WebKit\\.Networking|WebKitNetworkProcess|firefox(\\.exe|-bin)?|FirefoxCP.*|Microsoft Edge.*|msedge(\\.exe)?|Brave Browser.*|brave(\\.exe|-browser)?|Vivaldi( Helper.*|\\.exe)?|Opera( Helper.*|[ _]GX|\\.exe)?|Arc( Helper.*|\\.exe)?|com\\.android\\.chrome|org\\.mozilla\\.firefox|com\\.brave\\.browser|com\\.microsoft\\.emmx)$),(DST-PORT,1-52/54-65535)),REJECT"
+
+  # 独立工具、远程连接和站点分流
+  - DST-PORT,22,Dev SSH
+  - DST-PORT,3389,Remote Desktop
+  - DST-PORT,5900-5906,Remote Desktop
+  - AND,((NETWORK,UDP),(RULE-SET,stun)),WebRTC
+  - RULE-SET,speedtest,IP Check
+  - DOMAIN-SUFFIX,dnshe.com,DNSHE
+  - DOMAIN-SUFFIX,us.ci,DNSHE
+  - DOMAIN-SUFFIX,cc.cd,DNSHE
+  - DOMAIN-SUFFIX,bot.cd,DNSHE
+  - DOMAIN-SUFFIX,new.tg,DNSHE
+  - DOMAIN-SUFFIX,ccwu.cc,DNSHE
+  - DOMAIN-SUFFIX,ddns.ge,DNSHE
+  - DOMAIN-SUFFIX,bbroot.com,DNSHE
+  - DOMAIN-SUFFIX,kz.ci,DNSHE
+  - DOMAIN-SUFFIX,xyz.ci,DNSHE
+  - DOMAIN-SUFFIX,pc.ci,DNSHE
+  - DOMAIN-SUFFIX,de5.net,DNSHE
+  - DOMAIN,www.cloudflare.com,IP Check
+  - DOMAIN,checkip.amazonaws.com,IP Check
+  - DOMAIN-SUFFIX,ipinfo.io,IP Check
+  - DOMAIN-SUFFIX,ip-api.com,IP Check
+  - DOMAIN-SUFFIX,ipapi.co,IP Check
+  - DOMAIN-SUFFIX,ipify.org,IP Check
+  - DOMAIN-SUFFIX,icanhazip.com,IP Check
+  - DOMAIN-SUFFIX,ifconfig.me,IP Check
+  - DOMAIN-SUFFIX,ifconfig.co,IP Check
+  - DOMAIN-SUFFIX,ipecho.net,IP Check
+  - DOMAIN-SUFFIX,myip.com,IP Check
+  - DOMAIN-SUFFIX,whatismyip.com,IP Check
+  - DOMAIN-SUFFIX,whatismyipaddress.com,IP Check
+  - DOMAIN-SUFFIX,whoer.net,IP Check
+  - DOMAIN-SUFFIX,ipleak.net,IP Check
+  - DOMAIN-SUFFIX,ipleak.org,IP Check
+  - DOMAIN-SUFFIX,ip.me,IP Check
+  - DOMAIN-SUFFIX,ip.sb,IP Check
+  - DOMAIN-SUFFIX,ip.gs,IP Check
+  - DOMAIN-SUFFIX,ip138.com,IP Check
+  - DOMAIN-SUFFIX,ipip.net,IP Check
+  - DOMAIN-SUFFIX,cip.cc,IP Check
+  - DOMAIN-SUFFIX,myip.la,IP Check
+  - DOMAIN-SUFFIX,ip.skk.moe,IP Check
+  - DOMAIN-SUFFIX,ip.tool.lu,IP Check
+  - DOMAIN-SUFFIX,dnsleaktest.com,IP Check
+  - DOMAIN-SUFFIX,dnsleak.com,IP Check
+  - DOMAIN-SUFFIX,browserleaks.com,IP Check
+  - DOMAIN-SUFFIX,bash.ws,IP Check
+  - DOMAIN-SUFFIX,webrtc-leak.glitch.me,IP Check
+  - DOMAIN-SUFFIX,ip2location.com,IP Check
+  - DOMAIN-SUFFIX,maxmind.com,IP Check
+  - DOMAIN-SUFFIX,geoiplookup.net,IP Check
+  - DOMAIN-SUFFIX,db-ip.com,IP Check
+  - DOMAIN-SUFFIX,ipgeolocation.io,IP Check
+  - DOMAIN-SUFFIX,ipstack.com,IP Check
+  - DOMAIN-SUFFIX,ipdata.co,IP Check
+  - DOMAIN-SUFFIX,abstractapi.com,IP Check
+  - DOMAIN-SUFFIX,ip-score.com,IP Check
+  - DOMAIN-SUFFIX,speedof.me,IP Check
+  - DOMAIN-SUFFIX,glados.cloud,Glados
+  - DOMAIN-SUFFIX,glados.network,Glados
+  - DOMAIN-SUFFIX,glados.rocks,Glados
+  - DOMAIN-SUFFIX,glados.one,Glados
+  - DOMAIN-SUFFIX,glados.space,Glados
+  - DOMAIN-SUFFIX,glados.vip,Glados
+  - DOMAIN-SUFFIX,glados-facility.com,Glados
+  - DOMAIN-KEYWORD,whatismyip,IP Check
+  - DOMAIN-KEYWORD,myipaddress,IP Check
+  - DOMAIN-KEYWORD,ipleak,IP Check
+  - DOMAIN-KEYWORD,ipcheck,IP Check
+  - DOMAIN-KEYWORD,checkip,IP Check
 
   # 广告拦截
   - RULE-SET,adblock4limbo_surge,广告拦截
