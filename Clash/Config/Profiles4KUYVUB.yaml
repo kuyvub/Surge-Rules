@@ -934,6 +934,7 @@ proxy-groups:
       - Hybrid
       - 主力机场
       - 备用机场
+      - DIRECT
 
   - name: Adobe
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Adobe.png?v=small1
