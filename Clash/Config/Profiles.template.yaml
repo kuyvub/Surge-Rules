@@ -601,7 +601,7 @@ proxy-groups:
       - 备用机场
 
   - name: Hugging Face
-    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/openminds.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/openminds.png?v=20261224-1
     type: select
     default-selected: AI
     proxies:
@@ -808,7 +808,7 @@ proxy-groups:
 
   - name: SparkMail
     type: select
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spark.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/05icon/mail.png?v=20261224-1
     default-selected: 住宅落地
     proxies:
       - Proxy
@@ -827,7 +827,7 @@ proxy-groups:
 
   - name: Amazon
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/amazon.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/amazon.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -846,7 +846,7 @@ proxy-groups:
 
   - name: Wise
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/wise.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/wise.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -865,7 +865,7 @@ proxy-groups:
 
   - name: Crypto
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/bian.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/bian.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -884,7 +884,7 @@ proxy-groups:
 
   - name: Payments
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/stripe.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/stripe.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -903,7 +903,7 @@ proxy-groups:
 
   - name: WhatsApp
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/whatsapp(1).png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/whatsapp.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -922,7 +922,7 @@ proxy-groups:
 
   - name: Discord
     type: select
-    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/discord.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/discord.png?v=20261224-1
     default-selected: Proxy
     proxies:
       - Proxy
@@ -1095,7 +1095,7 @@ proxy-groups:
 
   - name: Oracle
     type: select
-    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Oracle.png
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Oracle.png?v=20261224-1
     default-selected: 美国节点
     proxies:
       - Proxy
