@@ -494,26 +494,6 @@ proxy-groups:
     exclude-filter: "^住宅 SOCKS5$"
     empty-fallback: REJECT
 
-  - name: GlobalMedia
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ForeignMedia.png?v=small1
-    type: select
-    default-selected: 美国节点
-    proxies:
-      - Proxy
-      - Fallback
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - US-fixed
-      - TW-fixed
-      - JP-fixed
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-
   - name: 住宅落地
     type: select
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/United_States_Map.png?v=small1
@@ -657,6 +637,26 @@ proxy-groups:
     proxies:
       - AI
       - Proxy
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - US-fixed
+      - TW-fixed
+      - JP-fixed
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+
+  - name: GlobalMedia
+    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/ForeignMedia.png?v=small1
+    type: select
+    default-selected: 美国节点
+    proxies:
+      - Proxy
+      - Fallback
       - 美国节点
       - 住宅落地
       - 台湾节点
