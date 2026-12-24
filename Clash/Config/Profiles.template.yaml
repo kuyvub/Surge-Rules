@@ -451,25 +451,6 @@ proxy-groups:
       - 主力机场
       - 备用机场
 
-  - name: Hugging Face
-    type: select
-    default-selected: AI
-    proxies:
-      - AI
-      - Proxy
-      - 美国节点
-      - 住宅落地
-      - 台湾节点
-      - 新加坡节点
-      - 日本节点
-      - US-fixed
-      - TW-fixed
-      - JP-fixed
-      - TLS
-      - Hybrid
-      - 主力机场
-      - 备用机场
-
   - name: Claude
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Claude.png?v=small1
     type: select
@@ -557,6 +538,26 @@ proxy-groups:
     proxies:
       - Proxy
       - AI
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - US-fixed
+      - TW-fixed
+      - JP-fixed
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+
+  - name: Hugging Face
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/openminds.png
+    type: select
+    default-selected: AI
+    proxies:
+      - AI
+      - Proxy
       - 美国节点
       - 住宅落地
       - 台湾节点
