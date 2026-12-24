@@ -451,6 +451,25 @@ proxy-groups:
       - 主力机场
       - 备用机场
 
+  - name: Hugging Face
+    type: select
+    default-selected: AI
+    proxies:
+      - AI
+      - Proxy
+      - 美国节点
+      - 住宅落地
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - US-fixed
+      - TW-fixed
+      - JP-fixed
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+
   - name: Claude
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Claude.png?v=small1
     type: select
@@ -1213,6 +1232,11 @@ rules:
   - DOMAIN-SUFFIX,x.ai,Grok
   - DOMAIN-SUFFIX,muse.ai,Muse
   - DOMAIN-SUFFIX,meta.ai,Muse
+  - GEOSITE,huggingface,Hugging Face
+  - DOMAIN-SUFFIX,huggingface.co,Hugging Face
+  - DOMAIN-SUFFIX,hf.co,Hugging Face
+  - DOMAIN-SUFFIX,hf.space,Hugging Face
+  - DOMAIN-SUFFIX,huggingface.tech,Hugging Face
   - GEOSITE,category-ai-!cn,AI
 
   # GlobalMedia与流媒体
