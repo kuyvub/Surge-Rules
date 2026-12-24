@@ -75,10 +75,10 @@ Cloudflare Dashboard → **Workers & Pages** → **surge-family-config** → **S
 | `ALIYUN_ECS_TEST_IP` | 阿里云测试服务器公网 IP（走 `AliCloud` 策略组） |
 | `ALIYUN_ECS_ASR_IP` | 阿里云录制转写服务器公网 IP（走 `AliCloud` 策略组） |
 | `ALIYUN_ECS_APP_IP` | 阿里云应用服务器公网 IP（走 `AliCloud` 策略组） |
-| `SUB_PRIMARY` | 主力机场 Surge 远程订阅链接 |
-| `SUB_BACKUP` | 备用机场 Surge 远程订阅链接 |
+| `SUB_PRIMARY` | 本机 Railgun，使用本地已有的 backup-airport 记录 |
+| `SUB_BACKUP` | 本机 GLaDOS，使用本地已有的 primary-airport 记录 |
 | `SUB_DISASTER` | 容灾机场 Surge 远程订阅链接 |
-| `SUB_FALLBACK` | 兜底机场 Surge 远程订阅链接（**注意必须是 Surge 格式，例如 `&surge`，不能填 `&clash`**） |
+| `FALLBACK_NODES` | 每行一个美国 Trojan 节点，只写代理定义，不带分区标题。节点变动后更新此 Secret。 |
 | `CA_PASSPHRASE` | `[MITM]` CA 根证书口令 |
 | `CA_P12` | `[MITM]` CA 根证书 PKCS#12 Base64 字符串（需在 5 KB 以内） |
 
@@ -164,5 +164,5 @@ https://<你的Worker域名或自定义域名>/Surge-Family.conf?token=<ACCESS_T
 | 访问返回 `500 Missing Cloudflare Secrets: ...` | 对应名称的 Secret 尚未在 Cloudflare 配置，或刚上传仍在几秒内的全球传播期，稍等刷新即可 |
 | GitHub Actions 构建失败 | 查看 Actions 日志：常见原因是模板中误填了明文密钥触发防泄密检查，或修改文件名未同步更新 `build.mjs` |
 | Surge 报错循环引用（Policy group loop） | 两个策略组互相包含（例如 `Proxy` 包含某空白国家组，而该国家组又回退到 `Proxy`）；空白国家组应回退到 `主力机场, REJECT` 而不是 `Proxy` |
-| 兜底订阅节点无法加载 | 确认 `SUB_FALLBACK` 返回的是 Surge 原生格式（如 `&surge`），而非 Clash YAML（`&clash`） |
+| 兜底节点无法加载 | 检查 `FALLBACK_NODES` 和美国节点名称筛选条件。 |
 | 国内直连更新 `*.workers.dev` 偶发超时 | 在 Cloudflare Worker 的 **Settings -> Domains & Routes** 绑定自己的自定义域名，替换托管链接中的域名即可 |
