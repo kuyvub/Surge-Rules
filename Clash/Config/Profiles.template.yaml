@@ -145,6 +145,48 @@ tun:
 
 # --- 规则集定义（沿用 Profiles4limbo.yaml，已保留广告拦截并补齐 instagram） ---
 rule-providers:
+  spark:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spark/Spark.list
+    path: ./ruleset/spark.list
+  amazon:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Amazon/Amazon.list
+    path: ./ruleset/amazon.list
+  crypto:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Crypto/Crypto.list
+    path: ./ruleset/crypto.list
+  stripe:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Stripe/Stripe.list
+    path: ./ruleset/stripe.list
+  whatsapp:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Whatsapp/Whatsapp.list
+    path: ./ruleset/whatsapp.list
+  discord:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Discord/Discord.list
+    path: ./ruleset/discord.list
   paypal:
     type: http
     behavior: classical
@@ -764,6 +806,139 @@ proxy-groups:
     - 主力机场
     - 备用机场
 
+  - name: SparkMail
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spark.png
+    default-selected: 住宅落地
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Amazon
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/amazon.png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Wise
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/wise.png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Crypto
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/bian.png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Payments
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/stripe.png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: WhatsApp
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/whatsapp(1).png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
+  - name: Discord
+    type: select
+    icon: https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/discord.png
+    default-selected: Proxy
+    proxies:
+      - Proxy
+      - 住宅落地
+      - US-fixed
+      - TW-fixed
+      - 美国节点
+      - 台湾节点
+      - 新加坡节点
+      - 日本节点
+      - TLS
+      - Hybrid
+      - 主力机场
+      - 备用机场
+      - DIRECT
+
   - name: Instagram
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Instagram.png?v=small1
     type: select
@@ -1239,6 +1414,23 @@ rules:
   - RULE-SET,easylistchina_surge,广告拦截
   - RULE-SET,easylist_surge,广告拦截
 
+  # 支付、金融和独立通信服务优先于通用规则
+  - RULE-SET,stripe,Payments
+  - DOMAIN-SUFFIX,braintreegateway.com,Payments
+  - DOMAIN-SUFFIX,braintreepayments.com,Payments
+  - DOMAIN-SUFFIX,getbraintree.com,Payments
+  - DOMAIN-SUFFIX,krakenjs.com,Payments
+  - DOMAIN-SUFFIX,venmo.com,Payments
+  - DOMAIN-SUFFIX,xoom.com,Payments
+  - DOMAIN-SUFFIX,link.com,Payments
+  - RULE-SET,crypto,Crypto
+  - DOMAIN-SUFFIX,wise.com,Wise
+  - DOMAIN-SUFFIX,transferwise.com,Wise
+  - DOMAIN-SUFFIX,sparkmailapp.com,SparkMail
+  - AND,((RULE-SET,spark),(OR,((DOMAIN-SUFFIX,smartmailcloud.com),(DOMAIN-SUFFIX,readdle.com),(PROCESS-NAME,Spark Desktop),(PROCESS-NAME,Spark Desktop Helper)))),SparkMail
+  - AND,((RULE-SET,whatsapp),(NOT,((OR,((DOMAIN-SUFFIX,bintray.com),(IP-CIDR,34.224.0.0/12),(IP-CIDR,54.242.0.0/15)))))),WhatsApp
+  - RULE-SET,discord,Discord
+
   # AI 平台独立分流
   - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
   - DOMAIN-SUFFIX,cloudflare.net,Cloudflare
@@ -1302,6 +1494,8 @@ rules:
   - RULE-SET,apple_service,Apple
   - RULE-SET,microsoft_service,Microsoft
   - RULE-SET,game,Game
+
+  - RULE-SET,amazon,Amazon
 
   # 国内网站直连
   - RULE-SET,local_rules,国内网站
