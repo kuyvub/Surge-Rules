@@ -397,8 +397,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - 主力机场
@@ -416,8 +414,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - DIRECT
@@ -447,7 +443,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -468,7 +463,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -489,7 +483,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -510,7 +503,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -531,7 +523,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -552,7 +543,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -574,8 +564,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -597,8 +585,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -620,8 +606,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -643,8 +627,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -666,8 +648,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - US-fixed
     - TW-fixed
     - JP-fixed
@@ -683,7 +663,6 @@ proxy-groups:
     proxies:
     - DIRECT
     - 台湾节点
-    - 香港节点
 
   - name: Game
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Steam.png?v=small1
@@ -697,8 +676,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -718,8 +695,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - US-fixed
       - TW-fixed
       - JP-fixed
@@ -740,8 +715,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -759,8 +732,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -778,8 +749,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - 主力机场
@@ -797,8 +766,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - 主力机场
@@ -816,8 +783,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -835,8 +800,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -856,8 +819,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - DIRECT
@@ -874,8 +835,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - DIRECT
@@ -892,8 +851,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - 主力机场
@@ -912,8 +869,6 @@ proxy-groups:
     - 台湾节点
     - 新加坡节点
     - 日本节点
-    - 韩国节点
-    - 香港节点
     - TLS
     - Hybrid
     - 主力机场
@@ -931,8 +886,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - 主力机场
@@ -950,8 +903,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
       - TLS
       - Hybrid
       - DIRECT
@@ -981,8 +932,6 @@ proxy-groups:
       - 主力台湾节点
       - 主力新加坡节点
       - 主力日本节点
-      - 主力韩国节点
-      - 主力香港节点
     use:
       - 主力订阅
 
@@ -991,11 +940,6 @@ proxy-groups:
     type: select
     proxies:
       - 备用美国节点
-      - 备用台湾节点
-      - 备用新加坡节点
-      - 备用日本节点
-      - 备用韩国节点
-      - 备用香港节点
     use:
       - 备用订阅
 
@@ -1016,8 +960,6 @@ proxy-groups:
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - 韩国节点
-      - 香港节点
 
   # 固定出口
   - name: US-fixed
@@ -1092,7 +1034,6 @@ proxy-groups:
     expected-status: 204
     proxies:
       - 主力台湾节点
-      - 备用台湾节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png?v=small1
 
   - name: 新加坡节点
@@ -1105,7 +1046,6 @@ proxy-groups:
     expected-status: 204
     proxies:
       - 主力新加坡节点
-      - 备用新加坡节点
 
   - name: 日本节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-1.png?v=small1
@@ -1117,33 +1057,7 @@ proxy-groups:
     expected-status: 204
     proxies:
       - 主力日本节点
-      - 备用日本节点
 
-  - name: 韩国节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea-1.png?v=small1
-    type: fallback
-    url: https://www.gstatic.com/generate_204
-    interval: 3600
-    lazy: true
-    timeout: 5000
-    expected-status: 204
-    proxies:
-      - 主力韩国节点
-      - 备用韩国节点
-
-  - name: 香港节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong-2.png?v=small1
-    type: fallback
-    url: https://www.gstatic.com/generate_204
-    interval: 3600
-    lazy: true
-    timeout: 5000
-    expected-status: 204
-    proxies:
-      - 主力香港节点
-      - 备用香港节点
-
-  # 9. 各地区自动 fallback（隐藏）
   - name: 美国-自动
     type: fallback
     hidden: true
@@ -1257,26 +1171,6 @@ proxy-groups:
     filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
     empty-fallback: REJECT
 
-  - name: 主力韩国节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea-2.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [主力订阅]
-    filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
-    empty-fallback: REJECT
-
-  - name: 主力香港节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong-3.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [主力订阅]
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
-    empty-fallback: REJECT
-
   - name: 备用美国节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US.png?v=small1
     type: fallback
@@ -1285,56 +1179,6 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     use: [备用订阅]
     filter: "(?i)(美国|美|USA|US|United States|🇺🇸)"
-    empty-fallback: REJECT
-
-  - name: 备用台湾节点
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [备用订阅]
-    filter: "(?i)(台湾|台|TW|Taiwan|TAIWAN|TaiWan|🇹🇼)"
-    empty-fallback: REJECT
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Taiwan.png?v=small1
-
-  - name: 备用新加坡节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Singapore-1.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [备用订阅]
-    filter: "(?i)(新加坡|狮城|坡|SG|Singapore|🇸🇬)"
-    empty-fallback: REJECT
-
-  - name: 备用日本节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-3.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [备用订阅]
-    filter: "(?i)(日本|日|JP|Japan|JPAN|🇯🇵)"
-    empty-fallback: REJECT
-
-  - name: 备用韩国节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Korea.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [备用订阅]
-    filter: "(?i)(韩国|韩|KR|Korea|🇰🇷)"
-    empty-fallback: REJECT
-
-  - name: 备用香港节点
-    icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/HongKong.png?v=small1
-    type: fallback
-    interval: 3600
-    lazy: true
-    url: https://www.gstatic.com/generate_204
-    use: [备用订阅]
-    filter: "(?i)(香港|🇭🇰|Hong[ _-]*Kong|(^|[^a-z])HKG?($|[^a-z]|IEPL|IPLC))"
     empty-fallback: REJECT
 
 # --- 路由规则 ---
