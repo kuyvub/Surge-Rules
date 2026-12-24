@@ -31,7 +31,7 @@ const EXPECTED_PLACEHOLDERS = {
   SUB_PRIMARY: 1,
   SUB_BACKUP: 1,
   SUB_DISASTER: 1,
-  FALLBACK_NODES: 1,
+  SUB_FALLBACK: 1,
   CA_PASSPHRASE: 1,
   CA_P12: 1,
 };
@@ -89,9 +89,6 @@ for (let i = 0; i < lines.length; i++) {
     continue;
   }
 
-  if (currentSection === "[Proxy]" && /=\s*trojan,/i.test(line)) {
-    fail("Do not commit private fallback nodes. Use the FALLBACK_NODES secret.");
-  }
   if (/^ca-p12\s*=/.test(line) && line !== "ca-p12 = {{CA_P12}}") {
     fail("Potential secret leak detected (hardcoded ca-p12).");
   }
@@ -107,7 +104,7 @@ for (let i = 0; i < lines.length; i++) {
   if (/^AliCloud-VPN\s*=/.test(line) && !/^AliCloud-VPN\s*=\s*ss,\s*\{\{ALIYUN_VPN_IP\}\},\s*\{\{ALIYUN_VPN_PORT\}\},\s*encrypt-method=2022-blake3-aes-256-gcm,\s*password=\{\{ALIYUN_VPN_PSK\}\},/.test(line)) {
     fail("Potential secret leak detected (hardcoded Aliyun VPN credentials).");
   }
-  if (/^(?:主力机场订阅|备用机场订阅|容灾机场订阅)\s*=/.test(line) && !/policy-path=\{\{SUB_(?:PRIMARY|BACKUP|DISASTER)\}\}/.test(line)) {
+  if (/^(?:主力机场订阅|备用机场订阅|容灾机场订阅|兜底机场订阅)\s*=/.test(line) && !/policy-path=\{\{SUB_(?:PRIMARY|BACKUP|DISASTER|FALLBACK)\}\}/.test(line)) {
     fail("Potential secret leak detected (hardcoded subscription policy-path).");
   }
   if (/^IP-CIDR,\s*\d+\.\d+\.\d+\.\d+\/\d+,\s*AliCloud\b/.test(line)) {
