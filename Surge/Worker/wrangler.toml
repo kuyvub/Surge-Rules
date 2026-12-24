@@ -10,3 +10,13 @@ command = "node scripts/build.mjs"
 MANAGED_INTERVAL = "86400"
 MANAGED_STRICT = "false"
 PROFILE_FILENAME = "Surge-Family.conf"
+
+# Keep managed-profile tokens out of stored invocation URLs.
+[observability]
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true

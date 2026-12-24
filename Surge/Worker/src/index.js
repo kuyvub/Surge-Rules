@@ -99,29 +99,47 @@ export function renderProfile(template, env, managedHeader) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const respond = (body, options, reason) => {
+      const response = new Response(body, options);
+      console.log({
+        event: "profile_request",
+        method: request.method,
+        host: url.hostname,
+        path: url.pathname,
+        status: response.status,
+        reason,
+        client_ip: request.headers.get("CF-Connecting-IP") || null,
+        user_agent: request.headers.get("User-Agent") || null,
+        ray_id: request.headers.get("CF-Ray") || null,
+        country: request.cf?.country || null,
+        asn: request.cf?.asn || null,
+        colo: request.cf?.colo || null,
+      });
+      return response;
+    };
     if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response("Method Not Allowed", {
+      return respond("Method Not Allowed", {
         status: 405,
         headers: { ...NO_STORE_HEADERS, Allow: "GET, HEAD" },
-      });
+      }, "method_not_allowed");
     }
 
-    const url = new URL(request.url);
     if (!ALLOWED_PATHS.has(url.pathname)) {
-      return new Response("Not Found", { status: 404, headers: NO_STORE_HEADERS });
+      return respond("Not Found", { status: 404, headers: NO_STORE_HEADERS }, "path_not_allowed");
     }
 
     const expectedToken = typeof env.ACCESS_TOKEN === "string" ? env.ACCESS_TOKEN.trim() : "";
     if (!expectedToken) {
-      return new Response("Worker misconfigured: missing ACCESS_TOKEN", {
+      return respond("Worker misconfigured: missing ACCESS_TOKEN", {
         status: 500,
         headers: { ...NO_STORE_HEADERS, "Content-Type": "text/plain; charset=utf-8" },
-      });
+      }, "missing_access_token");
     }
 
     const { token } = extractToken(request, url);
     if (!token || !(await constantTimeEqual(token, expectedToken))) {
-      return new Response("Not Found", { status: 404, headers: NO_STORE_HEADERS });
+      return respond("Not Found", { status: 404, headers: NO_STORE_HEADERS }, token ? "invalid_token" : "missing_token");
     }
 
     const managedHeader = buildManagedHeader(url, token, env);
@@ -130,10 +148,10 @@ export default {
       const detail = result.missing
         ? `Missing Cloudflare Secrets: ${result.missing.join(", ")}`
         : `Unresolved placeholders: ${result.unresolved.join(", ")}`;
-      return new Response(detail, {
+      return respond(detail, {
         status: 500,
         headers: { ...NO_STORE_HEADERS, "Content-Type": "text/plain; charset=utf-8" },
-      });
+      }, "profile_misconfigured");
     }
 
     const filename = String(env.PROFILE_FILENAME || "Surge-Family.conf").replace(/["\r\n]/g, "");
@@ -143,9 +161,9 @@ export default {
       "Content-Disposition": `inline; filename="${filename}"`,
     };
 
-    return new Response(request.method === "HEAD" ? null : result.body, {
+    return respond(request.method === "HEAD" ? null : result.body, {
       status: 200,
       headers,
-    });
+    }, "authorized");
   },
 };
