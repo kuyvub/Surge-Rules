@@ -30,6 +30,11 @@ jobs:
           template = File.read("Clash/Config/Profiles4KUYVUB.yaml")
           profile = YAML.safe_load(template, aliases: false)
           providers = profile.fetch("proxy-providers")
+          checks = providers.values.map { |provider| provider.fetch('health-check') }
+          checks += profile.fetch('proxy-groups').select { |group| %w[fallback url-test load-balance].include?(group['type']) }
+          checks.each do |check|
+            abort 'Clash health checks must be hourly and lazy' unless check['interval'] == 3600 && check['lazy'] == true
+          end
           residential = providers.fetch("住宅落地节点").fetch("payload").fetch(0)
           placeholders = {
             "MAIN_SUBSCRIPTION_URL" => providers.fetch("主力订阅").fetch("url"),
