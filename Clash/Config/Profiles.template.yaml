@@ -59,7 +59,7 @@ proxies: []
 # --- 全局基础设置（沿用 Profiles4limbo.yaml） ---
 mixed-port: 7890
 allow-lan: true
-ipv6: true
+ipv6: false
 mode: rule
 log-level: info
 bind-address: "*"
@@ -75,38 +75,71 @@ profile:
   store-selected: true
   store-fake-ip: true
 
-# --- DNS 配置（沿用 Profiles4limbo.yaml） ---
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.push.apple.com"
+    - "Mijia Cloud"
+
+# --- DNS 配置（防 DNS / IPv6 / WebRTC 泄露，消除代理节点循环解析） ---
 dns:
   enable: true
-  ipv6: true
+  ipv6: false
+  prefer-h3: false
   use-hosts: true
   cache-algorithm: arc
   use-system-hosts: true
+  respect-rules: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/15
-  fake-ip-range6: 2001:2::1/48
+  # 注意：切勿将 stun.* 放入 fake-ip-filter，保持 STUN 域名走 Fake-IP 以便在路由首层按域名直接由 WebRTC 组阻断。
   fake-ip-filter:
-    - rule-set:local_rules
+    - "*.lan"
+    - "*.local"
+    - "*.localdomain"
+    - "*.home.arpa"
+    - "localhost"
+    - "localhost.ptlogin2.qq.com"
+    - "localhost.sec.qq.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "captive.apple.com"
+    - "time.*.com"
+    - "time.*.gov"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+    - "time1.cloud.tencent.com"
+    - "+.srv.nintendo.net"
+    - "xbox.*.microsoft.com"
+    - "+.xboxlive.com"
+    - "+.push.apple.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query#DIRECT
-    - https://1.12.12.12/dns-query#DIRECT
-    - https://114.114.114.114/dns-query#DIRECT
-  default-nameserver:
-    - https://223.5.5.5/dns-query#DIRECT
-    - https://1.12.12.12/dns-query#DIRECT
-    - https://114.114.114.114/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
   nameserver:
-    - https://cloudflare-dns.com/dns-query#美国-自动
-    - https://dns.google/dns-query#美国-自动
+    - https://cloudflare-dns.com/dns-query#US-fixed
+    - https://dns.google/dns-query#US-fixed
   nameserver-policy:
-    geosite:cn:
-      - system
-      - 223.5.5.5#DIRECT
-      - 119.29.29.29#DIRECT
+    "geosite:private,cn":
+      - https://223.5.5.5/dns-query#DIRECT
+      - https://doh.pub/dns-query#DIRECT
+    "+.dnsbot.net,+.gladns.com,+.gladns.net,+.glados-config.com,+.glados-config.net":
+      - https://223.5.5.5/dns-query#DIRECT
+      - https://doh.pub/dns-query#DIRECT
   direct-nameserver:
-    - system
-    - 223.5.5.5#DIRECT
-    - 119.29.29.29#DIRECT
+    - https://223.5.5.5/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
 
 hosts:
   cloudflare-dns.com:
@@ -115,7 +148,6 @@ hosts:
   dns.google:
     - 8.8.8.8
     - 8.8.4.4
-  services.googleapis.cn: services.googleapis.com
   +.mcdn.bilivideo.com:
     - 0.0.0.0
   +.mcdn.bilivideo.cn:
@@ -134,11 +166,12 @@ ntp:
 
 tun:
   enable: true
-  stack: system
+  stack: mixed
   auto-route: true
   strict-route: true
   auto-redirect: true
   auto-detect-interface: true
+  udp-timeout: 300
   dns-hijack:
     - any:53
     - tcp://any:53
@@ -236,152 +269,131 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/limbopro/Profiles4limbo/main/adobecc.list
     path: ./ruleset/adobecc.list
-  adblock4limbo_surge:
+  adblock4limbo:
     type: http
     behavior: classical
     interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/limbopro/Adblock4limbo/refs/heads/main/rule/Surge/Adblock4limbo_surge.list
-    path: ./ruleset/adblock4limbo_surge.list
+    format: yaml
+    url: https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/rule/Clash/Adblock4limbo.yaml
+    path: ./ruleset/adblock4limbo.yaml
   advertising_lite:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AdvertisingLite/AdvertisingLite.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.list
     path: ./ruleset/advertising_lite.list
-  easylistchina_surge:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/limbopro/Adblock4limbo/refs/heads/main/rule/Surge/easylistchina_surge.list
-    path: ./ruleset/easylistchina_surge.list
-  easylist_surge:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/limbopro/Adblock4limbo/refs/heads/main/rule/Surge/easylist_surge.list
-    path: ./ruleset/easylist_surge.list
   dmm:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/DMM/DMM.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DMM/DMM.list
     path: ./ruleset/dmm.list
   netflix:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Netflix/Netflix.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.list
     path: ./ruleset/netflix.list
   youtube:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
     path: ./ruleset/youtube.list
   youtubemusic:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTubeMusic/YouTubeMusic.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTubeMusic/YouTubeMusic.list
     path: ./ruleset/youtubemusic.list
   disney:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.list
     path: ./ruleset/disney.list
   hbo:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/HBO/HBO.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.list
     path: ./ruleset/hbo.list
   primevideo:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PrimeVideo/PrimeVideo.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrimeVideo/PrimeVideo.list
     path: ./ruleset/primevideo.list
   appletv:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AppleTV/AppleTV.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.list
     path: ./ruleset/appletv.list
   hulu:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Hulu/Hulu.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.list
     path: ./ruleset/hulu.list
   tiktok:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TikTok/TikTok.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
     path: ./ruleset/tiktok.list
   spotify:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Spotify/Spotify.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list
     path: ./ruleset/spotify.list
   bilibiliintl:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBiliIntl/BiliBiliIntl.list
     path: ./ruleset/bilibiliintl.list
   bahamut:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Bahamut/Bahamut.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Bahamut/Bahamut.list
     path: ./ruleset/bahamut.list
   google_service:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
     path: ./ruleset/google_service.list
-  apple_all:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Apple/Apple_All.list
-    path: ./ruleset/apple_all.list
   apple_service:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
     path: ./ruleset/apple_service.list
   microsoft_service:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
     path: ./ruleset/microsoft_service.list
   oracle:
     type: http
@@ -395,21 +407,21 @@ rule-providers:
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
     path: ./ruleset/openai.list
   claude:
     type: http
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
     path: ./ruleset/claude.list
   gemini:
     type: http
-    behavior: classical
+    behavior: domain
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list
     path: ./ruleset/gemini.list
   twitter:
     type: http
@@ -444,7 +456,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     format: text
-    url: https://raw.githubusercontent.com/limbopro/Profiles/master/limbopro/Local.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
     path: ./ruleset/local_rules.list
 
 # --- 策略组定义 ---
@@ -497,16 +509,23 @@ proxy-groups:
   - name: 住宅落地
     type: select
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/United_States_Map.png?v=small1
+    default-selected: 住宅 SOCKS5
     use:
       - 住宅落地节点
+    proxies:
+      - US-fixed
+      - TW-fixed
 
   - name: 住宅前置
     type: select
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Earth.png?v=small1
-    default-selected: 美国节点
+    default-selected: US-fixed
     proxies:
+      - US-fixed
       - Proxy
       - 美国节点
+      - TW-fixed
+      - JP-fixed
       - 台湾节点
       - 新加坡节点
       - 日本节点
@@ -573,18 +592,19 @@ proxy-groups:
   - name: Gemini
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Gemini.png?v=small1
     type: select
-    default-selected: 美国节点
+    default-selected: Google
     proxies:
+      - Google
+      - US-fixed
+      - 住宅落地
       - Proxy
       - AI
       - 美国节点
-      - 住宅落地
+      - TW-fixed
+      - JP-fixed
       - 台湾节点
       - 新加坡节点
       - 日本节点
-      - US-fixed
-      - TW-fixed
-      - JP-fixed
       - TLS
       - Hybrid
       - 主力机场
@@ -839,12 +859,15 @@ proxy-groups:
   - name: Google
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Google.png?v=small1
     type: select
-    default-selected: 美国节点
+    default-selected: US-fixed
     proxies:
+      - US-fixed
       - Proxy
       - Fallback
-      - 美国节点
       - 住宅落地
+      - 美国节点
+      - TW-fixed
+      - JP-fixed
       - 台湾节点
       - 新加坡节点
       - 日本节点
@@ -1289,10 +1312,14 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/GLaDOS.png?v=small1
     type: select
     proxies:
+      - US-fixed
       - 主力美国节点
+      - TW-fixed
       - 主力台湾节点
       - 主力新加坡节点
+      - JP-fixed
       - 主力日本节点
+      - Hybrid
     use:
       - 主力订阅
 
@@ -1313,6 +1340,7 @@ proxy-groups:
     timeout: 5000
     expected-status: 204
     proxies:
+      - US-fixed
       - 主力美国节点
       - 备用美国节点
 
@@ -1350,7 +1378,8 @@ proxy-groups:
       - 主力日本节点
 
   - name: 美国-自动
-    type: fallback
+    type: url-test
+    tolerance: 50
     hidden: true
     url: https://www.gstatic.com/generate_204
     interval: 3600
@@ -1473,7 +1502,8 @@ proxy-groups:
 
   - name: 主力美国节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US-2.png?v=small1
-    type: fallback
+    type: url-test
+    tolerance: 50
     interval: 3600
     lazy: true
     url: https://www.gstatic.com/generate_204
@@ -1482,7 +1512,8 @@ proxy-groups:
     empty-fallback: REJECT
 
   - name: 主力台湾节点
-    type: fallback
+    type: url-test
+    tolerance: 50
     interval: 3600
     lazy: true
     url: https://www.gstatic.com/generate_204
@@ -1493,7 +1524,8 @@ proxy-groups:
 
   - name: 主力新加坡节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Singapore.png?v=small1
-    type: fallback
+    type: url-test
+    tolerance: 50
     interval: 3600
     lazy: true
     url: https://www.gstatic.com/generate_204
@@ -1503,7 +1535,8 @@ proxy-groups:
 
   - name: 主力日本节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/Japan-2.png?v=small1
-    type: fallback
+    type: url-test
+    tolerance: 50
     interval: 3600
     lazy: true
     url: https://www.gstatic.com/generate_204
@@ -1513,7 +1546,8 @@ proxy-groups:
 
   - name: 备用美国节点
     icon: https://raw.githubusercontent.com/kuyvub/Surge-Rules/main/Clash/Icons/US.png?v=small1
-    type: fallback
+    type: url-test
+    tolerance: 50
     interval: 3600
     lazy: true
     url: https://www.gstatic.com/generate_204
@@ -1523,18 +1557,39 @@ proxy-groups:
 
 # --- 路由规则 ---
 rules:
-  - AND,((OR,((DST-PORT,22),(DST-PORT,3389),(DST-PORT,5900-5906))),(OR,((IP-CIDR,127.0.0.0/8,no-resolve),(IP-CIDR,10.0.0.0/8,no-resolve),(IP-CIDR,172.16.0.0/12,no-resolve),(IP-CIDR,192.168.0.0/16,no-resolve),(IP-CIDR,169.254.0.0/16,no-resolve)))),DIRECT
-  # 拦截常见 STUN/TURN 请求，以及浏览器的其他 UDP（DNS 仍由 TUN 接管）。
-  - "DOMAIN-REGEX,(?i)(^|\\.)(stun|turn|turns)[0-9]*([.-]|$),WebRTC"
-  - "DST-PORT,3478-3481/5349/19302-19309,WebRTC"
-  - "AND,((NETWORK,UDP),(PROCESS-NAME-REGEX,(?i)^(Google Chrome.*|chrome(\\.exe)?|chromium(-browser)?|Safari( Technology Preview)?|com\\.apple\\.WebKit\\.Networking|WebKitNetworkProcess|firefox(\\.exe|-bin)?|FirefoxCP.*|Microsoft Edge.*|msedge(\\.exe)?|Brave Browser.*|brave(\\.exe|-browser)?|Vivaldi( Helper.*|\\.exe)?|Opera( Helper.*|[ _]GX|\\.exe)?|Arc( Helper.*|\\.exe)?|com\\.android\\.chrome|org\\.mozilla\\.firefox|com\\.brave\\.browser|com\\.microsoft\\.emmx)$),(DST-PORT,1-52/54-65535)),REJECT"
+  # 局域网管理端口与本地私有网段优先直连（no-resolve 避免触发 DNS 解析）
+  - AND,((OR,((DST-PORT,22),(DST-PORT,3389),(DST-PORT,5900-5906))),(OR,((IP-CIDR,127.0.0.0/8,no-resolve),(IP-CIDR,10.0.0.0/8,no-resolve),(IP-CIDR,172.16.0.0/12,no-resolve),(IP-CIDR,192.168.0.0/16,no-resolve),(IP-CIDR,100.64.0.0/10,no-resolve),(IP-CIDR,169.254.0.0/16,no-resolve)))),DIRECT
+  - RULE-SET,local_rules,DIRECT,no-resolve
+  # 防 IPv6 泄露：全局阻断所有 IPv6 目标（含 TCP / UDP / WebRTC ICE 探测）
+  - IP-CIDR6,::/0,REJECT,no-resolve
+  # GLaDOS 节点入口域名与自有国内域名直连，防止代理回环
+  - DOMAIN-SUFFIX,glados.dnsbot.net,DIRECT
+  - DOMAIN-SUFFIX,glados-config.com,DIRECT
+  - DOMAIN-SUFFIX,kuyvub.top,国内网站
+  # RustDesk P2P 直连豁免（置于 WebRTC 阻断规则之前）
+  - PROCESS-NAME,RustDesk,DIRECT
+  - DOMAIN-SUFFIX,rustdesk.com,DIRECT
+
+  # 防 WebRTC 与 UDP 泄露：
+  # 1. 全协议（UDP + TCP/TLS）阻断 STUN / STUNS / TURN / TURNS 域名、常见端口及 STUN 规则集；
+  # 2. 阻断全部主流浏览器与 WebView 除 53 端口外的任意 UDP（防止 WebRTC 随机端口探测与 QUIC 泄露/不一致）；
+  # 3. 跨平台（含无进程名的 iOS/Android）阻断 Google / Gemini / YouTube / AI / IP 检测域名的 QUIC (UDP 443)，强制走纯 TCP/TLS 代理。
+  - "DOMAIN-REGEX,(?i)(^|\\.)(stun|stuns|turn|turns)[0-9]*([.-]|$),WebRTC"
+  - DOMAIN-SUFFIX,stun.l.google.com,WebRTC
+  - DOMAIN-SUFFIX,stun.cloudflare.com,WebRTC
+  - DOMAIN-SUFFIX,turn.cloudflare.com,WebRTC
+  - DOMAIN-SUFFIX,global.stun.twilio.com,WebRTC
+  - DOMAIN-SUFFIX,global.turn.twilio.com,WebRTC
+  - "DST-PORT,3478-3481/5349-5350/19302-19309,WebRTC"
+  - RULE-SET,stun,WebRTC,no-resolve
+  - "AND,((NETWORK,UDP),(PROCESS-NAME-REGEX,(?i)^(Google Chrome.*|chrome(\\.exe)?|chromium(-browser)?|Chromium.*|Safari( Technology Preview)?|com\\.apple\\.WebKit\\.Networking|com\\.apple\\.Safari.*|WebKitNetworkProcess|firefox(\\.exe|-bin)?|FirefoxCP.*|Microsoft Edge.*|msedge(\\.exe)?|msedgewebview2(\\.exe)?|Brave Browser.*|brave(\\.exe|-browser)?|Vivaldi( Helper.*|\\.exe)?|Opera( Helper.*|[ _]GX|\\.exe)?|Arc( Helper.*|\\.exe)?|Zen.*|Orion.*|Helium.*|Dia.*|com\\.android\\.chrome|org\\.mozilla\\.firefox|com\\.brave\\.browser|com\\.microsoft\\.emmx|com\\.sec\\.android\\.app\\.sbrowser)$),(DST-PORT,1-52/54-65535)),REJECT"
+  - "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((GEOSITE,google),(GEOSITE,google-gemini),(GEOSITE,youtube),(GEOSITE,anthropic),(GEOSITE,openai),(GEOSITE,category-ai-!cn),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,ip.net.coffee),(DOMAIN-SUFFIX,ipleak.net),(DOMAIN-SUFFIX,browserleaks.com),(DOMAIN-SUFFIX,whoer.net)))),REJECT"
 
   # 独立工具、远程连接和站点分流
   - DST-PORT,22,Dev SSH
   - DST-PORT,3389,Remote Desktop
   - DST-PORT,5900-5906,Remote Desktop
-  - AND,((NETWORK,UDP),(RULE-SET,stun)),WebRTC
-  - RULE-SET,speedtest,IP Check
+  - RULE-SET,speedtest,IP Check,no-resolve
   - DOMAIN-SUFFIX,dnshe.com,DNSHE
   - DOMAIN-SUFFIX,us.ci,DNSHE
   - DOMAIN-SUFFIX,cc.cd,DNSHE
@@ -1549,6 +1604,7 @@ rules:
   - DOMAIN-SUFFIX,de5.net,DNSHE
   - DOMAIN,www.cloudflare.com,IP Check
   - DOMAIN,checkip.amazonaws.com,IP Check
+  - DOMAIN-SUFFIX,ip.net.coffee,IP Check
   - DOMAIN-SUFFIX,ipinfo.io,IP Check
   - DOMAIN-SUFFIX,ip-api.com,IP Check
   - DOMAIN-SUFFIX,ipapi.co,IP Check
@@ -1594,20 +1650,13 @@ rules:
   - DOMAIN-SUFFIX,glados.space,Glados
   - DOMAIN-SUFFIX,glados.vip,Glados
   - DOMAIN-SUFFIX,glados-facility.com,Glados
-  - DOMAIN-KEYWORD,whatismyip,IP Check
-  - DOMAIN-KEYWORD,myipaddress,IP Check
-  - DOMAIN-KEYWORD,ipleak,IP Check
-  - DOMAIN-KEYWORD,ipcheck,IP Check
-  - DOMAIN-KEYWORD,checkip,IP Check
 
   # 广告拦截
-  - RULE-SET,adblock4limbo_surge,广告拦截
-  - RULE-SET,advertising_lite,广告拦截
-  - RULE-SET,easylistchina_surge,广告拦截
-  - RULE-SET,easylist_surge,广告拦截
+  - RULE-SET,adblock4limbo,广告拦截,no-resolve
+  - RULE-SET,advertising_lite,广告拦截,no-resolve
 
   # 支付、金融和独立通信服务优先于通用规则
-  - RULE-SET,stripe,Payments
+  - RULE-SET,stripe,Payments,no-resolve
   - DOMAIN-SUFFIX,braintreegateway.com,Payments
   - DOMAIN-SUFFIX,braintreepayments.com,Payments
   - DOMAIN-SUFFIX,getbraintree.com,Payments
@@ -1615,15 +1664,16 @@ rules:
   - DOMAIN-SUFFIX,venmo.com,Payments
   - DOMAIN-SUFFIX,xoom.com,Payments
   - DOMAIN-SUFFIX,link.com,Payments
-  - RULE-SET,crypto,Crypto
+  - RULE-SET,crypto,Crypto,no-resolve
   - DOMAIN-SUFFIX,wise.com,Wise
   - DOMAIN-SUFFIX,transferwise.com,Wise
   - DOMAIN-SUFFIX,sparkmailapp.com,SparkMail
-  - AND,((RULE-SET,spark),(OR,((DOMAIN-SUFFIX,smartmailcloud.com),(DOMAIN-SUFFIX,readdle.com),(PROCESS-NAME,Spark Desktop),(PROCESS-NAME,Spark Desktop Helper)))),SparkMail
-  - AND,((RULE-SET,whatsapp),(NOT,((OR,((DOMAIN-SUFFIX,bintray.com),(IP-CIDR,34.224.0.0/12),(IP-CIDR,54.242.0.0/15)))))),WhatsApp
-  - RULE-SET,discord,Discord
+  - AND,((RULE-SET,spark,no-resolve),(OR,((DOMAIN-SUFFIX,smartmailcloud.com),(DOMAIN-SUFFIX,readdle.com),(PROCESS-NAME,Spark Desktop),(PROCESS-NAME,Spark Desktop Helper)))),SparkMail
+  - DOMAIN-SUFFIX,wa.me,WhatsApp
+  - AND,((RULE-SET,whatsapp,no-resolve),(NOT,((OR,((DOMAIN-SUFFIX,bintray.com),(IP-CIDR,34.224.0.0/12,no-resolve),(IP-CIDR,54.242.0.0/15,no-resolve)))))),WhatsApp
+  - RULE-SET,discord,Discord,no-resolve
 
-  # AI 平台独立分流
+  # 云平台与 AI 独立分流（先精准匹配各独立 AI 平台，再由 category-ai-!cn 兜底其他第三方 AI，避免 Gemini 落入 AI 组）
   - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
   - DOMAIN-SUFFIX,cloudflare.net,Cloudflare
   - DOMAIN-SUFFIX,cloudflare-dns.com,Cloudflare
@@ -1635,13 +1685,19 @@ rules:
   - DOMAIN-SUFFIX,pages.dev,Cloudflare
   - DOMAIN-SUFFIX,trycloudflare.com,Cloudflare
   - DOMAIN-SUFFIX,r2.cloudflarestorage.com,Cloudflare
-  - RULE-SET,oracle,Oracle
-  - RULE-SET,openai,ChatGPT
-  - RULE-SET,claude,Claude
+  - RULE-SET,oracle,Oracle,no-resolve
+  - RULE-SET,openai,ChatGPT,no-resolve
+  - GEOSITE,openai,ChatGPT
+  - DOMAIN-SUFFIX,chat.com,ChatGPT
+  - RULE-SET,claude,Claude,no-resolve
+  - GEOSITE,anthropic,Claude
   - RULE-SET,gemini,Gemini
+  - GEOSITE,google-gemini,Gemini
   - DOMAIN-SUFFIX,grok.com,Grok
   - DOMAIN-SUFFIX,x.ai,Grok
+  - DOMAIN,grok.x.com,Grok
   - DOMAIN-SUFFIX,muse.ai,Muse
+  - DOMAIN-SUFFIX,museai.com,Muse
   - DOMAIN-SUFFIX,meta.ai,Muse
   - GEOSITE,huggingface,Hugging Face
   - DOMAIN-SUFFIX,huggingface.co,Hugging Face
@@ -1651,46 +1707,56 @@ rules:
   - GEOSITE,category-ai-!cn,AI
 
   # GlobalMedia与流媒体
-  - RULE-SET,youtube,YouTube
-  - RULE-SET,youtubemusic,YouTube
-  - RULE-SET,tiktok,TikTok
-  - RULE-SET,netflix,Netflix
-  - RULE-SET,spotify,Spotify
-  - RULE-SET,disney,Disney+
-  - RULE-SET,hbo,GlobalMedia
-  - RULE-SET,primevideo,GlobalMedia
-  - RULE-SET,appletv,GlobalMedia
-  - RULE-SET,hulu,GlobalMedia
-  - RULE-SET,bilibiliintl,哔哩哔哩
-  - RULE-SET,bilibili,哔哩哔哩
-  - RULE-SET,bahamut,GlobalMedia
-  - RULE-SET,vimeo,GlobalMedia
-  - RULE-SET,dmm,GlobalMedia
+  - RULE-SET,youtube,YouTube,no-resolve
+  - RULE-SET,youtubemusic,YouTube,no-resolve
+  - GEOSITE,youtube,YouTube
+  - RULE-SET,tiktok,TikTok,no-resolve
+  - RULE-SET,netflix,Netflix,no-resolve
+  - RULE-SET,spotify,Spotify,no-resolve
+  - RULE-SET,disney,Disney+,no-resolve
+  - RULE-SET,hbo,GlobalMedia,no-resolve
+  - RULE-SET,primevideo,GlobalMedia,no-resolve
+  - RULE-SET,appletv,GlobalMedia,no-resolve
+  - RULE-SET,hulu,GlobalMedia,no-resolve
+  - RULE-SET,bilibiliintl,哔哩哔哩,no-resolve
+  - RULE-SET,bilibili,哔哩哔哩,no-resolve
+  - RULE-SET,bahamut,GlobalMedia,no-resolve
+  - RULE-SET,vimeo,GlobalMedia,no-resolve
+  - RULE-SET,dmm,GlobalMedia,no-resolve
 
   # 社交媒体
-  - RULE-SET,telegram,Telegram
-  - RULE-SET,paypal,PayPal
-  - RULE-SET,instagram,Instagram
-  - RULE-SET,twitter,X
-  - RULE-SET,github,GitHub
+  - RULE-SET,telegram,Telegram,no-resolve
+  - RULE-SET,paypal,PayPal,no-resolve
+  - RULE-SET,instagram,Instagram,no-resolve
+  - RULE-SET,twitter,X,no-resolve
+  - RULE-SET,github,GitHub,no-resolve
   - DOMAIN-SUFFIX,linux.do,LinuxDo
   - DOMAIN-SUFFIX,ldstatic.com,LinuxDo
 
-  # 科技服务
-  - RULE-SET,adobecc,Adobe
+  # 科技服务（置于 Gemini / YouTube 之后，Google 通用服务不再与 Gemini 抢域名）
+  - RULE-SET,adobecc,Adobe,no-resolve
   - DOMAIN-SUFFIX,voice.google.com,Google Voice
   - DOMAIN,lens.l.google.com,Google Voice
   - DOMAIN-SUFFIX,telephony.goog,Google Voice
-  - RULE-SET,google_service,Google
-  - RULE-SET,apple_all,Apple
-  - RULE-SET,apple_service,Apple
-  - RULE-SET,microsoft_service,Microsoft
-  - RULE-SET,game,Game
+  - IP-CIDR,74.125.39.0/24,Google Voice,no-resolve
+  - IP-CIDR,74.125.250.129/32,Google Voice,no-resolve
+  - RULE-SET,google_service,Google,no-resolve
+  - GEOSITE,google,Google
+  - RULE-SET,apple_service,Apple,no-resolve
+  - GEOSITE,apple,Apple
+  - RULE-SET,microsoft_service,Microsoft,no-resolve
+  - RULE-SET,game,Game,no-resolve
 
-  - RULE-SET,amazon,Amazon
+  - RULE-SET,amazon,Amazon,no-resolve
 
-  # 国内网站直连
-  - RULE-SET,local_rules,国内网站
+  # IP 检测关键词兜底置于独立服务之后，避免误匹配上游域名
+  - DOMAIN-KEYWORD,whatismyip,IP Check
+  - DOMAIN-KEYWORD,myipaddress,IP Check
+  - DOMAIN-KEYWORD,ipleak,IP Check
+  - DOMAIN-KEYWORD,ipcheck,IP Check
+  - DOMAIN-KEYWORD,checkip,IP Check
+
+  # 国内网站直连（保留 no-resolve 防止未知域名触发本地 DNS 泄露）
   - GEOSITE,cn,国内网站
   - GEOIP,CN,国内网站,no-resolve
 
